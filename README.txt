@@ -10,6 +10,8 @@ DECAY
 
 RELATIVITY
 
+Note: the wording of the supporting papers is being updated to that of Curved Space from f · dr. Two things change. The word "pull" gives way to the exact quantity each time: gravity, the gravitational force or the gravitational acceleration. And the statements of the first premise through a flux, a quantity counted through closed surfaces, give way to the statement of that page: each frame's law of gravity holds the mass that the frame reads, and the inverse square at every strength follows from the first premise for a round shell. The results and the numbers of the supporting papers do not change. The supporting papers are Reconciling the Schwarzschild Solution with Conservation of Mass-Energy, How Compact Notation Hides the Static Reference Frame, the six other articles of this section, and the Bridge and Internal Spaces documents that the page names in its section 4. Until the update is published, where a supporting paper and Curved Space from f · dr differ, Curved Space from f · dr has the current statement.
+
 * How Compact Notation Hides the Static Reference Frame
   https://chrisbergstrombeamish.github.io/general-relativity/How-Compact-Notation-Hides-the-Static-Reference-Frame/
   Where the reference frame hides in the metric tensor and the coordinate differentials, traced for a photon climbing out of a gravitational field and a mass falling in, with every clock, ruler and energy entry of the F·dr ledger written out.
@@ -22,8 +24,8 @@ RELATIVITY
 
 * Curved Space from f · dr
   https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Curved-Space-from-f-dr/
-  The mistake in Einstein's derivation, and how to fix it: the curvature of space derived step by step from the conservation of mass-energy, the hidden static constant in Einstein's derivation and why it is hard to spot, the correction line by line in a code-review view, and where the results part, with the observations at high redshift.
-  Final version uploaded 2026-11-28 02:23:33 UTC.
+  The mistake in Einstein's derivation, and how to fix it: the curvature of space derived step by step from the conservation of mass-energy, the hidden static constant in Einstein's derivation and why it is hard to spot, the correction line by line in a code-review view, and where the results part, with the observations at high redshift. Eight opening sections set out its scope, method, premises, dependencies, appendices, traceability and tests. It uses no flux: each frame's law of gravity holds the mass that the frame reads, and the inverse square at every strength follows from the first premise. Six appendices close six gaps.
+  Final version uploaded 2026-11-28 19:03:22 UTC.
 
 * The Photon and the End of the Rainbow
   https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Photon-and-the-End-of-the-Rainbow/
