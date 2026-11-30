@@ -138,6 +138,11 @@ INTERNAL SPACES
   A solved independent internal space with readable standing-mode types, explicit numerical anchors and a checked transition interface.
   Final version uploaded 2026-11-28 02:23:33 UTC.
 
+* The pattern of the flavour space
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Flavor/Patterns.html
+  The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Flavor. First published in release v2.12.0 of this folder.
+  Uploaded 2026-11-30 02:49:11 UTC.
+
 * Spin from a Specified Internal Geometry
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Spin-from-Internal-Geometry/
   The solved internal wave, conservative apparatus interaction and stated clock/curvature response—with complete geometry, reproducible inputs and linked proofs.
