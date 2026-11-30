@@ -123,6 +123,11 @@ INTERNAL SPACES
   The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Electric-Charge. First published in release v2.10.0 of this folder.
   Uploaded 2026-11-30 02:43:43 UTC.
 
+* Electric Charge at a Glance
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Electric-Charge/Summary.html
+  This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
+  Uploaded 2026-11-30 13:48:22 UTC.
+
 * Color Charge from a Wave on an Oriented Internal Loop
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Color/
   A real wave on an oriented internal loop: a signed colour reading from the energy of its two directions, two sources compared by their relative phase, the proton problem stated from observations, and the interface it exports.
@@ -132,6 +137,11 @@ INTERNAL SPACES
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Color/Patterns.html
   The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Color. First published in release v2.11.0 of this folder.
   Uploaded 2026-11-30 02:47:04 UTC.
+
+* Colour Charge at a Glance
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Color/Summary.html
+  This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
+  Uploaded 2026-11-30 13:48:22 UTC.
 
 * Flavor from a Separate Internal Standing-Wave Geometry
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Flavor/
@@ -143,6 +153,11 @@ INTERNAL SPACES
   The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Flavor. First published in release v2.12.0 of this folder.
   Uploaded 2026-11-30 02:49:11 UTC.
 
+* Flavour at a Glance
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Flavor/Summary.html
+  This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
+  Uploaded 2026-11-30 13:48:22 UTC.
+
 * Spin from a Specified Internal Geometry
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Spin-from-Internal-Geometry/
   The solved internal wave, conservative apparatus interaction and stated clock/curvature response—with complete geometry, reproducible inputs and linked proofs.
@@ -152,6 +167,11 @@ INTERNAL SPACES
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Spin-from-Internal-Geometry/Patterns.html
   The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Spin-from-Internal-Geometry. First published in release v2.13.0 of this folder.
   Uploaded 2026-11-30 02:51:00 UTC.
+
+* Spin at a Glance
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Spin-from-Internal-Geometry/Summary.html
+  This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
+  Uploaded 2026-11-30 13:48:22 UTC.
 
 * An Independent Internal Space for Inertia
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Inertia/
@@ -163,6 +183,11 @@ INTERNAL SPACES
   The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Inertia. First published in release v2.14.0 of this folder.
   Uploaded 2026-11-30 02:52:56 UTC.
 
+* Inertia at a Glance
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Inertia/Summary.html
+  This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
+  Uploaded 2026-11-30 13:48:22 UTC.
+
 * An Independent Internal Space for Gravitational Coupling
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Gravitational-Coupling/
   A solved real wave, a declared tidal metric response, an exact finite orientation change and its complete work account.
@@ -173,6 +198,11 @@ INTERNAL SPACES
   The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Gravitational-Coupling. First published in release v2.15.0 of this folder.
   Uploaded 2026-11-30 02:54:51 UTC.
 
+* Gravitational Coupling at a Glance
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Gravitational-Coupling/Summary.html
+  This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
+  Uploaded 2026-11-30 13:48:22 UTC.
+
 * An Independent Internal Space for Charge Coupling
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Charge-Coupling/
   A solved standing-wave response, a geometric signed coupling, conserved carried charge and a complete account of supplied work.
@@ -182,6 +212,11 @@ INTERNAL SPACES
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Charge-Coupling/Patterns.html
   The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Charge-Coupling. First published in release v2.16.0 of this folder.
   Uploaded 2026-11-30 02:56:47 UTC.
+
+* Charge Coupling at a Glance
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Charge-Coupling/Summary.html
+  This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
+  Uploaded 2026-11-30 13:48:22 UTC.
 
 ATTRIBUTES
 
