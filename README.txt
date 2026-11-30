@@ -218,6 +218,11 @@ INTERNAL SPACES
   This space in one page, with pictures and an animation of its standing waves. First published in release v2.17.0 of this folder.
   Uploaded 2026-11-30 13:48:22 UTC.
 
+* The seven internal spaces and their particle patterns
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/The-Seven-Spaces/
+  The manuscript that ties the seven spaces together: the seven side by side, and what they say together about the particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/manuscript. First published in release v2.18.0 of this folder.
+  Uploaded 2026-11-30 13:54:24 UTC.
+
 ATTRIBUTES
 
 * Attributes: are the seven internal spaces enough?
