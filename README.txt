@@ -128,6 +128,11 @@ INTERNAL SPACES
   A real wave on an oriented internal loop: a signed colour reading from the energy of its two directions, two sources compared by their relative phase, the proton problem stated from observations, and the interface it exports.
   Final version uploaded 2026-11-28 02:23:33 UTC.
 
+* The pattern of the colour space
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Color/Patterns.html
+  The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Color. First published in release v2.11.0 of this folder.
+  Uploaded 2026-11-30 02:47:04 UTC.
+
 * Flavor from a Separate Internal Standing-Wave Geometry
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Flavor/
   A solved independent internal space with readable standing-mode types, explicit numerical anchors and a checked transition interface.
