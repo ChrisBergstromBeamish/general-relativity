@@ -168,6 +168,11 @@ INTERNAL SPACES
   A solved real wave, a declared tidal metric response, an exact finite orientation change and its complete work account.
   Final version uploaded 2026-11-28 02:23:33 UTC.
 
+* The pattern of the gravitational coupling space
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Gravitational-Coupling/Patterns.html
+  The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Gravitational-Coupling. First published in release v2.15.0 of this folder.
+  Uploaded 2026-11-30 02:54:51 UTC.
+
 * An Independent Internal Space for Charge Coupling
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Charge-Coupling/
   A solved standing-wave response, a geometric signed coupling, conserved carried charge and a complete account of supplied work.
