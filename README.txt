@@ -148,6 +148,11 @@ INTERNAL SPACES
   The solved internal wave, conservative apparatus interaction and stated clock/curvature response—with complete geometry, reproducible inputs and linked proofs.
   Final version uploaded 2026-11-28 02:23:33 UTC.
 
+* The pattern of the spin space
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Spin-from-Internal-Geometry/Patterns.html
+  The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Spin-from-Internal-Geometry. First published in release v2.13.0 of this folder.
+  Uploaded 2026-11-30 02:51:00 UTC.
+
 * An Independent Internal Space for Inertia
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Inertia/
   A solved standing wave, an explicit geometric motion coupling, a derived momentum–velocity response and a finite impulse with its complete work source.
