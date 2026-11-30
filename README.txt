@@ -57,6 +57,11 @@ Note: the wording of the supporting papers is being updated to that of Curved Sp
   A rock comes apart without a flash, and the conservation laws show why every pull, clock and ruler is updated at once, with no light to carry the change.
   Final version uploaded 2026-11-28 02:23:33 UTC.
 
+* The Fundamental Units of Distance and Velocity
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Fundamental-Units-of-Distance-and-Velocity/
+  Why every measurement needs an anchor, which three anchors fix every unit, why a time is just a distance, and what no pile of comparisons can ever force. First published in release v2.19.0 of this folder.
+  Uploaded 2026-11-30 20:09:55 UTC.
+
 * Why Is It Impossible to Escape from a Black Hole?
   https://chrisbergstrombeamish.github.io/general-relativity/Do-All-Frames-of-Reference-Have-the-Same-Yardstick/
   Superseded by Reconciling the Schwarzschild Solution with Conservation of Mass-Energy. First published 2026-11-21 as “Do All Frames of Reference Have the Same Yardstick?”; version 1.3.2, DOI 10.5281/zenodo.24544542.
