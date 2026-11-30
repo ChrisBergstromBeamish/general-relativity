@@ -158,6 +158,11 @@ INTERNAL SPACES
   A solved standing wave, an explicit geometric motion coupling, a derived momentum–velocity response and a finite impulse with its complete work source.
   Final version uploaded 2026-11-28 02:23:33 UTC.
 
+* The pattern of the inertia space
+  https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Inertia/Patterns.html
+  The pattern of available values of this space, established from the existing particles. Its mathematics is checked in Lean, on the claims page https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Inertia. First published in release v2.14.0 of this folder.
+  Uploaded 2026-11-30 02:52:56 UTC.
+
 * An Independent Internal Space for Gravitational Coupling
   https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Gravitational-Coupling/
   A solved real wave, a declared tidal metric response, an exact finite orientation change and its complete work account.
