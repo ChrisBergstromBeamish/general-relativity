@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electric Charge at a Glance</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Internal spaces · the standard summary</p>
+<h1>Electric Charge</h1>
+<p class="sub">The internal space at a glance, 29 November 2026</p>
+
+<div class="summary">
+<p style="margin:0">Electric charge lives in a tiny extra dimension of its own. It's a single dimension of fixed length. It's orthogonal to space and time, and all other internal dimensions. All standing waves are one dimensional, and a fixed length. At each point a wave has two values whose swings are shifted in timing, so the wave turns, like a jump rope held at both ends. Turning one way is positive charge and the other way is negative; a wave that only swings back and forth has energy but no charge. The amount of turning stays constant, and the charge is that turning multiplied by one constant. A whole particle turns in whole units, so its charge comes in whole steps: all 97 particles in the list sit at −2, −1, 0, +1 or +2, in units of the proton's charge. The pieces inside a particle can split the whole into any shares that add up to it; the quarks' thirds are one such split. Two of the space's five constants are fixed by Millikan's measurements; the other three are proved not yet fixed, and the document names the measurement that would fix each. Three steps are not yet derived: why the space has this form, why this turning is the electric charge, and why a whole particle turns only in whole units.</p>
+</div>
+
+<h2><span class="n">1</span>The formula</h2>
+<div class="formula">
+  <div class="row"><div class="lab">What charge is</div><div class="eq"><i>q</i> = <i>κ</i><sub>Q</sub> · <i>J</i><sub>Q</sub>,&nbsp;&nbsp; <i>J</i><sub>Q</sub> = <i>μ ω<sub>n</sub> A B</i></div></div>
+  <div class="row"><div class="lab">Which values occur</div><div class="eq">whole particle: <i>J</i><sub>Q</sub> = <i>m</i> · <i>s</i><sub>Q</sub> &nbsp;⟹&nbsp; <i>q</i> = <i>m</i> Δ,&nbsp;&nbsp; <span style="white-space:nowrap"><i>m</i> = 0, ±1, ±2, …,</span>&nbsp;&nbsp; <span style="white-space:nowrap">Δ = <i>κ</i><sub>Q</sub> <i>s</i><sub>Q</sub></span></div></div>
+  <div class="row"><div class="lab">Energy floor</div><div class="eq"><i>E</i> ≥ (<i>ω</i><sub>1</sub> / <i>κ</i><sub>Q</sub>) |<i>q</i>|,&nbsp; reached by the lowest circular wave</div></div>
+</div>
+<dl class="key">
+  <dt>ω<sub>n</sub> = nπ v<sub>Q</sub> / L<sub>Q</sub></dt><dd>the frequency of the <i>n</i>-th standing wave on the line, <i>n</i> = 1, 2, 3, …</dd>
+  <dt>A, B</dt><dd>the amplitudes of the wave's two values, a quarter cycle apart in timing; the sign of their product is the sign of the charge</dd>
+  <dt>μ = α<sub>Q</sub> L<sub>Q</sub> / 2</dt><dd>the wave's energy scale over the whole line</dd>
+  <dt>κ<sub>Q</sub>, s<sub>Q</sub></dt><dd>charge per unit of turning, and the whole unit of turning (item 4)</dd>
+</dl>
+
+<h2><span class="n">2</span>The Geometry</h2>
+<p>The space is a single dimension of fixed length <i>L</i><sub>Q</sub>, a straight line with both ends fixed. It's orthogonal to space and time, and to all the other internal dimensions: every place and moment of space and time carries its own copy of the line. All its standing waves are one dimensional and span that fixed length. At every point of the line the wave has two values, so what the wave does at one point is a motion in a plane of two values.</p>
+
+<figure>
+<p class="figtitle">The space: a line coming off space</p>
+<svg viewBox="0 0 760 300" role="img" aria-label="A flat sheet stands for two directions of space. From one place on it rises a straight line with fixed ends: the electric dimension, of length L_Q. A standing wave is drawn on the line.">
+  <polygon class="plane" points="60,262 470,262 600,178 190,178"/>
+  <g class="grid">
+    <line x1="142" y1="262" x2="272" y2="178"/><line x1="224" y1="262" x2="354" y2="178"/>
+    <line x1="306" y1="262" x2="436" y2="178"/><line x1="388" y1="262" x2="518" y2="178"/>
+    <line x1="92.5" y1="241" x2="502.5" y2="241"/><line x1="125" y1="220" x2="535" y2="220"/>
+    <line x1="157.5" y1="199" x2="567.5" y2="199"/>
+  </g>
+  <path class="wave" d="M330 220 C 290 172, 290 108, 330 60"/>
+  <path class="wave-d" d="M330 220 C 370 172, 370 108, 330 60"/>
+  <line class="dim" x1="330" y1="220" x2="330" y2="60"/>
+  <line class="bar" x1="318" y1="220" x2="342" y2="220"/>
+  <line class="bar" x1="318" y1="60" x2="342" y2="60"/>
+  <circle class="node" cx="330" cy="220" r="4.5"/>
+  <text class="t-l" x="306" y="224" text-anchor="end">0</text>
+  <text class="t-l" x="306" y="64" text-anchor="end">L<tspan font-size="10" dy="3">Q</tspan></text>
+  <g>
+    <line x1="370" y1="104" x2="408" y2="94" class="ax" style="opacity:.8"/>
+    <text class="t-h" x="414" y="88">The electric dimension</text>
+    <text class="t-l" x="414" y="106">one dimension, fixed length L<tspan font-size="10" dy="3">Q</tspan></text>
+    <text class="t-l" x="414" y="124" dy="-3">charge is encoded here, in how</text>
+    <text class="t-l" x="414" y="139" dy="-3">the wave on this line turns</text>
+  </g>
+  <text class="t-s" x="200" y="286">space (two of its three directions drawn)</text>
+  <text class="t-s" x="342" y="238">one place</text>
+</svg>
+<figcaption>The flat sheet stands for two of the three directions of space. The electric dimension rises from one place, at right angles to them; time and the other internal dimensions are further directions, also at right angles, and are not drawn. Every place and moment has its own copy of this line. The blue curve is the lowest standing wave on the line, at its two extremes.</figcaption>
+</figure>
+
+<h3>(a) The geometries</h3>
+<div class="wrap">
+<table>
+<tr><th>Geometry</th><th>Dimensions</th><th>Description</th></tr>
+<tr><td>The line (the electric dimension)</td><td>1</td><td>A straight line from 0 to <i>L</i><sub>Q</sub>, flat, with two fixed ends. It is not closed into a loop. Every standing wave spans its whole length.</td></tr>
+<tr><td>The plane of values (at each point of the line)</td><td>2</td><td>The wave's two values, (<i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>), with an ordinary flat distance and one chosen sense of turning, so turning one way and turning the other way are physically different.</td></tr>
+</table>
+</div>
+
+<h2><span class="n">3</span>How charge is encoded</h2>
+<p>The two values of a standing wave swing with a shift in timing, so at every point the wave's value goes around a circle or an ellipse: the wave turns, like a jump rope held at both ends. The sense of turning is the sign: one way is +, the other way is −. A swing along a straight line has no turning, so it carries energy but zero charge. The amount of turning, <i>J</i><sub>Q</sub>, is conserved, and <i>q</i> = <i>κ</i><sub>Q</sub> <i>J</i><sub>Q</sub>; a whole particle turns in whole units of <i>s</i><sub>Q</sub>, so its charge comes in whole steps Δ.</p>
+
+<figure>
+<p class="figtitle">The standing waves that can occupy the line</p>
+<svg id="gallery" viewBox="0 0 760 350" role="img" aria-label="Nine panels. Rows: the standing waves n equal 1, 2 and 3 on the line, with 0, 1 and 2 still points between the ends. Columns: turning one way (positive charge), turning the other way (negative charge), swinging along a line (zero charge)."></svg>
+<figcaption>Each row is one standing wave on the line: <i>n</i> = 1, 2, 3, … half-waves between the fixed ends, with the still points (nodes) marked. Each column is one way the wave can move. In the first two columns the wave turns, sweeping out the rings drawn at its widest points; every point of the line turns the same way, and the nodes stay still. In the third it swings in one direction only. In each row the three motions have the same energy; the straight swing is wider by √2. Every ellipse between a circle and a line is also a standing wave, with a turning between the two.</figcaption>
+</figure>
+
+<figure>
+<p class="figtitle">How the wave moves</p>
+<div class="controls" role="group" aria-label="Choose the standing wave">
+  <button type="button" data-n="1" aria-pressed="true">n = 1</button>
+  <button type="button" data-n="2" aria-pressed="false">n = 2</button>
+  <button type="button" data-n="3" aria-pressed="false">n = 3</button>
+  <span class="sp"></span>
+  <button type="button" id="play" aria-pressed="false">Pause</button>
+</div>
+<svg id="anim" viewBox="0 0 760 330" role="img" aria-label="Animation: three waves on the line. The top one turns one way, the middle one turns the other way, the bottom one swings in one direction. On the right, the motion of the wave's two values at one point, seen end-on."></svg>
+<figcaption>The straight grey line is the electric dimension; the coloured curve is the wave on it, drawn in perspective. On the right is the plane of the wave's two values at its widest point, seen end-on: the dot goes around one way (+<i>q</i>), the other way (−<i>q</i>), or back and forth (0). A higher <i>n</i> turns faster, since ω<sub><i>n</i></sub> = <i>n</i>π<i>v</i><sub>Q</sub>/<i>L</i><sub>Q</sub>. The two directions of the swing are the wave's two values, not directions in ordinary space.</figcaption>
+</figure>
+
+<h2><span class="n">4</span>The constants, and how each is fixed</h2>
+<div class="wrap">
+<table>
+<tr><th>Constant</th><th>What it is</th><th>How it is fixed</th></tr>
+<tr><td class="c">κ<sub>Q</sub></td><td>charge per unit of turning</td><td><span class="pill fixed">Fixed</span><br>By Millikan's 1916 photoelectric measurement: the stopping voltage against the light's frequency.</td></tr>
+<tr><td class="c">s<sub>Q</sub></td><td>the whole unit of turning</td><td><span class="pill fixed">Fixed</span><br>By Millikan's oil-drop charge step together with κ<sub>Q</sub>: <i>s</i><sub>Q</sub> = Δ / <i>κ</i><sub>Q</sub>. It comes out at <i>h</i>/2π.</td></tr>
+<tr><td class="c">L<sub>Q</sub></td><td>the line's length</td><td><span class="pill open">Not yet fixed</span><br>Would be fixed by resolving the distance between the two ends.</td></tr>
+<tr><td class="c">v<sub>Q</sub></td><td>the wave speed on the line</td><td><span class="pill open">Not yet fixed</span><br>Count the nodes and time one harmonic: <i>v</i><sub>Q</sub> = <i>L</i><sub>Q</sub> <i>ω<sub>n</sub></i> / (<i>n</i>π). A frequency alone fixes only <i>v</i><sub>Q</sub> / <i>L</i><sub>Q</sub>.</td></tr>
+<tr><td class="c">α<sub>Q</sub></td><td>the energy scale: how much energy a wave of a given size carries</td><td><span class="pill open">Not yet fixed</span><br>Measure the energy delivered to a circular reference wave: <i>α</i><sub>Q</sub> = 2<i>E</i><sub>Q</sub> / (<i>L</i><sub>Q</sub> <i>ω<sub>n</sub></i><sup>2</sup> <i>A</i><sup>2</sup>).</td></tr>
+</table>
+</div>
+<p class="note" style="margin-top:12px">Lean proves each "not yet fixed": every set of values that agrees with the observations has a partner that also agrees and differs in that constant. Lean also proves that none of the three named measurements can be dropped. The fixing of κ<sub>Q</sub> and s<sub>Q</sub> uses the photoelectric relation <span class="label">IMPORT</span> and Stokes drag for the oil drops <span class="label">IMPORT</span>, and the step relation Δ = κ<sub>Q</sub> s<sub>Q</sub> <span class="label">UNTRACED</span>.</p>
+
+<h2><span class="n">5</span>What is not yet understood</h2>
+<ul class="gaps">
+<li><b>Why a whole particle turns only in whole units.</b> This is premise CU-P11 <span class="label">UNTRACED</span>. Its derivation stops exactly here: one full turn brings back every wave, for every value of the turning, so the turn by itself does not select whole units. What would settle it: derive e<sup>2π<i>i</i> <i>J</i><sub>Q</sub>/<i>s</i><sub>Q</sub></sup> = 1 for every complete wave from the electric objects. The document's link for this step points to the Granularity.</li>
+<li><b>Why the conserved turning is the electric charge</b>, <i>q</i> = <i>κ</i><sub>Q</sub> <i>J</i><sub>Q</sub>. This is premise P5 <span class="label">UNTRACED</span>.</li>
+<li><b>Why the space has this form:</b> a line with two fixed ends, two values at each point with one sense of turning, and this wave law. These are premises P1–P4 and P6 <span class="label">UNTRACED</span>: chosen, and not yet derived from the Geometry, Granularity and Collapse.</li>
+</ul>
+
+<footer>
+<p><b>Sources.</b> The construction of the space: <a href="https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Electric-Charge/">Electric Charge from an Internal Standing Wave</a>. The available values: <a href="https://chrisbergstrombeamish.github.io/general-relativity/Internal-Spaces/Electric-Charge/Patterns.html">The pattern of the electric charge space</a>. The Lean verification: <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/main/internal-spaces/Electric-Charge">claims page</a> and the <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/reports/pilot/P/REPORT.md">constants report</a>. The status of κ<sub>Q</sub> and s<sub>Q</sub> is the closing document's, whose historical Millikan rows fix them.</p>
+<p class="note">Labels: UNTRACED, a premise whose source is not yet traced to the Geometry, Granularity, Collapse or a raw observation; IMPORT, a relation taken from standard physics.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function markers(svg) {
+    var defs = el("defs", {}, svg);
+    ["plus", "minus", "zero"].forEach(function (k) {
+      var m = el("marker", {id: svg.id + "-ah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse", "class": "mk"}, defs);
+      el("path", {d: "M0 0 L10 5 L0 10 z", "class": "f-" + k}, m);
+    });
+  }
+  function icon(svg, kind, cx, cy, r) {
+    var mk = "url(#" + svg.id + "-ah-" + kind + ")";
+    if (kind === "plus") {
+      el("circle", {cx: cx, cy: cy, r: r, fill: "none", "class": "s-plus o35", "stroke-width": "1.6"}, svg);
+      el("path", {d: "M" + (cx + r) + " " + cy + " A" + r + " " + r + " 0 1 0 " + cx + " " + (cy + r),
+        fill: "none", "class": "s-plus", "stroke-width": "2", "marker-end": mk}, svg);
+    } else if (kind === "minus") {
+      el("circle", {cx: cx, cy: cy, r: r, fill: "none", "class": "s-minus o35", "stroke-width": "1.6"}, svg);
+      el("path", {d: "M" + (cx + r) + " " + cy + " A" + r + " " + r + " 0 1 1 " + cx + " " + (cy - r),
+        fill: "none", "class": "s-minus", "stroke-width": "2", "marker-end": mk}, svg);
+    } else {
+      el("line", {x1: cx, y1: cy + r, x2: cx, y2: cy - r, "class": "s-zero", "stroke-width": "2",
+        "marker-start": mk, "marker-end": mk}, svg);
+    }
+  }
+  function sine(x0, y0, w, amp, n, steps) {
+    var d = "";
+    for (var i = 0; i <= steps; i++) {
+      var s = i / steps;
+      d += (i ? "L" : "M") + (x0 + s * w).toFixed(1) + " " + (y0 - amp * Math.sin(n * Math.PI * s)).toFixed(1);
+    }
+    return d;
+  }
+  var COLS = [
+    {kind: "plus", title: "Turning one way", q: "+q"},
+    {kind: "minus", title: "Turning the other way", q: "−q"},
+    {kind: "zero", title: "Swinging along a line", q: "q = 0"}
+  ];
+
+  /* The gallery: n = 1, 2, 3 by the three motions. */
+  var g = document.getElementById("gallery");
+  markers(g);
+  var cxs = [180, 410, 640], A = 21, SW = 95;
+  COLS.forEach(function (c, j) {
+    el("text", {x: cxs[j], y: 22, "text-anchor": "middle", "class": "t-h"}, g).textContent = c.title;
+    icon(g, c.kind, cxs[j] - 18, 46, 10);
+    el("text", {x: cxs[j] - 1, y: 51, "class": "t-l"}, g).textContent = c.q;
+  });
+  for (var n = 1; n <= 3; n++) {
+    var y = 112 + (n - 1) * 92;
+    el("text", {x: 14, y: y + 4, "class": "t-h"}, g).textContent = "n = " + n;
+    COLS.forEach(function (c, j) {
+      var x0 = cxs[j] - SW, w = 2 * SW, amp = c.kind === "zero" ? A * Math.SQRT2 : A;
+      var cls = "s-" + c.kind;
+      el("line", {x1: x0, y1: y, x2: x0 + w, y2: y, "class": "ax"}, g);
+      el("path", {d: sine(x0, y, w, amp, n, 60), "class": "env " + cls}, g);
+      el("path", {d: sine(x0, y, w, -amp, n, 60), "class": "env-d " + cls}, g);
+      for (var k = 0; k < n; k++) {
+        var xa = x0 + w * (2 * k + 1) / (2 * n);
+        if (c.kind === "zero") {
+          el("line", {x1: xa, y1: y + amp - 5, x2: xa, y2: y - amp + 5, "class": cls, "stroke-width": "1.4",
+            "marker-start": "url(#gallery-ah-zero)", "marker-end": "url(#gallery-ah-zero)"}, g);
+        } else {
+          el("ellipse", {cx: xa, cy: y, rx: 6.5, ry: amp, "class": "ring " + cls}, g);
+        }
+      }
+      for (var k2 = 1; k2 < n; k2++) el("circle", {cx: x0 + w * k2 / n, cy: y, r: 3, "class": "node"}, g);
+      el("line", {x1: x0, y1: y - 11, x2: x0, y2: y + 11, "class": "bar"}, g);
+      el("line", {x1: x0 + w, y1: y - 11, x2: x0 + w, y2: y + 11, "class": "bar"}, g);
+    });
+  }
+
+  /* The animation: the three motions for the chosen n. */
+  var a = document.getElementById("anim");
+  markers(a);
+  var ROWY = [72, 172, 272], X0 = 130, W = 400, AMP = 27, PX = 665, PR = 34;
+  var ropes = [], dots = [], pdots = [];
+  COLS.forEach(function (c, j) {
+    var y = ROWY[j], cls = "s-" + c.kind;
+    icon(a, c.kind, 26, y, 10);
+    el("text", {x: 44, y: y - 2, "class": "t-h"}, a).textContent = c.q;
+    el("text", {x: 44, y: y + 14, "class": "t-s"}, a).textContent = c.kind === "zero" ? "swing" : "turn";
+    el("line", {x1: X0, y1: y, x2: X0 + W, y2: y, "class": "ax"}, a);
+    el("line", {x1: X0, y1: y - 12, x2: X0, y2: y + 12, "class": "bar"}, a);
+    el("line", {x1: X0 + W, y1: y - 12, x2: X0 + W, y2: y + 12, "class": "bar"}, a);
+    c.orbit = el("path", {"class": "orbit " + cls}, a);
+    ropes.push(el("path", {"class": "rope " + cls}, a));
+    dots.push(el("circle", {r: 4, "class": "f-" + c.kind}, a));
+    if (c.kind === "zero") {
+      el("line", {x1: PX, y1: y + PR, x2: PX, y2: y - PR, "class": "orbit " + cls, style: "opacity:.5"}, a);
+    } else {
+      el("circle", {cx: PX, cy: y, r: PR * 0.707, "class": "orbit " + cls, style: "opacity:.5"}, a);
+    }
+    el("line", {x1: PX - PR - 6, y1: y, x2: PX + PR + 6, y2: y, "class": "ax", style: "opacity:.3"}, a);
+    el("line", {x1: PX, y1: y - PR - 6, x2: PX, y2: y + PR + 6, "class": "ax", style: "opacity:.3"}, a);
+    pdots.push(el("circle", {r: 4.5, "class": "f-" + c.kind}, a));
+  });
+  el("text", {x: PX, y: 318, "text-anchor": "middle", "class": "t-s"}, a).textContent = "the two values, end-on";
+  el("text", {x: X0 + W / 2, y: 318, "text-anchor": "middle", "class": "t-s"}, a).textContent = "the wave on the line, fixed at both ends";
+
+  /* values (u1, u2) of each motion at phase th, per unit of the profile */
+  function values(kind, th) {
+    if (kind === "plus") return [Math.cos(th), Math.sin(th)];
+    if (kind === "minus") return [Math.cos(th), -Math.sin(th)];
+    return [0, Math.SQRT2 * Math.cos(th)];
+  }
+  /* perspective: u2 is drawn upward, u1 recedes up and to the right */
+  function proj(xs, y, u1, u2) { return [xs + 0.45 * u1, y - u2 - 0.30 * u1]; }
+
+  var N = 1, th = 0, playing = true, last = null;
+  function orbits() {
+    COLS.forEach(function (c, j) {
+      var xa = X0 + W / (2 * N), d = "";
+      for (var i = 0; i <= 48; i++) {
+        var v = values(c.kind, 2 * Math.PI * i / 48), p = proj(xa, ROWY[j], AMP * v[0], AMP * v[1]);
+        d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
+      }
+      c.orbit.setAttribute("d", d);
+    });
+  }
+  function draw() {
+    COLS.forEach(function (c, j) {
+      var v = values(c.kind, th), y = ROWY[j], d = "";
+      for (var i = 0; i <= 80; i++) {
+        var s = i / 80, f = Math.sin(N * Math.PI * s);
+        var p = proj(X0 + s * W, y, AMP * f * v[0], AMP * f * v[1]);
+        d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
+      }
+      ropes[j].setAttribute("d", d);
+      var pa = proj(X0 + W / (2 * N), y, AMP * v[0], AMP * v[1]);
+      dots[j].setAttribute("cx", pa[0].toFixed(1)); dots[j].setAttribute("cy", pa[1].toFixed(1));
+      var sc = PR * 0.707;
+      pdots[j].setAttribute("cx", (PX + sc * v[0]).toFixed(1));
+      pdots[j].setAttribute("cy", (y - sc * v[1]).toFixed(1));
+    });
+  }
+  function frame(t) {
+    if (last !== null && playing) th += N * 1.5 * Math.min(0.05, (t - last) / 1000);
+    last = t;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); }
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      orbits(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  th = 0.6;
+  orbits(); draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
