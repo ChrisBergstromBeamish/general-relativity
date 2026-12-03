@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How This Project Is Organised</title>
+<style>
+:root{--bg:#fffefa;--fg:#1d1d1b;--link:#204f59;--muted:#55595c;--box:#f3f1ea;--line:#c9c5b8}
+@media (prefers-color-scheme: dark){:root{--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42}}
+body{font-family:Georgia,"Times New Roman",serif;max-width:820px;margin:40px auto;padding:0 18px;line-height:1.6;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.15em}
+.kicker{color:var(--muted);font-size:.9em;letter-spacing:.04em;text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-size:.96em;margin:1em 0}
+td,th{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+th{background:var(--box)}
+blockquote{margin:1em 0;padding:.3em 1.1em;border-left:4px solid var(--line);background:var(--box)}
+li{margin:0 0 .45em}
+.muted{color:var(--muted);font-size:.93em}
+</style>
+</head>
+<body>
+<p class="kicker">Reference page</p>
+<h1>How This Project Is Organised</h1>
+<p><a href="index.html">Back to the main page</a></p>
+
+<h2>The idea</h2>
+<p>This project is written the way a software project is written. A good software project explains its main logic up front, all together, and hides the details one level down, behind names. You can read the main logic in a minute, and you can open any name to see exactly what is behind it. We use the same arrangement for physics, because the claims made here depart from established physics, and a reader has to be able to see the whole argument at once and then check every part of it.</p>
+<blockquote>The author (1 December 2026): "We write functions and call functions." And: "Each line of pseudo code will be a premise. We can use comments to describe the logic, but the comments cannot be load bearing."</blockquote>
+
+<h2>The parts, and what each one is in a software project</h2>
+<table>
+<tr><th>In this project</th><th>In a software project</th><th>What it does</th></tr>
+<tr><td>The main page</td><td>The readme</td><td>The main logic. One claim for each document, in one or two sentences, each linked to its document and to its proofs.</td></tr>
+<tr><td>A document</td><td>A function</td><td>One claim and one simple argument for it. It says exactly where it goes against established physics. It calls proofs by name.</td></tr>
+<tr><td>A Lean proof</td><td>Compiled code</td><td>A mathematical statement that a computer has checked, step by step. If it compiles, the statement follows from its stated inputs.</td></tr>
+<tr><td><a href="AXIOMS_GR_v0.2.html">The axioms document</a></td><td>An include file</td><td>The definitions and axioms that every document uses. A document does not restate them; it includes them.</td></tr>
+<tr><td>Words</td><td>Comments</td><td>They explain. They carry nothing.</td></tr>
+<tr><td>Mathematics</td><td>The code</td><td>It carries the claim. Where words and mathematics seem to differ, the mathematics leads.</td></tr>
+</table>
+
+<h2>How the details are abstracted</h2>
+<ol>
+<li><b>Every claim is stated twice.</b> First in words, marked "not load bearing". Then in mathematics, marked "load bearing". Nothing rests on the words.</li>
+<li><b>Every formula that is proved links to its proof.</b> The link goes to the exact line of the Lean file, and the link's text is the proof's name.</li>
+<li><b>Each level holds only what its reader needs.</b> The main page holds claims. A document holds the argument for one claim. A Lean file holds the proof of one step. To go deeper, follow a link; to see the whole, go back up.</li>
+<li><b>Every departure from established physics is named.</b> Each document lists, before its argument, what established physics says, what the document says instead, the mathematics of the exact difference, and the Lean proof of that line.</li>
+<li><b>The status of every proof is stated.</b> PROVED means built, checked by Lean's kernel, and independently reviewed. PROVED, REVIEW PENDING means built and checked by Lean's kernel, with the independent review still to come. LEAN PROOF TO COME marks a general proof that is not yet written; its link, marked with a dashed border, goes to the file where it will stand.</li>
+</ol>
+
+<h2>How to check a claim yourself</h2>
+<ol>
+<li>Read the claim on the main page, in mathematics.</li>
+<li>Open its document and find the same formula in the argument.</li>
+<li>Follow the link beside the formula to the Lean statement, and compare the two.</li>
+<li>Look up any term you do not know in the axioms document.</li>
+</ol>
+<p class="muted">An AI assistant can do steps 2 to 4 for you: give it the document and the Lean file and ask whether the Lean statement says exactly what the formula says.</p>
+</body>
+</html>

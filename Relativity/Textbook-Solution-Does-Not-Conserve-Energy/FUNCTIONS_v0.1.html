@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Functions</title>
+<style>
+:root{--bg:#fffefa;--fg:#1d1d1b;--link:#204f59;--muted:#55595c;--box:#f3f1ea;--line:#c9c5b8;--load:#204f59}
+@media (prefers-color-scheme: dark){:root{--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42;--load:#8ab4e0}}
+body{font-family:Georgia,"Times New Roman",serif;max-width:940px;margin:40px auto;padding:0 18px;line-height:1.6;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.2em;margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:.15em}
+h3{font-size:1.05em;margin:1.5em 0 .4em}
+.kicker{color:var(--muted);font-size:.9em;letter-spacing:.04em;text-transform:uppercase}
+.note{background:var(--box);padding:12px 18px;border-left:4px solid var(--line);font-size:.96em}
+.def{border-left:4px solid var(--load);padding:.2em 0 .2em 1em;margin:1em 0}
+.tag{display:inline-block;font:600 .72em/1.6 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:0 .55em;border-radius:3px;vertical-align:.1em;white-space:nowrap}
+.tag.words{background:var(--box);color:var(--muted);border:1px solid var(--line)}
+.tag.math{background:var(--load);color:var(--bg)}
+.tag.done{background:var(--box);color:var(--fg);border:1px solid var(--load)}
+.tag.todo{background:var(--fg);color:var(--bg)}
+.lead{color:var(--muted);font-size:.95em;margin:.4em 0 .6em}
+.status{color:var(--muted);font-size:.9em}
+table.fn{border-collapse:collapse;width:100%;font-size:.93em;margin:.6em 0}
+table.fn td,table.fn th{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+table.fn th{background:var(--box);font-weight:400}
+table.fn{table-layout:fixed}
+table.fn th:first-child,table.fn td.id{width:3.2em}
+table.fn td.id{white-space:nowrap;font:600 .85em/1.9 system-ui,sans-serif;color:var(--muted)}
+table.fn td.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.03em}
+code,.fname{font:.86em/1.5 ui-monospace,Consolas,"Cascadia Mono",monospace}
+.fname{font-weight:600}
+.lean{font:.84em/1.5 ui-monospace,Consolas,monospace}
+.lean a{text-decoration:none;border-bottom:1px dotted var(--link)}
+pre.pseudo{font:.86em/1.55 ui-monospace,Consolas,"Cascadia Mono",monospace;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre}
+pre.pseudo .c{color:var(--muted);font-style:italic}
+ul.plain{padding-left:1.2em}
+li{margin:0 0 .4em}
+.four{border:1px solid var(--line);border-radius:6px;padding:10px 18px;margin:1em 0}
+.four h4{margin:.9em 0 .25em;font:600 .8em/1.6 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<p class="kicker">Reference</p>
+<h1>The Functions</h1>
+<p><a href="index.html">Back to the main page</a></p>
+
+<p class="note">A function here is a result that has been proved once and given a name. It has an input and an output. A later document calls it by name; it does not prove it again. The <a href="AXIOMS_GR_v0.2.html">axioms page</a> is the file of shared definitions. This page is the library of proved results that are built on them. Each function is carried by one or more Lean proofs, which a computer has checked, and each Lean proof has a <a href="https://github.com/ChrisBergstromBeamish/physics-proofs">physics proof</a> for readers.</p>
+
+<h2 id="header">How each document uses the library</h2>
+<p>Every document opens with the same four-part header, so a reader sees at once what is new in it.</p>
+<div class="four">
+<h4>1. Requires</h4>
+<p>The definitions it includes, from the axioms page.</p>
+<h4>2. Already proved</h4>
+<p>The functions it calls, each with a link to where it was proved. Nothing here is argued again.</p>
+<h4>3. Proves here</h4>
+<p>The remaining proof obligations: what this document has to show that no earlier document shows.</p>
+<h4>4. Exports</h4>
+<p>The functions that those obligations become once they are proved, for the documents below to call.</p>
+</div>
+<p>In the pseudo code of each document, <b>include</b> takes a definition, <b>call</b> uses a function that is already proved, <b>prove</b> marks a remaining obligation, and <b>return</b> is the document's own result.</p>
+
+<h2 id="d1">Document 1 exports seven functions</h2>
+<p class="lead"><a href="Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">General Relativity's Definition of Conservation Is Incorrect</a>. Each is carried by the Lean proofs in its row, all public; one part of F1.2, the amount of energy for every clock, is a Lean proof to come.</p>
+<table class="fn">
+<tr><th></th><th>Function</th><th>In</th><th><span class="tag math">Out · load bearing</span></th><th>Lean</th></tr>
+<tr id="F1-1"><td class="id">F1.1</td><td><span class="fname">einsteins_<wbr>test_<wbr>always_<wbr>passes</span></td><td>Every symmetric metric g with three continuous derivatives and det g ≠ 0 on an open set</td><td class="m">G<sub>μν</sub> = κT<sub>μν</sub> with T = G/κ, and ∇<sub>μ</sub>T<sup>μν</sup> = 0</td><td class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029">gr_<wbr>test_<wbr>passes_<wbr>every_<wbr>metric</a></td></tr>
+<tr id="F1-2"><td class="id">F1.2</td><td><span class="fname">test_<wbr>passes_<wbr>with_<wbr>energy_<wbr>missing_<wbr>constant_<wbr>or_<wbr>extra</span></td><td>N bodies of arbitrary shape; every clock rate f with the clock step ∇<sub>x</sub>f = g/C² and every amount m in each observer's law, on every open set D of moments and places</td><td class="m">The test holds (F1.1). m = 𝓜 in every law and f · m = 𝓜 on D ⟹ f = 1 and g = 0 on D: wherever a force acts, one fixed number does not keep f · m = 𝓜. Where f ≠ 0 on D: f · m = 𝓜 on D ⟺ m = 𝓜/f on D. For every clock, f · m below, equal to or above 𝓜 as the clock is: the Lean proof to come</td><td class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_<wbr>conserved_<wbr>only_<wbr>without_<wbr>gravity</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_<wbr>iff_<wbr>law_<wbr>holds_<wbr>amountRead</a><br><a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a></td></tr>
+<tr id="F1-3"><td class="id">F1.3</td><td><span class="fname">fixed_<wbr>number_<wbr>is_<wbr>right_<wbr>only_<wbr>where_<wbr>no_<wbr>force_<wbr>acts</span></td><td>N bodies of arbitrary shape; the same number 𝓜 in every observer's law; ∇<sub>x</sub>f = g/C²; f · 𝓜 = 𝓜 at every moment and place of an open set D</td><td class="m">f = 1 and g = 0 at every moment and place of D</td><td class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_<wbr>conserved_<wbr>only_<wbr>without_<wbr>gravity</a></td></tr>
+<tr id="F1-4"><td class="id">F1.4</td><td><span class="fname">fixed_<wbr>number_<wbr>is_<wbr>off_<wbr>between_<wbr>places</span></td><td>Places with the clock rates f<sub>1</sub> and f<sub>2</sub></td><td class="m">𝓜 − f<sub>2</sub> · (𝓜/f<sub>1</sub>) = 𝓜 (1 − f<sub>2</sub>/f<sub>1</sub>), zero only if f<sub>1</sub> = f<sub>2</sub></td><td class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean#L85">not_<wbr>updated_<wbr>count_<wbr>fails</a></td></tr>
+<tr id="F1-5"><td class="id">F1.5</td><td><span class="fname">clocks_<wbr>agree_<wbr>only_<wbr>in_<wbr>the_<wbr>special_<wbr>case</span></td><td>N places, and f′ = g/C² on the paths between them</td><td class="m">f<sub>1</sub> = f<sub>2</sub> exactly when ∫ g dℓ / C² = 0 along the path. Along every path from a out to infinite distance, in any arrangement: f(a) = exp(−I), with I the integral of f · dr along it; f(a) &lt; 1 exactly when I &gt; 0, and f &lt; 1 at every place of a path along which the holding acceleration, taken along the path, is positive. f(a) = 1 exactly when the integral from a out to infinite distance is zero</td><td class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L59">same_<wbr>clock_<wbr>iff_<wbr>fdr_<wbr>integral_<wbr>zero</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L65">clock_<wbr>eq_<wbr>exp_<wbr>neg_<wbr>fdr_<wbr>integral</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L133">clock_<wbr>eq_<wbr>exp_<wbr>neg_<wbr>fdr_<wbr>integral_<wbr>path</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L85">clock_<wbr>compare_<wbr>one_<wbr>iff_<wbr>fdr_<wbr>integral</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L99">clock_<wbr>lt_<wbr>one_<wbr>of_<wbr>g_<wbr>pos</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L112">clock_<wbr>one_<wbr>iff_<wbr>fdr_<wbr>integral_<wbr>to_<wbr>infinity_<wbr>zero</a></td></tr>
+<tr id="F1-6"><td class="id">F1.6</td><td><span class="fname">source_<wbr>zero_<wbr>is_<wbr>a_<wbr>separate_<wbr>premise</span></td><td>Any metric, with the source set to zero</td><td class="m">The test holds exactly when G<sub>μν</sub> = 0. ∇<sub>μ</sub>0 = 0 for every metric</td><td class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/GRConservationValues.lean#L85">grConserves_<wbr>zero_<wbr>iff</a></td></tr>
+<tr id="F1-7"><td class="id">F1.7</td><td><span class="fname">einsteins_<wbr>definition_<wbr>of_<wbr>conservation_<wbr>is_<wbr>incorrect</span><br><span class="lead">the document's return</span></td><td>F1.1 and F1.2</td><td class="m">The test holds whether or not f · m = 𝓜. So it is not the conservation of energy</td><td class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029">gr_<wbr>test_<wbr>passes_<wbr>every_<wbr>metric</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_<wbr>conserved_<wbr>only_<wbr>without_<wbr>gravity</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_<wbr>iff_<wbr>law_<wbr>holds_<wbr>amountRead</a></td></tr>
+</table>
+
+<h2 id="d2">Document 2, planned on the library</h2>
+<p class="lead">Title, set by the author: "Einstein's Equations Hold the Amount of Energy as the Constant 𝓜 Where Conservation Requires the Variable 𝓜/f(r)".</p>
+
+<div class="four">
+<h4>1. Requires</h4>
+<p><span class="fname">conserved</span>: the amount of energy does not change; exactly, f(r) · m(r) = 𝓜 at every place (<a href="AXIOMS_GR_v0.2.html#A3-3">axioms page, A3.3</a>). The document restates it in one line and links there.</p>
+
+<h4>2. Already proved, in document 1</h4>
+<ul class="plain">
+<li><span class="fname">einsteins_<wbr>test_<wbr>always_<wbr>passes</span> and <span class="fname">einsteins_<wbr>definition_<wbr>of_<wbr>conservation_<wbr>is_<wbr>incorrect</span>: Einstein's formulas satisfy conservation as he defined it, and his definition is wrong. One line and a link.</li>
+<li><span class="fname">fixed_<wbr>number_<wbr>is_<wbr>right_<wbr>only_<wbr>where_<wbr>no_<wbr>force_<wbr>acts</span>, <span class="fname">fixed_<wbr>number_<wbr>is_<wbr>off_<wbr>between_<wbr>places</span> and <span class="fname">clocks_<wbr>agree_<wbr>only_<wbr>in_<wbr>the_<wbr>special_<wbr>case</span>: a constant is the amount of energy only in the special case.</li>
+</ul>
+
+<h4>3. Proves here</h4>
+<table class="fn">
+<tr><th></th><th>Obligation</th><th>Where it stands</th></tr>
+<tr><td class="id">O2.1</td><td><b>Exactly where Einstein's formulas hold the constant.</b> The lines of his derivation, and of Schwarzschild's solution, in which the amount of energy of the source is written as one number, fixed at infinite distance and the same for every observer.</td><td><span class="tag todo">To do</span> An exhibit, not a Lean proof: the lines are quoted from the original papers, with page and equation number. This is the one obligation that is new work.</td></tr>
+<tr><td class="id">O2.2</td><td><b>With the constant, conservation is violated.</b> For N bodies of arbitrary shape, on every open set of moments and places: with 𝓜 in every observer's law and the clock step ∇<sub>x</sub>f = g/C², <span class="fname">conserved</span> gives f = 1 and no force at every moment and place of the set, and every law gives no acceleration with the amount 𝓜. Wherever a force acts, the constant together with <span class="fname">conserved</span> is a contradiction. The amount of energy in A's units that the constant gives, for every clock: the Lean proof to come.</td><td><span class="tag done">PROVED</span> built, replayed by Lean's kernel checker, independently reviewed on 3 December (REV-7), public since 3 December: <span class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_<wbr>conserved_<wbr>only_<wbr>without_<wbr>gravity</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L257">static_<wbr>conserved_<wbr>law_<wbr>gives_<wbr>no_<wbr>acceleration</a></span>. <span class="tag todo">LEAN PROOF TO COME</span> <span class="lean"><a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a></span></td></tr>
+<tr><td class="id">O2.3</td><td><b>Einstein's own solution does not hold the constant.</b> <b>TEXTBOOK CASE.</b> In the textbook's solution for a body at rest, at every r &gt; L the observer on a platform feels g = G(𝓜/f)/r², and G𝓜/r² &lt; g. The condition r &gt; L is the edge of that formula; there is no difference between inside and outside L. The 1 in the formula is fixed at infinite distance, the special case where f = 1 and the fixed number is right. So the formula is written in A's units, and L in it is a length in A's units. The general case is each observer's law with 𝓜/f, at every moment and place, for N bodies of arbitrary shape (O2.4; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L113">ConservedOn</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_<wbr>iff_<wbr>law_<wbr>holds_<wbr>amountRead</a>).</td><td><span class="tag done">Proved</span> <span class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/AgreementIsNotConfirmation.lean#L92">schwarzschild_<wbr>violates_<wbr>static_<wbr>constant</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/AgreementIsNotConfirmation.lean#L77">schwarzschild_<wbr>holding_<wbr>acceleration_<wbr>carries_<wbr>function</a></span></td></tr>
+<tr><td class="id">O2.4</td><td><b>The corrected version conserves energy.</b> With the variable m = 𝓜/f in each observer's law, f · m = 𝓜 at every moment and place, for N bodies of arbitrary shape. Its clock rate at every moment and place, from conservation through f · dr, and its rulers along and across the force: the Lean proofs to come.</td><td><span class="tag done">PROVED</span> built, replayed by Lean's kernel checker, independently reviewed on 3 December (REV-7), public since 3 December: <span class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_<wbr>iff_<wbr>law_<wbr>holds_<wbr>amountRead</a></span>. <span class="tag todo">LEAN PROOF TO COME</span> <span class="lean"><a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>, <a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean">Lean proof to come: <code>General/Scale.lean</code></a></span></td></tr>
+<tr><td class="id">O2.5</td><td><b>Only this variable does.</b> For N bodies of arbitrary shape, wherever the clock rate is not zero: f · m = 𝓜 at every moment and place exactly when every observer's law holds 𝓜/f. Where every other law gives too little and where too much, for every clock: the Lean proof to come.</td><td><span class="tag done">PROVED</span> built, replayed by Lean's kernel checker, independently reviewed on 3 December (REV-7), public since 3 December: <span class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_<wbr>iff_<wbr>law_<wbr>holds_<wbr>amountRead</a></span>. <span class="tag todo">LEAN PROOF TO COME</span> <span class="lean"><a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a></span></td></tr>
+<tr><td class="id">O2.6</td><td><b>The corrected version and Einstein's vacuum equations.</b> Which statement about the curvature of the clocks and rulers is equivalent to conservation, for N bodies of arbitrary shape, is derived in Document 6, and no field equation is used to get the clocks and rulers. <b>TEXTBOOK CASE.</b> The textbook solution has the right clocks because it carries the variable: Schwarzschild's exterior satisfies the f · dr steps with 𝓜/f and fails the law with the one fixed number. The general case is each observer's law with 𝓜/f, at every moment and place, for N bodies of arbitrary shape (O2.4).</td><td><span class="tag todo">LEAN PROOF TO COME</span> <span class="lean"><a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean">Lean proof to come: <code>General/FieldEquations.lean</code></a></span>. The textbook case: <span class="tag done">Proved</span> <span class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/AgreementIsNotConfirmation.lean#L115">exterior_<wbr>agreement_<wbr>is_<wbr>the_<wbr>function</a></span>; the general case: <span class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_<wbr>iff_<wbr>law_<wbr>holds_<wbr>amountRead</a></span></td></tr>
+</table>
+
+<h4>4. Exports</h4>
+<table class="fn">
+<tr><th></th><th>Function</th><th><span class="tag math">Out · load bearing</span></th><th>From</th></tr>
+<tr><td class="id">F2.1</td><td><span class="fname">where_<wbr>einstein_<wbr>writes_<wbr>the_<wbr>constant</span></td><td class="m">The quoted lines: the source's amount of energy as one number 𝓜 for every observer</td><td>O2.1</td></tr>
+<tr><td class="id">F2.2</td><td><span class="fname">constant_<wbr>violates_<wbr>conservation</span></td><td class="m">For N bodies of arbitrary shape, on every open set D of moments and places, with ∇<sub>x</sub>f = g/C²: m = 𝓜 in every law and f · m = 𝓜 on D ⟹ f = 1 and g = 0 on D. So wherever a force acts, m = 𝓜 in every law does not keep f · m = 𝓜</td><td>O2.2</td></tr>
+<tr><td class="id">F2.3</td><td><span class="fname">einsteins_<wbr>own_<wbr>solution_<wbr>does_<wbr>not_<wbr>hold_<wbr>the_<wbr>constant</span></td><td class="m">The textbook case, for every r &gt; L (the edge of the formula; there is no difference between inside and outside L): G𝓜/r² &lt; g(r) = G(𝓜/f)/r²</td><td>O2.3</td></tr>
+<tr><td class="id">F2.4</td><td><span class="fname">corrected_<wbr>law_<wbr>conserves</span></td><td class="m">m = 𝓜/f ⟹ f · m = 𝓜 at every moment and place, for N bodies of arbitrary shape; its clock rate and rulers at every moment and place from the Lean proofs to come</td><td>O2.4</td></tr>
+<tr><td class="id">F2.5</td><td><span class="fname">only_<wbr>the_<wbr>variable_<wbr>conserves</span></td><td class="m">For N bodies of arbitrary shape, where f ≠ 0: f · m = 𝓜 at every moment and place ⟺ m = 𝓜/f at every moment and place</td><td>O2.5</td></tr>
+<tr><td class="id">F2.6</td><td><span class="fname">corrected_<wbr>version_<wbr>gives_<wbr>einsteins_<wbr>vacuum_<wbr>equations</span></td><td class="m">Which statement about the curvature of the clocks and rulers is equivalent to conservation, for N bodies of arbitrary shape: derived in Document 6, from the Lean proof to come</td><td>O2.6</td></tr>
+<tr><td class="id">F2.7</td><td><span class="fname">constant_<wbr>where_<wbr>the_<wbr>variable_<wbr>belongs</span><br><span class="lead">the document's return</span></td><td class="m">The constant 𝓜 violates conservation wherever a force acts; the variable 𝓜/f(r), and no other law, conserves it</td><td>F2.1 to F2.6</td></tr>
+</table>
+</div>
+
+<p><span class="tag math">Document 2, as pseudo code</span></p>
+<pre class="pseudo">
+<b>main</b> constant_where_the_variable_belongs:
+
+    <b>include</b> conserved                                    <span class="c">// axioms page: f(r) · m(r) = 𝓜 at every place</span>
+
+    <span class="c">// 1. Einstein's formulas satisfy conservation as he defined it. His definition is wrong.</span>
+    <b>call</b> einsteins_test_always_passes                      <span class="c">// document 1</span>
+    <b>call</b> einsteins_definition_of_conservation_is_incorrect  <span class="c">// document 1</span>
+
+    <span class="c">// 2. His formulas violate conservation as properly derived.</span>
+    <b>prove</b> where_einstein_writes_the_constant               <span class="c">// NEW: his own lines, quoted</span>
+    <b>call</b> fixed_number_is_right_only_where_no_force_acts    <span class="c">// document 1</span>
+    <b>call</b> fixed_number_is_off_between_places            <span class="c">// document 1</span>
+    <b>call</b> clocks_agree_only_in_the_special_case             <span class="c">// document 1</span>
+    <b>prove</b> constant_violates_conservation                   <span class="c">// general Lean on file; the amount for every clock to come</span>
+    <b>prove</b> einsteins_own_solution_does_not_hold_the_constant <span class="c">// Lean on file (the textbook case)</span>
+
+    <span class="c">// 3. The corrected version, and it conserves energy.</span>
+    <b>prove</b> corrected_law_conserves                           <span class="c">// general Lean on file; the clock and rulers to come</span>
+    <b>prove</b> only_the_variable_conserves                       <span class="c">// general Lean on file; the amount for every clock to come</span>
+    <b>prove</b> corrected_version_gives_einsteins_vacuum_equations <span class="c">// Lean proof to come, Document 6</span>
+
+    <b>return</b> constant_where_the_variable_belongs
+</pre>
+
+<h3 id="d2-rest">What else document 2 carries</h3>
+<p><b>The exhibit (obligation O2.1).</b> The lines are quoted from Einstein's 1915 and 1916 papers and from Schwarzschild's 1916 paper, each with the paper, the section, the page and the equation number. Then three sentences: which symbol is the constant; that it is one number for every observer; and what the variable is that belongs there.</p>
+<p><b>Exactly where it goes against established physics.</b> Four entries, each with its five parts, as in document 1:</p>
+<ol>
+<li>"The amount of energy of the source is one number, fixed far away, the same for every observer."</li>
+<li>"The clocks and rulers outside one body confirm Einstein's equations." <b>TEXTBOOK CASE.</b> Here they belong to the variable: Schwarzschild's exterior satisfies the f · dr steps with 𝓜/f and fails the law with the one fixed number. The general case is the clocks and rulers of N bodies of arbitrary shape from conservation, and the statement about their curvature that is equivalent to conservation, derived in Document 6 (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>; <a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean">Lean proof to come: <code>General/FieldEquations.lean</code></a>).</li>
+<li>"Einstein's field equations follow from the conservation laws."</li>
+<li>The reply a physicist will make: "General relativity never says that an observer's own law holds 𝓜; you refute a statement nobody makes." It is answered with the exhibit and with the two proofs on his own solution.</li>
+</ol>
+<p><b>Figures.</b> The amount of energy in A's units for every clock, as the Lean proof to come gives it (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>). As a toy calculation, not load bearing: the clocks of the constant and of the variable, 1 − L/(2r) and √(1 − L/r), against r/L.</p>
+<p><b>Length.</b> No more than about 3,500 words from the title to the end of the mathematics, because most of the document is calls.</p>
+<p><b>Not in document 2.</b> Forces that change in time, and the machine: documents 3 and 4. In the conservation laws there is no difference between inside and outside L, so no document treats the inside of L apart.</p>
+
+<h2 id="d3">Documents 3 and 4, on the same library</h2>
+<table class="fn">
+<tr><th>Document</th><th>Calls</th><th>Proves here</th><th>Exports</th></tr>
+<tr><td><b>3. Conservation Is Violated in Einstein's Equations.</b> The one number is wrong at every place where a force acts, at every distance: there is no difference between inside and outside L.</td><td>F1.3, F1.4, F1.5; F2.2, F2.3</td><td>
+<span class="tag todo">To do, general</span> Einstein's own solution violates conservation at every distance (there is no difference between inside and outside L); no ruler serves N bodies of different energy, and the amounts of N bodies cannot be added as fixed numbers; the law of free fall at every distance, derived in Lean from his metric.<br>
+<span class="tag todo">Not general</span> The proofs written so far are confined to the radii where his clock formula is not positive, or are written for a fixed number of bodies. Each is replaced by the general proof, and then taken out of the documents (D83).</td><td><span class="fname">wrong_at_every_distance</span>, <span class="fname">falling_energy_not_conserved_in_einsteins_solution</span>, <span class="fname">no_ruler_repairs_einsteins_solution</span>, <span class="fname">amounts_of_N_bodies_cannot_be_added_as_fixed_numbers</span></td></tr>
+<tr><td><b>4. The machine that creates energy.</b> Closed surfaces around N bodies, and a force between them that is made to change.</td><td>F1.3, F1.4; F2.2, F2.4; the N-body function of document 3</td><td><span class="tag todo">To do</span> All of it: the cycle, written exactly; with the constant, the cycle gives back more energy than it takes; with the variable, the cycle gives back exactly what it takes. New Lean. Its problem statement goes to the author first.</td><td><span class="fname">constant_<wbr>runs_<wbr>a_<wbr>machine_<wbr>that_<wbr>creates_<wbr>energy</span>, <span class="fname">variable_<wbr>runs_<wbr>no_<wbr>such_<wbr>machine</span></td></tr>
+</table>
+
+<h2 id="main">On the main page</h2>
+<ul class="plain">
+<li>A note at its top, on the functions, links to this page.</li>
+<li>In each claim's pseudo code, a <b>call</b> names a function of this page, and the function links to its Lean proofs.</li>
+<li>Each claim says which functions it exports.</li>
+</ul>
+
+<p class="status">Status, 3 December 2026. Document 1's seven functions are carried by the general Lean proofs in their rows, each public; the status of each stands beside its link on the main page. One part of F1.2, the amount of energy for every clock, and the parts of document 2 marked so, are Lean proofs to come, linked where they are named. The plan of document 2 is the author's; documents 3 and 4 are worked on after document 2 is finished and uploaded. The main page's pseudo code now calls these functions by name.</p>
+</body>
+</html>

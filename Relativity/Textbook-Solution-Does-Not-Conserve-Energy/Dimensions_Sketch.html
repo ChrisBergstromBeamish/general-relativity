@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Any number of dimensions: a sketch</title>
+<style>
+body{font:17px/1.6 Georgia,serif;max-width:46em;margin:2em auto;padding:0 1em;color:#1d1d1f;background:#fff}
+h1{font-size:1.6em;line-height:1.25}h2{font-size:1.2em;margin-top:2em}
+.st{border:1px solid #c9c9c9;border-radius:6px;padding:.6em 1em;background:#f7f7f5}
+.m{font-family:"Cambria Math","STIX Two Math",serif;display:block;margin:.5em 0 .5em 1.5em}
+.label{font:600 .72em/1 system-ui,sans-serif;letter-spacing:.04em;border:1px solid #888;border-radius:3px;padding:.15em .35em}
+.toy{border:2px dashed #999;border-radius:6px;padding:.4em 1em;margin:1em 0}
+.toyh{font:700 .8em system-ui,sans-serif;letter-spacing:.05em}
+.ph{border:1px dashed #999;border-radius:3px;padding:0 .3em}
+table{border-collapse:collapse;width:100%;font-size:.93em}td,th{border:1px solid #ccc;padding:.35em .5em;vertical-align:top;text-align:left}
+@media (prefers-color-scheme:dark){body{background:#151515;color:#e6e6e6}.st{background:#202020;border-color:#444}td,th{border-color:#444}.toy{border-color:#777}}
+</style></head><body>
+<h1>Any number of dimensions: a sketch</h1>
+<div class="st"><p><b>What this is.</b> This page is the sketch the author asked for on 3 December 2026.</p>
+<p>The author (3 December 2026): "allowed, but sketch out the proof showing it could be a general/arbitrary number of dimensions."</p>
+<p>It is <b>not load bearing</b> and is not a Lean proof. Each step is a calculation that can be checked by hand; of the steps below, only item 2 is in Lean for any number of distance coordinates.</p>
+<p><b>The answer in one line.</b> The general results sketched here use no number of coordinates except in their sums, and each keeps its form for any number d of distance coordinates. One, the counterexample of 3.3 (b), needs at least three coordinates in all when Λ = 0, and the mathematics says so; it is not a choice. The amount of energy for every clock, the curvature, and the clock rate of N bodies of arbitrary shape are Lean proofs to come with Document 6; their sketches in any number of dimensions come with them.</p></div>
+
+<p><span class="label">SPECIFIC CASE, ALLOWED</span></p>
+<p>The author (3 December 2026): "we can have only one time coordinate and three distance coordinates. Let's mark that as a specifc, allowable specific case."</p>
+<p>The documents and the Lean work in one time coordinate and three distance coordinates. This sketch shows what holds for any number d of distance coordinates.</p>
+
+<h2>The setting</h2>
+<p>Places in d space dimensions, d any whole number, and the time of the clock. The clock rate is f. The amount of energy that the observer at a place reads is m; in A's units it is 𝓜. The clock step is unchanged: ∇f = g/C² at every place, and f′ = g/C² along a path.</p>
+
+<h2>1. The amount of energy for every clock</h2>
+<p>The amount of energy for every clock, for N bodies of arbitrary shape, is a Lean proof to come with Document 6 (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>). Its sketch in any number of dimensions comes with it.</p>
+
+<h2>2. The clock from f · dr (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L133">clock_eq_exp_neg_fdr_integral_path</a>)</h2>
+<p>f(a) = exp(−I), with I the integral of f · dr along a path from a out to infinite distance. A path is a line in any number of dimensions, and the integral is taken along it. In Lean the places are any real normed space, so this holds as written for any number of distance coordinates. Nothing changes.</p>
+
+<h2>3. The amount at every place and every moment (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L113">ConservedOn</a>)</h2>
+<p>ConservedOn says f·m = 𝓜 at every place of a set and at every moment. It names no coordinate, so it holds as written for places in any number of dimensions. In Lean the places are points of a three-dimensional grid (E3); the definition uses nothing of the grid, and the change to any set of places is a change of type only.</p>
+
+<h2>4. The curvature</h2>
+<p>Which statement about the curvature is equivalent to conservation, for N bodies of arbitrary shape, is derived in Document 6 (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean">Lean proof to come: <code>General/FieldEquations.lean</code></a>). Its sketch in any number of dimensions comes with it.</p>
+
+<h2>5. The identity of the curvature (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L897">covDiv_einsteinUp_eq_zero</a>)</h2>
+<p>The contracted identity ∇<sub>μ</sub>G<sup>μν</sup> = 0 holds for every metric with enough derivatives in any number n of dimensions, n ≥ 2. Its proof uses the symmetries of the Riemann curvature and the second identity of Bianchi, both of which come from the definition of the curvature, and neither fixes how many coordinates there are. In Lean (BianchiGeneral.lean) the coordinates are Fin 4; the proof sums over the coordinates, and in a few steps it writes a sum out term by term (Fin.sum_univ_four). The change to any finite set of coordinates is a rewrite of those steps, with no new idea.</p>
+
+<h2>6. The counterexample of 3.3 (b)</h2>
+<p>With the source zero, every metric with G<sub>μν</sub> + Λg<sub>μν</sub> ≠ 0 at some place satisfies both divergence statements and not Einstein's equations. This class has members for every Λ when n ≥ 3. In n = d + 1 with d equal to 1, G<sub>μν</sub> is zero for every metric, so for Λ = 0 the class is empty there: the mathematics again says where the general statement starts.</p>
+<div class="toy"><p class="toyh">TOY CALCULATION (not load bearing)</p>
+<p>This is a toy calculation to help explain the general counterexample above. It is not load bearing and is not required for the proof. The metric of the toy in 3.3, diag(−1, t⁴, …, t⁴) with d space directions, has G₀₀ = 2d(d − 1)/t², which is 12/t² for the three directions of 3.3.</p></div>
+
+<h2>7. The clock rate of N bodies</h2>
+<p>The clock rate at every moment and place for N bodies of arbitrary shape, from conservation through f · dr, is a Lean proof to come with Document 6 (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>). Its sketch in any number of dimensions comes with it.</p>
+
+<h2>What the sketch shows, and what it does not</h2>
+<table>
+<tr><th>Result</th><th>Any d</th><th>Where the mathematics stops it</th></tr>
+<tr><td>The amount of energy for every clock, N bodies of arbitrary shape (item 1)</td><td>with Document 6</td><td>to come with it</td></tr>
+<tr><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L133">clock_eq_exp_neg_fdr_integral_path</a>, the clock from f · dr</td><td>yes, in Lean for any real normed space of places</td><td>none</td></tr>
+<tr><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L113">ConservedOn</a>, conserved at every place and moment</td><td>yes, as written</td><td>none</td></tr>
+<tr><td>The curvature and conservation, N bodies of arbitrary shape (item 4)</td><td>with Document 6</td><td>to come with it</td></tr>
+<tr><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L897">covDiv_einsteinUp_eq_zero</a>, the identity of the curvature</td><td>yes, n ≥ 2</td><td>none</td></tr>
+<tr><td>3.3 (b), the counterexample</td><td>n ≥ 3, and every Λ ≠ 0</td><td>n equal to 2, with Λ = 0</td></tr>
+<tr><td>The clock rate of N bodies of arbitrary shape (item 7)</td><td>with Document 6</td><td>to come with it</td></tr>
+</table>
+<p><b>Not shown here:</b> the step to any d is not in Lean, except item 2, which Lean proves for any real normed space of places; there is one time coordinate, the clock's own (the author's allowed specific case).</p>
+<p><b>Premises:</b> the clock step <span class="label">HINT</span> (item 2); f → 1 at infinite distance <span class="label">DEFINITION</span> (item 2); ConservedOn <span class="label">DEFINITION</span>, axiom A3 (item 3); items 5 and 6 are mathematics and rest on no premise of the physics.</p>
+</body></html>

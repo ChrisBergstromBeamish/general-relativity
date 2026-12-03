@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Accepted Textbook Solution for General Relativity Does Not Conserve Energy</title>
+<style>
+:root{--bg:#fffefa;--fg:#1d1d1b;--link:#204f59;--muted:#55595c;--box:#f3f1ea;--line:#c9c5b8;--load:#204f59}
+@media (prefers-color-scheme: dark){:root{--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42;--load:#8ab4e0}}
+body{font-family:Georgia,"Times New Roman",serif;max-width:820px;margin:40px auto;padding:0 18px;line-height:1.6;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.15em}
+.kicker{color:var(--muted);font-size:.9em;letter-spacing:.04em;text-transform:uppercase}
+.sub{font-size:1.12em;line-height:1.5;margin:.1em 0 1.2em}
+.note{background:var(--box);padding:12px 18px;border-left:4px solid var(--line);font-size:.96em}
+.def{border-left:4px solid var(--load);padding:.2em 0 .2em 1em;margin:1em 0}
+.claim{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:1.2em 0}
+.claim h3{margin:.1em 0 .5em;font-size:1.08em}
+.tag{display:inline-block;font:600 .72em/1.6 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:0 .55em;border-radius:3px;margin-right:.5em;vertical-align:.1em}
+.tag.words{background:var(--box);color:var(--muted);border:1px solid var(--line)}
+.tag.math{background:var(--load);color:var(--bg)}
+.math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.06em;margin:.45em 0 .45em 1.2em}
+.lean{font:.88em/1.5 ui-monospace,Consolas,monospace}
+.lean a{text-decoration:none;border-bottom:1px dotted var(--link)}
+.status{color:var(--muted);font-size:.9em}
+ul.plain{padding-left:1.2em}
+li{margin:0 0 .4em}
+.muted{color:var(--muted);font-size:.93em}
+table.three{border-collapse:collapse;width:100%;font-size:.95em;margin:.6em 0}
+table.three td,table.three th{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+table.three th{background:var(--box)}
+button.more{font:inherit;color:var(--link);background:none;border:1px solid var(--link);border-radius:4px;padding:.25em .8em;cursor:pointer}
+button.more:hover{background:var(--box)}
+dialog{max-width:720px;width:calc(100% - 48px);border:1px solid var(--line);border-radius:8px;padding:0;color:var(--fg);background:var(--bg);line-height:1.6;font-family:Georgia,"Times New Roman",serif}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--box);border-radius:8px 8px 0 0}
+.dlg-head h3{margin:0;font-size:1.1em}
+.dlg-body{padding:6px 20px 18px;max-height:70vh;overflow:auto}
+.dlg-body h4{margin:1.3em 0 .3em;font-size:1em}
+.exact{border-left:3px solid var(--load);padding:.1em 0 .1em .9em;margin:.5em 0}
+.plainline{margin:.4em 0}
+button.close{font:inherit;background:none;border:1px solid var(--line);border-radius:4px;color:var(--fg);padding:.15em .7em;cursor:pointer}
+ol.reasons{padding-left:1.3em}
+ol.reasons>li{margin:0 0 1em}
+.term{border-bottom:1px dotted var(--link);cursor:help;position:relative;outline:none}
+.term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;left:0;top:1.7em;z-index:20;width:max-content;max-width:min(330px,78vw);background:var(--bg);color:var(--fg);border:1px solid var(--link);border-radius:6px;padding:8px 11px;font:normal 400 .88rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hint{color:var(--muted);font-size:.88em}
+pre.pseudo{font:.86em/1.55 ui-monospace,Consolas,"Cascadia Mono",monospace;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre}
+pre.pseudo .c{color:var(--muted);font-style:italic}
+pre.pseudo a{text-decoration:none;border-bottom:1px dotted var(--link)}
+.ph{border:1px dashed var(--line);border-radius:3px;padding:0 .3em}
+</style>
+</head>
+<body>
+<p class="kicker">Main page</p>
+<h1>The Accepted Textbook Solution for General Relativity Does Not Conserve Energy</h1>
+<p class="sub">Einstein's definition (and test) of conservation laws is wrong for all cases except these two special cases: at infinite distance, or between N places joined by a path along which the integral of f · dr is zero.</p>
+
+<p class="note">This project is organised the way a software project is. This page is its readme: it holds the main logic and nothing else. Each claim below is a few sentences, given twice: in words, which carry nothing, and in mathematics, which carries the claim. Each claim links to the document that argues it and to the Lean proofs that a computer has checked. The details live one level down. <a href="How_This_Project_Is_Organised.html">How this project is organised, and why</a>.</p>
+
+<p class="note">A note on AI assistants. An AI assistant learned its physics from textbooks in which general relativity is settled, so it cannot tell a premise that is under test from an established fact. Asked to check these documents, it measures them with the very premise they question, and reports the difference as an error. It is not being dishonest. That is why each document says exactly where it goes against established physics, and why each one is put to an AI reviewer in the open: every prompt we sent, every reply it gave, and what we changed after each. <a href="AI-reviews/index.html">The AI reviews</a>.</p>
+
+<p class="note">A note on the axioms. Everything on this page is built from a short list of axioms and definitions. They are kept together and written once, the way a software project keeps its shared definitions in one file that every other file includes. A document here does not restate them and does not quietly change them; it uses them. So when a word such as "conserved" or "the amount of energy" carries an argument, its exact meaning is there, in words and in mathematics. If you disagree with a conclusion, that is the first place to look: either a step is wrong, or you do not accept an axiom, and the page lets you say which. <a href="AXIOMS_GR_v0.2.html">The axioms</a>.</p>
+
+<p class="note">A note on the functions. A result that has been proved once gets a name and becomes a function. A later document calls it by that name; it does not prove it again. So each document says four things at its top: what it requires, what is already proved, what it proves itself, and which functions it gives to the documents below. That is how one document builds on the last without repeating it. <a href="FUNCTIONS_v0.1.html">The functions</a>.</p>
+
+<p class="note">A note on the proofs. The mathematics that carries a result here is always general, and so is every step of the argument that leads to it: it holds for every clock, every metric, N bodies in any arrangement, any places, not for a chosen case. A particular case is never proved on its own; it is an instance of a general result. Worked examples with numbers carry nothing, and they come only once the theory is complete. <a href="The_Requirements_of_the_Proofs.html">The requirements of the proofs</a>.</p>
+
+<h2>What we found</h2>
+
+<p class="hint">Words with a dotted underline explain themselves: rest the pointer on one, or tab to it.</p>
+
+<p class="def"><b>The amount of energy.</b> The total energy of everything inside, every kind of energy added in exactly once, each <span class="term" tabindex="0" data-tip="The energy that bodies have because of where they are relative to each other. It belongs to each pair, so it is added in once for each pair, not once for each body.">potential energy</span> included. We write it as <span class="term" tabindex="0" data-tip="The total energy divided by C squared, as the observer at infinite distance reads it, for example from the orbit of a distant satellite.">𝓜</span> = E/<span class="term" tabindex="0" data-tip="The speed of light: 299,792,458 metres per second, exactly.">C</span>². Each observer reads it in his own units, and his reading is converted to one observer's units by the <span class="term" tabindex="0" data-tip="How fast the clock at a place ticks compared with a clock at infinite distance from every body. Near a heavy body clocks tick slower.">clock rate</span> at his place.</p>
+
+<p class="def"><b>Conserved.</b> The amount of energy does not change: we cannot create energy and we cannot destroy it. So the amount has to come out the same whoever adds it up and wherever he stands. If observers add up the same things and get different totals, energy has appeared or disappeared between them.</p>
+
+<div class="claim">
+<h3>1. General relativity's definition of conservation is incorrect</h3>
+
+<p><span class="tag words">In words · not load bearing</span>General relativity has a test for whether energy is conserved: its <span class="term" tabindex="0" data-tip="General relativity's name for the energy and momentum at each place, written together as T. Physicists call it the stress-energy tensor.">source</span> must have <span class="term" tabindex="0" data-tip="At each place, what goes in matches what comes out. Written: the covariant divergence of T is zero.">zero divergence</span>, ∇<sub>μ</sub>T<sup>μν</sup> = 0. The test cannot be failed. Every arrangement of clocks and rulers passes it, whether the amount of energy is constant or not: for N bodies of arbitrary shape it passes for clocks with energy missing, for clocks with all of it there, and for clocks with extra energy. A test that passes them all cannot show that energy is conserved.</p>
+
+<p><span class="tag words">In words · not load bearing</span>Where does the amount of energy go wrong? Written as one fixed number for every observer, it is right only where no force acts. Wherever there is a <span class="term" tabindex="0" data-tip="Light sent from a place where clocks tick slower to a place where they tick faster arrives with a lower frequency. A redshift between places means their clocks run at different rates.">redshift</span> between places it is wrong: too small where the clock runs slower, too large where it runs faster. Around N bodies that is every place from which the integral of f · dr out to infinite distance is not zero. N clocks run at the same rate only in a special case: at infinite distance, or between N places joined by a path along which the <span class="term" tabindex="0" data-tip="f · dr is the force along a path times the distance moved: the work done on the way. Added up along the whole path, it is the integral of f · dr.">integral of f · dr</span> is zero.</p>
+
+<p><button class="more" id="open-why" type="button">Why and Where This Breaks Conservation Laws</button></p>
+
+<p><span class="tag math">In mathematics · load bearing</span></p>
+<p class="math">General relativity's test: &nbsp; <span class="term" tabindex="0" data-tip="Einstein's equations. G is the curvature, worked out from the clocks and rulers (the Einstein tensor). T is the source. The equations set one equal to the other, up to the fixed number kappa.">G<sub>μν</sub> = κ T<sub>μν</sub></span> &nbsp;and&nbsp; ∇<sub>μ</sub>T<sup>μν</sup> = 0.</p>
+<p class="math">It always passes. For every symmetric metric g on an open set, with three continuous derivatives and det g ≠ 0, the source read from it, T = G/κ, satisfies &nbsp;∇<sub>μ</sub>T<sup>μν</sup> = 0 (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029">gr_test_passes_every_metric</a>).</p>
+<p class="math">It passes whether or not energy is conserved. For N bodies of arbitrary shape, on every open set of moments and places, with the <span class="term" tabindex="0" data-tip="The clock rate at a place, compared with the clock of an observer at infinite distance. f is 1 only there, or at a place joined to it by a path along which the integral of f · dr is zero.">clock rate f</span> stepping as the force sets it (∇<sub>x</sub>f = g/C²): where every observer's law of gravity holds one fixed number 𝓜 and a force acts, the amount of energy is not constant (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_conserved_only_without_gravity</a>, below); where f ≠ 0, it is constant exactly when every observer's law holds 𝓜/f (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_iff_law_holds_amountRead</a>). Every one of them whose metric is in the class above passes the test. The arrangements with one fixed number in every law and a force acting are the general counterexample: the test passes, and the amount of energy is not constant. For every clock, the amount of energy in A's units is too small, constant or too large as the clock is (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>).</p>
+<div class="toy" style="border:2px dashed #999;border-radius:6px;padding:.3em 1em;margin:1em 0">
+<p><b>TOY CALCULATION (not load bearing)</b></p>
+<p>This is a toy calculation to help explain the general counterexample above. It is not load bearing and is not required for the proof.</p>
+<p>Three <span class="term" tabindex="0" data-tip="The same in every direction around a centre, and not changing in time. A physicist says: static and spherically symmetric.">round, still</span> clocks f(r), with the ruler B = 1/f. The regions r &gt; L/2, r &gt; L and r &gt; 3L/2 belong to these formulas: there is no difference between inside and outside L.</p>
+<table class="three">
+<tr><th>The clock f(r)</th><th>The amount of energy, in the far observer's units</th><th>At r = 12L/7</th></tr>
+<tr><td>1 − L/(2r), &nbsp;on r &gt; L/2</td><td>𝓜 − 𝓜L/(2r): too small at every place</td><td>(17/24) 𝓜</td></tr>
+<tr><td>√(1 − L/r), &nbsp;on r &gt; L</td><td>𝓜: constant</td><td>𝓜</td></tr>
+<tr><td>(1 − 3L/(2r))<sup>1/3</sup>, &nbsp;on r &gt; 3L/2</td><td>𝓜 (1 − 3L/(2r))<sup>−1/3</sup>: too large at every place</td><td>2 𝓜</td></tr>
+</table>
+<p>The three values at r = 12L/7: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/GRConservationValues.lean#L68">amounts_at_twelve_sevenths</a>. The three clocks are those that follow when an observer's law of gravity holds 𝓜, 𝓜/f and 𝓜/f².</p>
+</div>
+<p class="math">A fixed number is right only where no force acts. For N bodies of arbitrary shape, on every open set of moments and places: if every observer's law of gravity holds the same number 𝓜, the clock changes from place to place as the force sets it (∇<sub>x</sub>f = g/C²), and the amount of energy is the same at every moment and place of the set, then f = 1 and the force g is zero at every moment and place of it (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_conserved_only_without_gravity</a>).</p>
+<p class="math">Between places. Fixed where the clock runs at f<sub>1</sub>, read where it runs at f<sub>2</sub>, the amount of energy comes to 𝓜 · f<sub>2</sub>/f<sub>1</sub>. It is off by 𝓜 (1 − f<sub>2</sub>/f<sub>1</sub>), which is zero only if f<sub>1</sub> = f<sub>2</sub>.</p>
+<p class="math">Only in the special case. On a path between places with f′ = g/C², f &gt; 0 and g/(C²f) continuous on it: ln(f<sub>2</sub>/f<sub>1</sub>) = ∫ g dℓ / C², the integral of f · dr along the path. So f<sub>1</sub> = f<sub>2</sub> exactly when that integral is zero. The transitive argument, for N places: join them by paths, each place to the next; equality passes from place to place, so the N clocks agree exactly when the integral is zero along every path of the chain. And f(a) = 1 exactly when the integral from a out to infinite distance is zero. Along every path from a out to infinite distance, in any arrangement of N bodies, f(a) = exp(−I), with I the integral of f · dr along it (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L133">clock_eq_exp_neg_fdr_integral_path</a>): the clock at a runs slower than A's exactly when I is positive (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L85">clock_compare_one_iff_fdr_integral</a>), and every clock on a path out to infinite distance along which the acceleration that holds an observer on a platform, taken along the path, is positive runs slower than A's (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L99">clock_lt_one_of_g_pos</a>).</p>
+<p class="lean">The special case: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L59">same_clock_iff_fdr_integral_zero</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L112">clock_one_iff_fdr_integral_to_infinity_zero</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L65">clock_eq_exp_neg_fdr_integral</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L133">clock_eq_exp_neg_fdr_integral_path</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L85">clock_compare_one_iff_fdr_integral</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L99">clock_lt_one_of_g_pos</a></p>
+<p class="muted"><span class="term" tabindex="0" data-tip="The amount of energy written as a length. G is Newton's constant of gravity.">L = 2G𝓜/C²</span>, with C the speed of light. "Incorrect" is measured against conservation as defined above. General relativity's statement is true as general relativity defines it, and that is the finding: it holds whether or not the amount of energy is constant. Which statement about the curvature is equivalent to conservation, for N bodies of arbitrary shape, is derived in Document 6 (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean">Lean proof to come: <code>General/FieldEquations.lean</code></a>). The test passes for every clock because general relativity reads the source off the clocks.</p>
+
+<p><span class="tag math">Why the mathematics decides it</span></p>
+<ol>
+<li>General relativity's test passes for every metric. <span class="lean">(<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029">gr_test_passes_every_metric</a>)</span></li>
+<li>For N bodies of arbitrary shape, on every open set of moments and places, with the clock step ∇<sub>x</sub>f = g/C², the amount of energy is not constant where every observer's law holds one fixed number and a force acts, and constant where every law holds 𝓜/f. <span class="lean">(<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_conserved_only_without_gravity</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_iff_law_holds_amountRead</a>)</span> For every clock it is too small, constant or too large as the clock is. <span class="lean">(<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>)</span></li>
+<li>So the test passes whether or not energy is conserved.</li>
+</ol>
+<p>A statement that holds whether or not energy is conserved cannot be what "energy is conserved" means. That is the whole argument. Step 1 and the first sentence of step 2 are checked by computer for their whole class; step 3 follows from them. The amount of energy for every clock is the Lean proof to come.</p>
+
+<p id="argument-1"><span class="tag math">The argument, as pseudo code</span><br><span class="hint">Each <b>call</b> is one function: a result proved once, with a name. It links to its entry on the <a href="FUNCTIONS_v0.1.html">functions page</a>, which holds its <span class="term" tabindex="0" data-tip="Lean is a proof checker: a program that verifies a mathematical proof step by step. Each function is carried by one or more statements that Lean has checked. Some proof names use an older word for the amount of energy.">Lean</span> proofs. The lines after // are comments: they explain, and carry nothing.</span></p>
+<pre class="pseudo">
+<b>main</b> einsteins_definition_of_conservation_is_incorrect:
+
+    <b>include</b> conserved     <span class="c">// "conserved" means: the amount of energy does not change</span>
+                          <span class="c">// (we cannot create or destroy energy).</span>
+                          <span class="c">// So it comes out the same, wherever it is added up.</span>
+
+    <span class="c">// Step 1. General relativity's test passes for every arrangement.</span>
+    <b>call</b> <a href="FUNCTIONS_v0.1.html#F1-1">einsteins_test_always_passes</a>
+         in:  any symmetric metric g on an open set (three continuous derivatives, det g ≠ 0)
+         out: the source T = G/κ has zero divergence
+
+    <span class="c">// Step 2. It passes with energy missing, with energy constant, and with extra energy.</span>
+    <b>call</b> <a href="FUNCTIONS_v0.1.html#F1-2">test_passes_with_energy_missing_constant_or_extra</a>
+         in:  N bodies of arbitrary shape, every clock with the clock step,
+              every open set of moments and places
+         out: the test holds; one fixed number 𝓜 in every law, where a force acts:
+              the amount of energy is not constant; 𝓜/f in every law: it is constant;
+              for every clock: too small, constant or too large (the Lean proof to come)
+
+    <span class="c">// Step 3. A fixed number is right only where no force acts.</span>
+    <b>call</b> <a href="FUNCTIONS_v0.1.html#F1-3">fixed_number_is_right_only_where_no_force_acts</a>
+         in:  the same number 𝓜 in every observer's law, the clock step, the same
+              amount at every moment and place of an open set
+         out: f = 1 and no force, at every moment and place of it
+
+    <span class="c">// Step 4. Between any places with a redshift, a fixed number is off.</span>
+    <b>call</b> <a href="FUNCTIONS_v0.1.html#F1-4">fixed_number_is_off_between_places</a>
+         in:  places with clock rates f1 and f2
+         out: the amount is 𝓜 · f2/f1, equal to 𝓜 only if f1 = f2
+
+    <span class="c">// Step 5. N clocks agree only in the special case.</span>
+    <b>call</b> <a href="FUNCTIONS_v0.1.html#F1-5">clocks_agree_only_in_the_special_case</a>
+         in:  N places joined by paths, and the clock step f′ = g/C² on them
+         out: the N clocks agree exactly when the integral of f · dr is zero along
+              every path of the chain (the transitive argument, place to place);
+              where the integral of f · dr out to infinite distance is positive,
+              the clock runs slower than A's
+
+    <span class="c">// So passing the test does not show that energy is conserved.</span>
+    <b>return</b> <a href="FUNCTIONS_v0.1.html#F1-7">einsteins_definition_of_conservation_is_incorrect</a>
+
+    <span class="c">// Exports: the functions above, and two more, for the documents below to call.</span>
+</pre>
+<p class="status">Status. Steps 1 to 3, and step 5's comparison with A's clock, rest on <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029">gr_test_passes_every_metric</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_conserved_only_without_gravity</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_iff_law_holds_amountRead</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L65">clock_eq_exp_neg_fdr_integral</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L133">clock_eq_exp_neg_fdr_integral_path</a>, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L85">clock_compare_one_iff_fdr_integral</a> and <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L99">clock_lt_one_of_g_pos</a>: PROVED: built, replayed by Lean's kernel checker, independently reviewed on 3 December (REV-7), public since 3 December. Step 4, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean#L85">not_updated_count_fails</a>: PROVED: built, replayed by Lean's kernel checker, independently reviewed, first released on 29 November. Step 5's agreement of clocks, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L59">same_clock_iff_fdr_integral_zero</a> and <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L112">clock_one_iff_fdr_integral_to_infinity_zero</a>: PROVED, REVIEW PENDING: built and replayed by Lean's kernel checker on 3 December, with the independent review to come. All of them are public in the repository <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/tree/main/general-relativity">lean-proofs</a>; steps 4 and 5's agreement of clocks are in release 1.0.0 (DOI <a href="https://doi.org/10.5281/zenodo.24789759">10.5281/zenodo.24789759</a>). The amount of energy for every clock, in step 2: LEAN PROOF TO COME (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>).</p>
+
+<p>The document: <a href="Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">General Relativity's Definition of Conservation Is Incorrect</a></p>
+</div>
+
+<dialog id="why" aria-labelledby="why-title">
+<div class="dlg-head"><h3 id="why-title">Why and Where This Breaks Conservation Laws</h3><button class="close" id="close-why" type="button">Close</button></div>
+<div class="dlg-body">
+
+<h4>What the test is</h4>
+<p class="plainline">General relativity writes the energy and momentum at each place together, as the source T. Its test is that T has zero divergence. In plain words: at each place, what goes in matches what comes out.</p>
+<p class="exact math">∇<sub>μ</sub>T<sup>μν</sup> = 0, &nbsp;with T read from the clocks and rulers by Einstein's equations, G<sub>μν</sub> = κ T<sub>μν</sub>.</p>
+
+<h4>What conservation means</h4>
+<p class="plainline">The amount of energy does not change: we cannot create energy and we cannot destroy it. So add up every kind of energy once, each potential energy included. Let each observer read the total in his own units, and convert his reading by the clock rate at his place. The total has to come out the same at every place. If it does not, energy has appeared or disappeared.</p>
+<p class="exact math">f(r) · m(r) = 𝓜 &nbsp;at every r, where m(r) is the amount of energy in the law of gravity that the observer at r writes.</p>
+
+<h4>Why the test does not check that</h4>
+<p class="muted">Two reasons. The first is proved in Lean for every metric of its class; the second for N bodies of arbitrary shape, with the amount of energy for every clock a Lean proof to come.</p>
+<ol class="reasons">
+<li><b>The test passes by itself.</b>
+<p class="plainline">General relativity reads the source off the clocks and rulers, through Einstein's equations. Read that way, its divergence is zero for every arrangement. It is like marking an exam with an answer key copied from the student's own answers: everyone passes.</p>
+<p class="exact math">For every symmetric metric g on an open set, with three continuous derivatives and det g ≠ 0: &nbsp; T = G/κ &nbsp;satisfies&nbsp; ∇<sub>μ</sub>T<sup>μν</sup> = 0.</p>
+<p class="lean">Lean: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029">gr_test_passes_every_metric</a></p></li>
+
+<li><b>It passes with energy missing, and it passes with extra energy.</b>
+<p class="plainline">For N bodies of arbitrary shape: where every observer's law of gravity holds one fixed number and a force acts, the amount of energy is not constant; where every law holds the amount as that observer reads it, 𝓜/f, it is constant. For every clock, the amount of energy comes out too small, constant or too large as the clock is. The test passes for every one of them.</p>
+<p class="exact math">On every open set D of moments and places: &nbsp;m = 𝓜 in every observer's law, ∇<sub>x</sub>f = g/C² and f · m = 𝓜 on D &nbsp;⟹&nbsp; f = 1 and g = 0 on D. &nbsp;Where f ≠ 0 on D: &nbsp;f · m = 𝓜 on D &nbsp;⟺&nbsp; m = 𝓜/f on D.</p>
+<p class="plainline muted">Which arrangements general relativity reads as empty space, and how that stands to conservation, for N bodies of arbitrary shape, is derived in Document 6 (<a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean">Lean proof to come: <code>General/FieldEquations.lean</code></a>). The test passes whatever the arrangement is, so passing it says nothing about the amount of energy.</p>
+<p class="lean">Lean: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_conserved_only_without_gravity</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_iff_law_holds_amountRead</a>; the amount of energy for every clock: <a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a></p>
+<div class="toy" style="border:2px dashed #999;border-radius:6px;padding:.3em 1em;margin:1em 0">
+<p><b>TOY CALCULATION (not load bearing)</b></p>
+<p>This is a toy calculation to help explain the general counterexample above. It is not load bearing and is not required for the proof.</p>
+<p>Three sets of clocks: f = 1 − L/(2r), with 𝓜 − 𝓜L/(2r), too small at every place; f = √(1 − L/r), with 𝓜; f = (1 − 3L/(2r))<sup>1/3</sup>, with 𝓜 (1 − 3L/(2r))<sup>−1/3</sup>, too large at every place. At the distance r = 12L/7 the three amounts are 17/24 of 𝓜, exactly 𝓜, and twice 𝓜. Each formula holds where its clock rate is positive; there is no difference between inside and outside L.</p>
+</div></li>
+</ol>
+
+<h4>Where the amount of energy goes wrong</h4>
+<p class="plainline">Everywhere a force acts. Write the amount of energy as one fixed number for every observer. It is then right only where no observer needs a force to stay in place, which means nowhere that gravity acts. Between any places with a redshift between them it is wrong: too small where the clock runs slower, too large where it runs faster, and the bigger the redshift, the bigger the error. It is right only between places whose clocks agree.</p>
+<p class="exact math">For N bodies of arbitrary shape, on every open set of moments and places: the same number 𝓜 in every observer's law, ∇<sub>x</sub>f = g/C², and the same amount at every moment and place of the set &nbsp;⟹&nbsp; f = 1 and g = 0 at every moment and place of it.</p>
+<p class="exact math">Fixed where the clock runs at f<sub>1</sub>, read where it runs at f<sub>2</sub>: &nbsp;𝓜 · f<sub>2</sub>/f<sub>1</sub>. &nbsp;Equal to 𝓜 only if f<sub>1</sub> = f<sub>2</sub>.</p>
+<p class="lean">Lean: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_conserved_only_without_gravity</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean#L85">not_updated_count_fails</a> (both public)</p>
+
+<h4>Why general relativity's textbook solution still comes out right</h4>
+<p class="plainline"><b>TEXTBOOK CASE.</b> In the textbook's own solution, a body at rest, the observers do not hold the fixed number. Each one feels gravity as if the amount of energy were 𝓜/f, the amount as he reads it. That is the variable, not the constant, and with it the amount of energy is the same at every place. So the solution is right there because it departs from the fixed number. That agreement is not a confirmation of the test: the test would have passed either way. The general case is each observer's law with 𝓜/f, at every moment and place and for N bodies of arbitrary shape (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_iff_law_holds_amountRead</a>; the document, 3.1).</p>
+<p class="exact math">f = √(1 − L/r), r &gt; L: &nbsp; the observer at r feels G (𝓜/f) / r², and f · (𝓜/f) = 𝓜 at every r. The condition r &gt; L belongs to that formula; there is no difference between inside and outside L. The 1 in the formula is fixed at infinite distance, the special case where f = 1 and the fixed number is right. So the formula is written in A's units, and L in it is a length in A's units.</p>
+<p class="lean">Lean: the textbook case, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/AgreementIsNotConfirmation.lean#L77">schwarzschild_holding_acceleration_carries_function</a>; the general case, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_iff_law_holds_amountRead</a> (both public)</p>
+
+</div>
+</dialog>
+
+<h2>How to read this project</h2>
+<ul class="plain">
+<li>Start here. Each claim is the whole of one document in a few sentences.</li>
+<li>Follow a claim to its document for the argument: one simple chain of steps, and a list of every place where it goes against established physics.</li>
+<li>Follow a formula to its Lean proof for the check: the statement, exactly, as a computer verified it.</li>
+<li>Words explain. Mathematics carries. Where the two seem to differ, the mathematics leads.</li>
+</ul>
+<p><a href="How_This_Project_Is_Organised.html">How this project is organised, and why</a></p>
+
+<script>
+(function () {
+  var d = document.getElementById('why');
+  var open = document.getElementById('open-why');
+  var close = document.getElementById('close-why');
+  open.addEventListener('click', function () {
+    if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); }
+  });
+  close.addEventListener('click', function () {
+    if (d.close) { d.close(); } else { d.removeAttribute('open'); }
+  });
+  d.addEventListener('click', function (e) { if (e.target === d && d.close) { d.close(); } });
+})();
+</script>
+</body>
+</html>

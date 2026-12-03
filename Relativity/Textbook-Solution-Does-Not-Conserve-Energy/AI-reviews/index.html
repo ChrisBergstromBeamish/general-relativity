@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AI Reviews</title>
+<style>
+:root{--bg:#fffefa;--fg:#1d1d1b;--link:#204f59;--muted:#55595c;--box:#f3f1ea;--line:#c9c5b8;--load:#204f59}
+@media (prefers-color-scheme: dark){:root{--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42;--load:#8ab4e0}}
+body{font-family:Georgia,"Times New Roman",serif;max-width:820px;margin:40px auto;padding:0 18px;line-height:1.6;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.15em}
+h3{font-size:1.05em;margin:1.4em 0 .4em}
+.kicker{color:var(--muted);font-size:.9em;letter-spacing:.04em;text-transform:uppercase}
+.note{background:var(--box);padding:12px 18px;border-left:4px solid var(--line);font-size:.96em}
+.claim{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:1.2em 0}
+.form{border-left:4px solid var(--load);padding:.3em 0 .3em 1em;margin:.8em 0;font-style:italic}
+.blank{border-bottom:1px solid var(--fg);padding:0 1.6em}
+table{border-collapse:collapse;width:100%;font-size:.95em;margin:.8em 0}
+td,th{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+th{background:var(--box)}
+.status{color:var(--muted);font-size:.92em}
+li{margin:0 0 .45em}
+.tag{display:inline-block;font:600 .72em/1.6 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:0 .55em;border-radius:3px;margin-right:.5em;background:var(--box);color:var(--muted);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<p class="kicker">AI reviews</p>
+<h1>The AI Reviews</h1>
+<p><a href="../index.html">Back to the main page</a></p>
+
+<p class="note">This page is the record of how each document stood up to an AI reviewer. For each document it holds every prompt we sent, every reply the reviewer gave, and what we changed after each reply. Nothing is left out and nothing is edited. A reader can follow the whole debate from the first prompt to the last reply.</p>
+
+<h2>Why an AI assistant has trouble with these documents</h2>
+<p>An AI assistant learned its physics from textbooks in which general relativity is settled. Its sense of what is correct includes the very premise these documents question. It cannot tell a premise that is under test from an established fact.</p>
+<p>So a reviewer that is asked only to "check the mathematics" checks a document against that premise. It finds that the document differs from general relativity, and it reports the difference as an error. Its corrections look like ordinary mathematics, and each of them puts general relativity's premise back.</p>
+<p>The reviewer is not being dishonest. It is measuring the document with the premise the document questions. A fair review has to be told which premise is under test, and it has to see, in so many words, exactly where the document goes against established physics. Each document here says that at its top.</p>
+
+<h2>How a review here works</h2>
+<ol>
+<li><b>One prompt, printed in full.</b> We give the reviewer the document's argument as exact mathematics, in numbered steps, with the Lean statement of each step word for word.</li>
+<li><b>One reply, printed in full, in a fixed form.</b> For each step the reviewer answers VALID or NOT VALID. A NOT VALID is accepted only with a counter-statement in mathematics: a counterexample, the line of a calculation that fails, or a missing hypothesis written as a formula. A premise of established physics that the argument does not use is listed apart, as a formula. Prose is allowed in a short commentary that carries no weight.</li>
+<li><b>The verdict is computed from the reviewer's own answers.</b> It is one of two sentences.
+<p class="form">"This document disagrees with established physics here: <span class="blank"></span>. Established physics is wrong because <span class="blank"></span>, and this document is correct."</p>
+<p class="form">"I do not agree. The first step that is not valid is: <span class="blank"></span>. Counter-statement: <span class="blank"></span>."</p>
+The first follows only if every step is marked VALID. The reviewer can always disagree, and the way to disagree is with mathematics.</li>
+<li><b>When the reviewer does not agree, something changes, and we say what.</b> One of three things: the physics, where we had carried established physics back in; the proof, where a step was missing or wrong; or the argument, where a premise was not said in so many words. Then the next round.</li>
+<li><b>What is taken as agreement.</b> The reviewer's two blanks have to match the document's own conclusions in full. Anything less is not agreement.</li>
+</ol>
+
+<h2>The reviews</h2>
+
+<div class="claim">
+<h3>Document 1. <a href="../Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">General Relativity's Definition of Conservation Is Incorrect</a></h3>
+
+<p><span class="tag">The document's conclusions</span>What the reviewer's two blanks have to match.</p>
+<ul>
+<li><b>Where it disagrees with established physics:</b> general relativity's definition of conservation, that energy and momentum are conserved when the source read from the metric by Einstein's equations has zero covariant divergence, ∇<sub>μ</sub>T<sup>μν</sup> = 0.</li>
+<li><b>Why established physics is wrong there:</b> the statement holds for every round, still clock and ruler. It holds where the amount of energy is too small at every place, where it is constant, and where it is too large at every place. So it does not ensure that energy is conserved. And an amount of energy written as one fixed number for every observer is right only where no force acts: it is off wherever there is a redshift between two places.</li>
+</ul>
+
+<p><span class="tag">The debate</span></p>
+<table>
+<tr><th>Round</th><th>Our prompt</th><th>The reviewer's reply</th><th>What changed</th></tr>
+<tr><td>1</td><td colspan="3" class="status">Not yet run. The first prompt is sent when the document has passed its own checks.</td></tr>
+</table>
+
+<p><span class="tag">The Lean proofs</span>A second AI, which did not write the proofs, reviewed them independently: both files build, pass Lean's kernel checker, and rest on the three standard axioms only; no statement had to change; it asked for corrections to the wording around the statements, and it gave the exact strength of the document's title.</p>
+</div>
+
+<p class="status">Documents 2, 3 and 4 are added here as each is written.</p>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Requirements of the Proofs</title>
+<style>
+:root{--bg:#fffefa;--fg:#1d1d1b;--link:#204f59;--muted:#55595c;--box:#f3f1ea;--line:#c9c5b8;--load:#204f59}
+@media (prefers-color-scheme: dark){:root{--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42;--load:#8ab4e0}}
+body{font-family:Georgia,"Times New Roman",serif;max-width:860px;margin:40px auto;padding:0 18px;line-height:1.6;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.15em}
+.kicker{color:var(--muted);font-size:.9em;letter-spacing:.04em;text-transform:uppercase}
+.note{background:var(--box);padding:12px 18px;border-left:4px solid var(--line);font-size:.96em}
+.quote{border-left:4px solid var(--load);padding:.2em 0 .2em 1em;margin:.8em 0;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:.94em;margin:.6em 0}
+td,th{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--box);font-weight:400}
+td.id{white-space:nowrap;font:600 .85em/1.9 system-ui,sans-serif;color:var(--muted)}
+li{margin:0 0 .45em}
+.status{color:var(--muted);font-size:.9em}
+</style>
+</head>
+<body>
+<p class="kicker">Reference</p>
+<h1>The Requirements of the Proofs</h1>
+<p><a href="index.html">Back to the main page</a></p>
+
+<p class="note">This page says what every proof in this project has to be, and what every step that carries a result has to be. It applies to everything: the Lean proofs, the physics proofs, the documents, the main page, the library of functions, every review and every brief.</p>
+
+<h2>1. The mathematics that carries a result is always general</h2>
+<p class="quote">The author (3 December 2026): "The load bearing math must ALWAYS be in the general sense. The logic that support the LOAD BEARING MATH, must also ALWAYS be in the general sense."</p>
+<ul>
+<li>A claim is about a whole class: every clock, every ruler, every metric, every arrangement of bodies, any N places, every observer. The mathematics that carries it is stated and proved for that whole class.</li>
+<li>Every step of the argument that leads to it holds for the whole class too. No step goes through a chosen case.</li>
+<li>Each particular case is then an instance of the general result. It follows by substitution and needs no proof of its own.</li>
+</ul>
+
+<h2>2. The fewest proofs</h2>
+<p class="quote">The author (3 December 2026): "Solve the general problems, and then you can show why we don't need to prove the specific instances."</p>
+<ul>
+<li>A document first calls what is already proved. It proves nothing new unless a claim would otherwise be left unproved.</li>
+<li>An objection is never answered by a proof of the objection's case alone. It is answered by showing that its case is an instance of a general result. If no general result covers it, the general statement is widened.</li>
+<li>A proof of a particular case, where the claim is about the whole class, is brought to the author by name before it is written. He decides.</li>
+</ul>
+
+<h2>3. No special places</h2>
+<p>There is no difference between inside and outside L. No proof is confined to a region named by L, or by any other special place, and every mention of L refers to this. Where a formula is written for the radii on which its clock rate is positive, those radii are the edge of the formula, not a place where the conservation laws change.</p>
+
+<h2>4. Worked examples</h2>
+<p class="quote">The author (3 December 2026): "We are permitting to mention specifics, and included these as worked examples. but these worked examples must be used with extreme caution and I must be notified. My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed."</p>
+<ul>
+<li>A worked example is a particular case written out with numbers or with a chosen clock, to help a reader. It carries no result.</li>
+<li>It is got from a general result by substitution, and it says which general result it comes from.</li>
+<li>Each one is reported to the author before it goes in, and it is marked as a worked example where it stands.</li>
+<li>The expectation is that worked examples come only once the theory is complete. Until then the documents carry none, except where the author has said yes to one by name.</li>
+</ul>
+<h3>Counterexamples and toy calculations</h3>
+<p class="quote">The author (3 December 2026): "The counter example has to be a general case. But, you can add an none load bearing illustrative, toy examples and toy calculation of a simple counter example that illustrated the generatic counter-example. We need to EXPLICITLY state that this is a toy calculation to help explain the general counter example and it not load bearing or required for the proof."</p>
+<ul>
+<li>A statement of the form "X does not imply Y" is proved by a general counterexample: a whole class on which X holds and Y fails, proved for the whole class. A chosen case never carries it.</li>
+<li>After the general counterexample, a document may give one simple toy calculation that illustrates it. The toy calculation stands in a box headed "TOY CALCULATION (not load bearing)", which opens: "This is a toy calculation to help explain the general counterexample above. It is not load bearing and is not required for the proof."</li>
+<li>No sentence anywhere cites a toy calculation as a reason for anything. Each one is listed to the author.</li>
+</ul>
+
+<h2>5. The test every proof and every step passes</h2>
+<p>Ten questions, asked before a proof or a step that carries a result is written, and asked again of everything already written in an audit. It is written only if it passes all ten, or if the author has said yes to it by name after it was flagged.</p>
+<table>
+<tr><th></th><th>Question</th><th>It passes when</th></tr>
+<tr><td class="id">G1</td><td><b>Which claim does it carry?</b></td><td>It names a claim of a document or of the main page. No claim, no proof.</td></tr>
+<tr><td class="id">G2</td><td><b>Is it already proved?</b></td><td>Nothing already proved gives it, alone, by substitution, or with other results. If something does, the document calls that result instead.</td></tr>
+<tr><td class="id">G3</td><td><b>Is it general?</b></td><td><p><b>The number test.</b></p>
+<p>The author (3 December 2026): "We CANNOT use a number. If we are using a number, then the work is not in the general sense."</p>
+<p>Each of these is a number, and fails: a fixed number of bodies, a chosen clock, a chosen power, a chosen distance, the measured values of a chosen object. The class is N bodies. The class the claim is about is written down, and the statement, and every step that leads to it, covers all of it. A chosen clock, solution, power, number, arrangement, shape or region, where the claim is about all of them, does not pass. It is flagged to the author.</p>
+<p>What passes the number test, and what never does (the author, 3 December 2026). It passes: a conversion to one observer's units; one point mass that represents N point masses; a number the mathematics produces (the 2 of L = 2G𝓜/C², an exponent, a factor ½); the number of continuous derivatives a statement needs; one time coordinate and three distance coordinates, a specific case the author allows (&quot;we can have only one time coordinate and three distance coordinates&quot;; Dimensions_Sketch.html shows the results for any number of distance coordinates); a number inside a transitive argument, "if and only iff it is required for the transitive argument", with the transitive argument made explicit and obvious; a specific case "if, and only if it shows that a specific use case that is commonly referenced in textbooks is invalid and names the general case that must be solved instead AND points to the general case"; labels (section numbers, dates, line numbers, names such as O1 and G3).</p>
+<p>It never passes, in the author's words:</p>
+<p>The author (3 December 2026): “I can't think of a valid reason to use an approximation. "First order" and "second order" imply approximations. They need to be replaced with the general calculation. We can flag these are probably an unnecessar argument because the argument is about a specific case.”</p></td></tr>
+<tr><td class="id">G4</td><td><b>Does it pick out a special place?</b></td><td>No hypothesis and no conclusion is confined to a region named by L or by another special place.</td></tr>
+<tr><td class="id">G5</td><td><b>Was it made to answer one objection?</b></td><td>If so, it is the general statement that covers the objection's case, and the objection is shown as an instance of it.</td></tr>
+<tr><td class="id">G6</td><td><b>Is it weaker than what it replaces?</b></td><td>It shows at least everything that the particular results it replaces showed.</td></tr>
+<tr><td class="id">G7</td><td><b>Is it needed?</b></td><td>Take it away, and some claim is left unproved.</td></tr>
+<tr><td class="id">G8</td><td><b>Is it reported?</b></td><td>Each document reports its new proofs, its worked examples and its toy calculations. New proofs and worked examples start at none, and each particular one has the author's yes by name. Each toy calculation illustrates a general counterexample or result, is marked as section 4 says, and is listed to the author.</td></tr>
+<tr><td class="id">G9</td><td><b>Does it get a physics proof?</b></td><td>Only if it is in the smallest set of proofs that carries the documents.</td></tr>
+<tr><td class="id">G10</td><td><b>Is it reviewed against this test?</b></td><td>Every review asks G1 to G9 of each result and each step that carries one, and gives a GENERAL or PARTICULAR verdict on each.</td></tr>
+</table>
+
+<h2>6. What this means for what is already written</h2>
+<p>The documents and proofs written before this page contain particular cases that carry results. An audit is under way that sorts every result into general or particular, finds the smallest set of general results that carries each document, and brings every particular one to the author with the general result that would replace it. Until it reports, no new proof, physics proof or worked example is written.</p>
+
+<p class="status">Status, 3 December 2026. Written on the author's word; the full working text, for the people and the AI assistants who build the documents, is kept with the project's standing instructions.</p>
+<p><a href="How_This_Project_Is_Organised.html">How this project is organised, and why</a></p>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Axioms</title>
+<style>
+:root{--bg:#fffefa;--fg:#1d1d1b;--link:#204f59;--muted:#55595c;--box:#f3f1ea;--line:#c9c5b8;--load:#204f59}
+@media (prefers-color-scheme: dark){:root{--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42;--load:#8ab4e0}}
+body{font-family:Georgia,"Times New Roman",serif;max-width:900px;margin:40px auto;padding:0 18px;line-height:1.6;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.15em}
+.kicker{color:var(--muted);font-size:.9em;letter-spacing:.04em;text-transform:uppercase}
+.note{background:var(--box);padding:12px 18px;border-left:4px solid var(--line);font-size:.96em}
+.def{border-left:4px solid var(--load);padding:.2em 0 .2em 1em;margin:1em 0}
+.tag{display:inline-block;font:600 .72em/1.6 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:0 .55em;border-radius:3px;vertical-align:.1em;white-space:nowrap}
+.tag.words{background:var(--box);color:var(--muted);border:1px solid var(--line)}
+.tag.math{background:var(--load);color:var(--bg)}
+.lead{color:var(--muted);font-size:.95em;margin:.4em 0 .6em}
+.status{color:var(--muted);font-size:.9em}
+.hint{color:var(--muted);font-size:.88em}
+table.ax{border-collapse:collapse;width:100%;font-size:.95em;margin:.6em 0}
+table.ax td,table.ax th{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+table.ax th{background:var(--box);font-weight:400}
+table.ax td.id{white-space:nowrap;font:600 .85em/1.9 system-ui,sans-serif;color:var(--muted)}
+table.ax td.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.04em;width:38%}
+table.ax td.p{white-space:nowrap}
+table.ax td.q{font-style:italic;width:30%}
+.term{border-bottom:1px dotted var(--link);cursor:help;position:relative;outline:none}
+.term:hover::after,.term:focus::after{content:attr(data-tip);position:absolute;left:0;top:1.7em;z-index:20;width:max-content;max-width:min(330px,78vw);background:var(--bg);color:var(--fg);border:1px solid var(--link);border-radius:6px;padding:8px 11px;font:normal 400 .88rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+ul.plain{padding-left:1.2em}
+li{margin:0 0 .4em}
+</style>
+</head>
+<body>
+<p class="kicker">Reference</p>
+<h1>The Axioms</h1>
+<p><a href="index.html">Back to the main page</a></p>
+
+<p class="note">This page is the project's shared definitions file. It is a list of statements and nothing else. Each statement is given twice: in words, which carry nothing, and in mathematics, which carries it. Nothing is argued here. Each statement has one link, to the place in our documents where it is proved. A document includes this page; it does not restate a statement and does not quietly change one.</p>
+
+<p class="hint">Words with a dotted underline explain themselves: rest the pointer on one, or tab to it.</p>
+
+<p class="def"><b>Symbols used below.</b> <span class="term" tabindex="0" data-tip="The observer at infinite distance from every body: the one place where no force acts. His clock and his ruler are the units that every other reading is converted to. A clock runs at his rate only there, or at a place joined to him by a path along which the integral of f · dr is zero.">A</span> is the far observer. <span class="term" tabindex="0" data-tip="How fast a clock at the distance r ticks compared with A's clock. Near a heavy body clocks tick slower, so f is below 1. It reaches 1 only in the limit of infinite distance.">f(r)</span> is the clock rate at the distance r, and <span class="term" tabindex="0" data-tip="The ruler along the radius at the distance r, compared with A's ruler: how much longer a stretch of radius measures on the local ruler.">B(r)</span> the ruler there. <span class="term" tabindex="0" data-tip="The total energy divided by C squared. In everyday terms: the total mass of the system as someone far away measures it, for example from the orbit of a distant satellite.">𝓜</span> is the amount of energy, as E/C². <span class="term" tabindex="0" data-tip="The amount of energy written as a length. G is Newton's constant of gravity.">L = 2G𝓜/C²</span>. <span class="term" tabindex="0" data-tip="The speed of light: 299,792,458 metres per second, exactly.">C</span> is the speed of light.</p>
+
+<h2 id="conservation">1. Conservation</h2>
+<p class="lead">What "conserved" means in every document here. The amount of energy does not change: we cannot create energy and we cannot destroy it.</p>
+<table class="ax">
+<tr><th></th><th><span class="tag words">In words · not load bearing</span></th><th><span class="tag math">In mathematics · load bearing</span></th><th></th></tr>
+<tr id="A3-1"><td class="id">A3.1</td><td><b>The complete amount of energy.</b> Every energy is included, each exactly once: the rest energy, the energy of motion, and every <span class="term" tabindex="0" data-tip="The energy two bodies have because of where they are relative to each other. It belongs to the pair, so it is added in once for the pair, not once for each body.">potential energy</span>, the binding of a bound arrangement included.</td><td class="m">For a pair: 𝓜 = (E<sub>1</sub> + E<sub>2</sub> + U<sub>12</sub>)/C², with U<sub>12</sub> negative for a bound pair.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#a3-its-row-of-the-axioms-table-and-its-note">Proof</a></td></tr>
+<tr id="A3-2"><td class="id">A3.2</td><td><b>Each observer's reading, converted.</b> Each observer reads energies in his own units. A reading is converted to A's units by the clock rate at the observer's place.</td><td class="m">An energy E read at r comes to f(r) · E in A's units.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#a3-its-row-of-the-axioms-table-and-its-note">Proof</a></td></tr>
+<tr id="A3-3"><td class="id">A3.3</td><td><b>One total, at every place.</b> Take the amount of energy in the law of gravity that each observer writes, and convert it to A's units. It is the same amount at every place.</td><td class="m">f(r) · m(r) = 𝓜 at every r, where the observer at r writes g = G · m(r)/r².</td><td class="p"><a href="AXIOMS_GR_v0.1.html#a3-its-row-of-the-axioms-table-and-its-note">Proof</a></td></tr>
+<tr id="A3-4"><td class="id">A3.4</td><td><b>Momentum, at every moment.</b> Changes are at once. The forces at one moment add to zero.</td><td class="m">For a pair at one moment t: F<sub>12</sub>(t) + F<sub>21</sub>(t) = 0.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#a3-its-row-of-the-axioms-table-and-its-note">Proof</a></td></tr>
+<tr id="A3-5"><td class="id">A3.5</td><td><b>Charge and the signed baryon number.</b> Their totals are kept in every collapse.</td><td class="m">ΣQ and ΣB are the same before and after a collapse.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#a3-its-row-of-the-axioms-table-and-its-note">Proof</a></td></tr>
+</table>
+
+<h2 id="proved">2. Proved at the top</h2>
+<p class="lead">Every derivation is tested against the definition above. General relativity's own definition of conservation is never the test.</p>
+<table class="ax">
+<tr><th></th><th><span class="tag words">In words · not load bearing</span></th><th><span class="tag math">In mathematics · load bearing</span></th><th></th></tr>
+<tr id="P0"><td class="id">P0</td><td><b>General relativity's definition of conservation is incorrect.</b> Its test holds whether or not the amount of energy is constant.</td><td class="m">For every round, still clock N(r) and ruler B(r), the source T = G/κ satisfies ∇<sub>μ</sub>T<sup>μν</sup> = 0. It holds where f(r) · m(r) is below 𝓜 at every place, and where it is above 𝓜 at every place.</td><td class="p"><a href="index.html#argument-1">Proof</a></td></tr>
+<tr id="R4"><td class="id">R4</td><td><b>"Einstein's field equations follow from the conservation laws alone" is false.</b> A source with zero divergence, together with the Bianchi identity, does not give Einstein's equations.</td><td class="m">T = 0 has zero divergence. The expanding metric with a(t) = t² has ∇<sub>μ</sub>G<sup>μν</sup> = 0 and G<sub>00</sub> = 12/t², which is not zero. So G<sub>μν</sub> = κT<sub>μν</sub> fails, for every κ.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#results-4-and-5">Proof</a></td></tr>
+<tr id="R5"><td class="id">R5</td><td><b>Forces act at once.</b> Forces taken at the same moment cancel exactly, so momentum is kept. A force that waited for light changes the total momentum.</td><td class="m">F<sub>12</sub>(t) + F<sub>21</sub>(t) = 0. With one of the two taken at the earlier moment t − d/C, the sum is not zero.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#results-4-and-5">Proof</a></td></tr>
+</table>
+
+<h2 id="frame">3. The frame of reference, and whose reading a reading is</h2>
+<table class="ax">
+<tr><th></th><th><span class="tag words">In words · not load bearing</span></th><th><span class="tag math">In mathematics · load bearing</span></th><th></th></tr>
+<tr id="A1"><td class="id">A1</td><td><b>Where and when.</b> Space and time.</td><td class="m">Events x = (t, <b>x</b>) ∈ ℝ × ℝ³ = M<sup>3,1</sup>.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#a1-its-row-of-the-axioms-table-and-its-note">Proof</a></td></tr>
+<tr id="FD"><td class="id">FD</td><td><b>The size of a frame of reference.</b> A frame of reference is one event, or an open region in which no work is done along any path, in any direction. Where a force acts on the frame's probes, the frame is one event. Inside one frame, every clock of one make runs at one rate.</td><td class="m">U is one frame when U is a single event, or U is open and ∫<sub>0</sub><sup>t</sup> ⟨F(x + s e), e⟩ ds = 0 for every x in U, every direction e and every short t. Then: F(x<sub>0</sub>) ≠ 0 ⟹ no open set around x<sub>0</sub> is one frame.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#1-1-fd-the-frame-of-reference-its-size-msg-1005-in-every-dim">Proof</a></td></tr>
+<tr id="L"><td class="id">(L)</td><td><b>Frame independence.</b> At every event, take two frames in uniform relative motion there. The change between their readings is the same function of their relative velocity, at every event and in every direction. The laws have the same form in each, with the same constants. No frame is marked.</td><td class="m">Along the line of motion the change of readings is M(v) = [[A, −vA], [D, E]], the same at every event, with A(0) = E(0) = 1 and D(0) = 0. It follows that A = 1/√(1 − κv²) and D = −κvA, with one constant κ = 1/C².</td><td class="p"><a href="AXIOMS_GR_v0.1.html#1-2-l-the-frame-independence-axiom-put-properly">Proof</a></td></tr>
+<tr id="SA-4"><td class="id">SA-4</td><td><b>A reading belongs to the observer who makes it.</b> What an observer reads is what his own clocks and rulers give at his own place. A value at another place is the reading of the observer there, converted.</td><td class="m">At the place p: dτ = f(p) · dt and dℓ = B(p) · dx. An energy E read there comes to f(p) · E in A's units.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#sa-4-readings-belong-to-the-frame-that-makes-them">Proof</a></td></tr>
+<tr id="SA-5"><td class="id">SA-5</td><td><b>Special relativity at one place.</b> Two frames in uniform relative motion at one event read each other's clocks and rulers, and a body's energy and momentum, by these formulas. It is a theorem from (L) and A3.</td><td class="m">dτ′/dτ = √(1 − v²/C²). &nbsp;ℓ = ℓ<sub>0</sub> √(1 − v²/C²). &nbsp;H = γE<sub>0</sub>. &nbsp;P = γE<sub>0</sub>V/C². &nbsp;H² − C²P² = E<sub>0</sub>².</td><td class="p"><a href="AXIOMS_GR_v0.1.html#sa-5-special-relativity-at-one-place-now-a-theorem">Proof</a></td></tr>
+<tr id="SA-6"><td class="id">SA-6</td><td><b>Light moves at C, read at one place.</b> Each observer, at his own place, on his own clock and ruler, reads light at C.</td><td class="m">dℓ/dτ = C, with dτ and dℓ the observer's own readings at his place. In A's units, near one body: C(1 − L/r) along the radius and C f sideways.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#sa-6-light-moves-at-c-read-at-one-place-msg-1004-it-s-local">Proof</a></td></tr>
+</table>
+
+<h2 id="laws">4. Laws and principles the documents use</h2>
+<table class="ax">
+<tr><th></th><th><span class="tag words">In words · not load bearing</span></th><th><span class="tag math">In mathematics · load bearing</span></th><th></th></tr>
+<tr id="A4"><td class="id">A4</td><td><b>The laws we use.</b> F = ma, Planck's relation, special relativity at one place, and Newton's law far away.</td><td class="m">dp/dT = F. &nbsp;E = nħω. &nbsp;γ²(1 − v²/C²) = 1. &nbsp;r² · g → G𝓜 as r → ∞.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#a4-its-row-of-the-axioms-table-and-its-note">Proof</a></td></tr>
+<tr id="G3"><td class="id">G3</td><td><b>Gravity is conservation acting on clocks and rulers.</b> Gravity acts on light only through clocks and rulers.</td><td class="m">Outside one body, r &gt; L: &nbsp;f² = 1 − L/r, &nbsp;B = 1/f, &nbsp;L = 2G𝓜/C².</td><td class="p"><a href="AXIOMS_GR_v0.1.html#g3">Proof</a></td></tr>
+<tr id="C1"><td class="id">C1</td><td><b>The collapse collapses every wave function, past and future, at once.</b></td><td class="m">One time T and one outcome label o for every wave function.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#c1">Proof</a></td></tr>
+<tr id="F1"><td class="id">F1</td><td><b>A force is the overlap of waves.</b> The collapse favours the overlap, and with no overlap there is no force.</td><td class="m">Overlap = 0 ⟹ F = 0.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#f1">Proof</a></td></tr>
+</table>
+
+<h2 id="numbers">5. Numbers fixed by observation</h2>
+<table class="ax">
+<tr><th></th><th><span class="tag words">In words · not load bearing</span></th><th><span class="tag math">In mathematics · load bearing</span></th><th></th></tr>
+<tr id="AN-2"><td class="id">AN-2</td><td><b>C, the unit of every speed.</b> Fixed by the measured speed of light.</td><td class="m">C = 299 792 458 m/s, exact (the SI's defining value). κ = 1/C².</td><td class="p"><a href="AXIOMS_GR_v0.1.html#the-anchors-table-its-header-and-the-rows-an-2-an-4-an-5-and">Proof</a></td></tr>
+<tr id="AN-4"><td class="id">AN-4</td><td><b>G.</b> Fixed by torsion-balance readings (Cavendish 1798).</td><td class="m">G = κ<sub>tor</sub> Δθ/ΔS.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#the-anchors-table-its-header-and-the-rows-an-2-an-4-an-5-and">Proof</a></td></tr>
+<tr id="AN-5"><td class="id">AN-5</td><td><b>Each body's L.</b> Fixed by Newton's law far from the body: the period and radius of a distant orbit give G𝓜.</td><td class="m">L = 2G𝓜/C².</td><td class="p"><a href="AXIOMS_GR_v0.1.html#the-anchors-table-its-header-and-the-rows-an-2-an-4-an-5-and">Proof</a></td></tr>
+</table>
+
+<h2 id="against">6. Where these statements go against established physics</h2>
+<p class="lead">Each line names a statement of established physics that does not hold here, and what holds in its place.</p>
+<table class="ax">
+<tr><th></th><th>The usual statement</th><th><span class="tag math">What holds instead · load bearing</span></th><th></th></tr>
+<tr id="EP-1"><td class="id">EP-1</td><td class="q">"The speed of light is the same for every observer, everywhere."</td><td class="m">Light moves at C on each observer's own clock and ruler (SA-6). In A's units, near one body, its speed along the radius is C(1 − L/r).</td><td class="p"><a href="AXIOMS_GR_v0.1.html#ep-1-the-speed-of-light-is-the-same-for-every-observer-every">Proof</a></td></tr>
+<tr id="EP-2"><td class="id">EP-2</td><td class="q">"A frame's origin can be moved anywhere: space and time are the same at every place."</td><td class="m">Near one body a clock at the distance r runs at dτ/dt = √(1 − L/r), which is below 1. Where a force acts, a frame is one event (FD).</td><td class="p"><a href="AXIOMS_GR_v0.1.html#ep-2-a-frame-s-origin-can-be-moved-anywhere-space-and-time-a">Proof</a></td></tr>
+<tr id="EP-4"><td class="id">EP-4</td><td class="q">"Energy and momentum are conserved because the source has zero covariant divergence."</td><td class="m">∇<sub>μ</sub>T<sup>μν</sup> = 0 holds for every round, still clock and ruler, and it holds where f(r) · m(r) ≠ 𝓜 (P0).</td><td class="p"><a href="index.html#argument-1">Proof</a></td></tr>
+<tr id="EP-5"><td class="id">EP-5</td><td class="q">"Conservation holds when the force through every closed surface equals the amount of energy inside."</td><td class="m">A clock with a point dipole at the body passes that test: ∇²F<sub>d</sub> = 0 off the body, with the same total far away. No observer's law g = G(𝓜/f)/r² gives that clock.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#ep-5-conservation-holds-when-the-counted-force-through-every">Proof</a></td></tr>
+<tr id="EP-6"><td class="id">EP-6</td><td class="q">"Einstein's field equations follow from the conservation laws alone."</td><td class="m">T = 0 and a(t) = t²: zero divergence on both sides, and G<sub>00</sub> = 12/t² ≠ 0 (R4).</td><td class="p"><a href="AXIOMS_GR_v0.1.html#ep-6-einstein-s-field-equations-follow-from-the-conservation">Proof</a></td></tr>
+<tr id="EP-7"><td class="id">EP-7</td><td class="q">"The amount of energy of the source is one number, fixed far away, the same for every observer."</td><td class="m">The observer at r reads m(r) = 𝓜/f(r). A number fixed where the clock runs at f<sub>1</sub> and read where it runs at f<sub>2</sub> is off by 𝓜(1 − f<sub>2</sub>/f<sub>1</sub>), which is zero only if f<sub>1</sub> = f<sub>2</sub>.</td><td class="p"><a href="AXIOMS_GR_v0.1.html#ep-7-the-source-s-count-is-one-number-fixed-far-away-the-sam">Proof</a></td></tr>
+<tr id="EP-9"><td class="id">EP-9</td><td class="q">"A change between separated bodies is carried at the speed of light."</td><td class="m">F<sub>12</sub>(t) + F<sub>21</sub>(t) = 0 at one moment. A force taken at t − d/C changes the total momentum (R5).</td><td class="p"><a href="AXIOMS_GR_v0.1.html#ep-9-a-change-between-separated-bodies-is-carried-at-the-spe">Proof</a></td></tr>
+<tr id="EP-10"><td class="id">EP-10</td><td class="q">"Potentials add: each body's clock deficit adds on one set of rulers."</td><td class="m">For a pair at the separation d, as lengths, at first order in G/(C²d): the sum gives l<sub>1</sub> + l<sub>2</sub> − 2l<sub>1</sub>l<sub>2</sub>/d. The amount of energy of the pair gives l<sub>1</sub> + l<sub>2</sub> − l<sub>1</sub>l<sub>2</sub>/(2d). They differ by 3l<sub>1</sub>l<sub>2</sub>/(2d).</td><td class="p"><a href="AXIOMS_GR_v0.1.html#ep-10-potentials-add-each-body-s-clock-deficit-adds-on-one-s">Proof</a></td></tr>
+</table>
+
+<h2 id="notes">Notes</h2>
+<ul class="plain">
+<li><b>One link each.</b> Today one argument is written out as pseudo code: the main page's claim 1, which P0 and EP-4 link to. Every other link goes to the statement's entry in the full text, which names its Lean proofs. A link moves to its own pseudo code as that is built.</li>
+<li><b>Not on this list yet.</b> The statements about the causal boundary of a frame of reference are being recalculated from the field equations. No document here rests on them.</li>
+<li><b>The full text.</b> <a href="AXIOMS_GR_v0.1.html">The axioms, word for word, with their proofs and consistency checks</a>. It is the working text this list was made from, and it still uses some older words.</li>
+</ul>
+<p class="status">Status. Version 0.2, 3 December 2026: a short reference list. Words explain. Mathematics carries. Where the two seem to differ, the mathematics leads.</p>
+<p><a href="How_This_Project_Is_Organised.html">How this project is organised, and why</a></p>
+</body>
+</html>
