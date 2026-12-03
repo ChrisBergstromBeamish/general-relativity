@@ -62,10 +62,15 @@ Note: the wording of the supporting papers is being updated to that of Curved Sp
   Why every measurement needs an anchor, which three anchors fix every unit, why a time is just a distance, and what no pile of comparisons can ever force. First published in release v2.19.0 of this folder.
   Uploaded 2026-11-30 20:09:55 UTC.
 
-* Conservation Does Not Imply Einstein's Equations
-  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Conservation-Does-Not-Imply-Einsteins-Equations/
-  General relativity has its own way of saying that energy is conserved. Proofs checked by a computer show that its way lets through arrangements that lose part of the count, and that it does not lead to Einstein's equations.
-  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+* The Accepted Textbook Solution for General Relativity Does Not Conserve Energy
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/
+  The main page: one claim per document, in words and in mathematics, with the Lean proofs that carry it; the axioms, the library of functions, and the requirements every proof meets, each proof in the general case.
+  Uploaded 2026-12-03 20:41:46 UTC; part of release v2.20.0.
+
+* General Relativity's Definition of Conservation Is Incorrect
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html
+  General relativity's test of conservation passes for every metric, while energy, as each observer reads it and converts it by the clock rate, is not conserved wherever a force acts. Every step is carried by Lean proofs in the general case, for N bodies of arbitrary shape; the proofs still being written link to the addresses they will have.
+  Uploaded 2026-12-03 20:41:46 UTC; part of release v2.20.0.
 
 * One Constant Where a Function Belongs
   https://chrisbergstrombeamish.github.io/general-relativity/Relativity/One-Constant-Where-a-Function-Belongs/
