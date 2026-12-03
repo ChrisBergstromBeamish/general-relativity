@@ -62,6 +62,36 @@ Note: the wording of the supporting papers is being updated to that of Curved Sp
   Why every measurement needs an anchor, which three anchors fix every unit, why a time is just a distance, and what no pile of comparisons can ever force. First published in release v2.19.0 of this folder.
   Uploaded 2026-11-30 20:09:55 UTC.
 
+* Conservation Does Not Imply Einstein's Equations
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Conservation-Does-Not-Imply-Einsteins-Equations/
+  General relativity has its own way of saying that energy is conserved. Proofs checked by a computer show that its way lets through arrangements that lose part of the count, and that it does not lead to Einstein's equations.
+  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+
+* One Constant Where a Function Belongs
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/One-Constant-Where-a-Function-Belongs/
+  Einstein's derivation writes the count of a source once, as one number for every frame; conservation puts a function of the frame in its place, the count as each frame reads it. The same calculation run both ways: why the two agree outside one body at rest, and where they part.
+  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+
+* The Causal Boundary of a Frame
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Causal-Boundary-of-a-Frame/
+  Central results 1 to 3, formally: the causal boundary belongs to a frame of reference; inside it every reading is real and single; and intermediate frames can be used to infer what happens beyond it.
+  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+
+* The Curvature Derivation from f · dr
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Curvature-Derivation-from-f-dr/
+  How the clocks and rulers of gravity, and their curvature, follow from the conservation laws with special relativity at one place, premise 3's clock step and Newton's law far away; Einstein's vacuum equation comes out as a property of the result.
+  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+
+* Black Holes and the Event Horizon of a Frame
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Black-Holes-and-the-Event-Horizon-of-a-Frame/
+  The radius where a held frame's clock rate reaches zero; the event horizon that belongs to a frame (held frames share the radius, not the side beyond); escape for a frame falling in; what a particle reads of itself; and the end of the rainbow.
+  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+
+* Beyond the Event Horizon: a Worked Example
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Beyond-the-Event-Horizon-a-Worked-Example/
+  What a frame of reference works out about events at its event horizon and beyond it, in numbers: a relay of temporary frames, two values beyond L, each ±i times a real number, and a body that crosses L, turns and comes back out.
+  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+
 * Why Is It Impossible to Escape from a Black Hole?
   https://chrisbergstrombeamish.github.io/general-relativity/Do-All-Frames-of-Reference-Have-the-Same-Yardstick/
   Superseded by Reconciling the Schwarzschild Solution with Conservation of Mass-Energy. First published 2026-11-21 as “Do All Frames of Reference Have the Same Yardstick?”; version 1.3.2, DOI 10.5281/zenodo.24544542.
@@ -115,6 +145,11 @@ BRIDGE
   https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Baryon-Number-Constraints/
   The observed charges, isospin, flavour and baryon numbers of hadrons as tests for the separate internal spaces, step by step along the construction sequence, with baryon-number conservation as the anchor.
   Final version uploaded 2026-11-28 02:23:33 UTC.
+
+* A Force Is the Overlap of Waves
+  https://chrisbergstrombeamish.github.io/general-relativity/Bridge/A-Force-Is-the-Overlap-of-Waves/
+  The forces of this theory, limited to what connects to general relativity: a force is the offset of the centre of the collapse's odds, which the overlap of waves makes; an overlap that falls off as 1/d gives an inverse-square force beyond the waves' spread; and inside a round body of bounded density the gravitational acceleration is zero at the centre (at first order in G).
+  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
 
 INTERNAL SPACES
 
