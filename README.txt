@@ -1,6 +1,13 @@
 Physics: Particle Reconstruction and General Relativity
 =======================================================
 
+START HERE
+
+* The Whole Story
+  https://chrisbergstrombeamish.github.io/general-relativity/The-Whole-Story/
+  The theory in brief, for a high school teacher: the three objects, gravity as conservation acting on clocks and rulers, black holes and the event horizon of a frame, and forces as the overlap of waves; where it parts from general relativity, and which document carries each part.
+  Uploaded 2026-12-03 08:38:42 UTC; not yet part of a release.
+
 DECAY
 
 * Decay by Collapse on Separate Internal Spaces

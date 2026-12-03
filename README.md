@@ -2,6 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24426897.svg)](https://doi.org/10.5281/zenodo.24426897)
 
+## Start here
+
+- [The Whole Story](https://chrisbergstrombeamish.github.io/general-relativity/The-Whole-Story/). The theory in brief, for a high school teacher: the three objects, gravity as conservation acting on clocks and rulers, black holes and the event horizon of a frame, and forces as the overlap of waves; where it parts from general relativity, and which document carries each part. Uploaded 2026-12-03 08:38:42 UTC; not yet part of a release.
+
 ## Decay
 
 - [Decay by Collapse on Separate Internal Spaces](https://chrisbergstrombeamish.github.io/general-relativity/Decay/). What decay is: collapse, again and again, until one pattern is two. A particle decays when one of its repeated collapses lands its internal spaces far enough apart to be two complete particles. The same chance at every collapse gives the exponential law; a particle whose short list of outcomes from Granularity holds no two-particle outcome never decays; counting on the particle's own clock gives the longer life of a moving one; and each landing is weighted by the square of the wave function on curved space. No new internal space is needed. The measured lifetimes are anchors: each fixes the rate of its particle. The document lists what the constructions still have to give. First published in release v2.5.0 of this folder, DOI 10.5281/zenodo.24602940. Final version uploaded 2026-11-28 02:23:33 UTC.
