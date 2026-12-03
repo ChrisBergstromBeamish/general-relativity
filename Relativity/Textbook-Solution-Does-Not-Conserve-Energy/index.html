@@ -164,6 +164,21 @@ pre.pseudo a{text-decoration:none;border-bottom:1px dotted var(--link)}
 <p>The document: <a href="Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">General Relativity's Definition of Conservation Is Incorrect</a></p>
 </div>
 
+<div class="claim">
+<h3>2. Einstein's equations hold the amount of energy as the constant 𝓜 where conservation requires the variable 𝓜/f</h3>
+
+<p><span class="tag words">In words · not load bearing</span>Einstein's derivation writes the amount of energy of the source as one number, fixed at infinite distance and the same for every observer: his own printed lines show it. Conservation asks something else. Each observer reads the amount of energy in his own units, and his law of gravity has to hold the amount as he reads it, 𝓜/f, so that converted by the clock rate it comes back to 𝓜 at every place. With the one fixed number in every observer's law, energy is conserved only where no force acts.</p>
+
+<p><span class="tag math">In mathematics · load bearing</span></p>
+<p class="math">For any arrangement of the energy, at every moment and place of any set D where f ≠ 0: f · m = 𝓜 on D exactly when every observer's law holds m = 𝓜/f.</p>
+<p class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151">conservedOn_iff_law_holds_amountRead</a></p>
+<p class="math">With the one fixed number 𝓜 in every observer's law and the clock step, on any open set D, at every moment: f = 1 and the force is zero at every place of D.</p>
+<p class="lean"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185">static_conserved_only_without_gravity</a></p>
+
+<p>The document: <a href="Document_2_Einsteins_Equations_Hold_the_Constant_Where_Conservation_Requires_the_Variable.html">Einstein's Equations Hold the Amount of Energy as the Constant 𝓜 Where Conservation Requires the Variable 𝓜/f(r)</a></p>
+</div>
+
+
 <dialog id="why" aria-labelledby="why-title">
 <div class="dlg-head"><h3 id="why-title">Why and Where This Breaks Conservation Laws</h3><button class="close" id="close-why" type="button">Close</button></div>
 <div class="dlg-body">
