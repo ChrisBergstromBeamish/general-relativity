@@ -72,10 +72,10 @@ Note: the wording of the supporting papers is being updated to that of Curved Sp
   General relativity's test of conservation passes for every metric, while energy, as each observer reads it and converts it by the clock rate, is not conserved wherever a force acts. Every step is carried by Lean proofs in the general case, for N bodies of arbitrary shape; the proofs still being written link to the addresses they will have.
   Uploaded 2026-12-03 20:41:46 UTC; part of release v2.20.0.
 
-* One Constant Where a Function Belongs
-  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/One-Constant-Where-a-Function-Belongs/
-  Einstein's derivation writes the count of a source once, as one number for every frame; conservation puts a function of the frame in its place, the count as each frame reads it. The same calculation run both ways: why the two agree outside one body at rest, and where they part.
-  Uploaded 2026-12-03 08:31:35 UTC; not yet part of a release.
+* Einstein's Equations Hold the Amount of Energy as the Constant 𝓜 Where Conservation Requires the Variable 𝓜/f(r)
+  https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_2_Einsteins_Equations_Hold_the_Constant_Where_Conservation_Requires_the_Variable.html
+  Document 2. Einstein's derivation writes the amount of energy of the source as one number, fixed at infinite distance and the same for every observer, as his own printed lines show; conservation requires each observer's law of gravity to hold the amount as that observer reads it, 𝓜/f. With the one fixed number, energy is conserved only where no force acts. Carried by Lean proofs in the general case.
+  Uploaded 2026-12-03 21:00:53 UTC; part of release v2.21.0.
 
 * Why Is It Impossible to Escape from a Black Hole?
   https://chrisbergstrombeamish.github.io/general-relativity/Do-All-Frames-of-Reference-Have-the-Same-Yardstick/
