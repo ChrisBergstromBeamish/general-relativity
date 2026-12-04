@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relative Motion · Counterexample 2 of Document 3</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.formula .eq{font-size:17.5px}
+.eq .lk{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2)}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+.pill.q{color:var(--accent);background:var(--accent-soft)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px}
+.ph5{font:600 13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);text-decoration:none;border-bottom:1px dashed var(--open)}
+code{font-family:ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;font-size:.86em}
+/* The roadmap box: a thought experiment that carries nothing. */
+.road{border:2px dashed var(--accent);border-radius:6px;padding:12px 16px 6px;margin:0 0 16px;background:var(--surface);font-size:15.5px}
+.road>p.roadh{font:700 13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--accent);margin:0 0 8px}
+.road figure{margin:10px 0 14px;background:var(--bg)}
+.road table{font-size:14px;margin:0 0 12px}
+/* The toy box: a toy calculation that carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:18px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.toy table{font-size:14px;margin:0 0 10px}
+.toy figure{margin:10px 0 12px}
+/* The hypotheses, and the leg-by-leg accounts: compact tables. */
+table.hyp,table.legs{font-size:14px}
+table.hyp th,table.hyp td,table.legs th,table.legs td{padding:7px 8px}
+table.legs td{font-family:"Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+table.legs td.w{font-family:Georgia,"Iowan Old Style",serif;white-space:normal}
+table.legs th.g{text-align:center;border-left:1px solid var(--line)}
+table.legs td.gl,table.legs th.gl{border-left:1px solid var(--line)}
+table.legs tr.tot td{font-weight:700;background:var(--bg)}
+.obj{border-left:4px solid var(--open);padding:8px 12px;background:var(--surface);border-radius:4px;margin:0 0 14px}
+.status{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:0 0 14px}
+.res{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.res p:last-child{margin-bottom:0}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.body{fill:var(--zero);fill-opacity:.28;stroke:var(--zero);stroke-width:1.4}
+.ink{stroke:currentColor;fill:none;stroke-width:1.6}
+.inkf{fill:currentColor}
+.acc{stroke:var(--accent);fill:none;stroke-width:2}
+.accf{fill:var(--accent)}
+.red{stroke:var(--minus);fill:none;stroke-width:2}
+.redf{fill:var(--minus)}
+.grn{stroke:var(--fixed);fill:none;stroke-width:2}
+.grnf{fill:var(--fixed)}
+.opn{stroke:var(--open);fill:none;stroke-width:2}
+.opnf{fill:var(--open)}
+.path{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.light{stroke:var(--plus);stroke-width:2;fill:none}
+.anim-still{display:none}
+@media (prefers-reduced-motion: reduce){
+  .anim-run{display:none}
+  .anim-still{display:inline}
+}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+
+</head>
+<body>
+<main>
+<p class="kicker">Counterexamples · Einstein's definition of conservation</p>
+<h1>Relative Motion</h1>
+<p class="sub">Counterexample 2 of Document 3 · circumstance (i), the f · dr requirement · at a glance</p>
+
+<div class="summary" id="summary">
+<p style="margin:0">Einstein's definition (and test) of conservation laws is incomplete: it only applies where the integral of f · dr is zero between all objects of the frame of the calculation, with nothing moving relative to the frame (at infinite distance is one instance), and where nothing changes during the time light takes between the parts. As such, Einstein's field equations, derived with that definition, are only valid for scenarios consistent with those two requirements; if used elsewhere, the results rely on an incorrect definition of conservation. The author (3 December 2026), on "all frames of reference are at rest": "This would violate the f dot dr requirement of all frames of all objects in the frame of reference that we're calculating. ." From the platform's observer to an observer moving at u past it, the integral of f · dr, I(P, O), is −ln γ(u); holding the number fixed for a source at rest, the moving observer holds an amount short by 𝓜(1 − e<sup>−ln γ</sup>). With each body's energy one fixed number and its momentum by the untraced clause A3-M, a momentum balance kept on one platform is kept on an interval of speeds along a direction that separates the velocities exactly when nothing is exchanged, and otherwise at no more than K − 3 nonzero speeds; the energy factor keeps it for every relative velocity. <span class="objs-short">The page tests his one fixed number, not his test or a solution of his equations (<a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-5">Document 3, 3.5</a>).</span> Not yet shown: the momentum clause with a fixed number.</p>
+</div>
+
+<h2 id="s1"><span class="n">1</span>The circumstance, and what happens outside it</h2>
+<p>Observers in relative motion differ by the integral of f · dr of the push between their motions, ln γ per unit energy. Wherever it is not zero, one fixed number is used outside the circumstance it covers, and it does not keep the conservation laws there: held for a source by a moving observer, it is not the amount; held as each body's energy, with A3-M, it keeps the momentum balance of no exchange in which something passes between bodies of different velocity, along any separating direction, at any nonzero speed but at most K − 3.</p>
+<div class="formula">
+  <div class="row"><div class="lab">Einstein's definition</div><div class="eq">∇<sub>μ</sub><i>T</i><sup>μν</sup> = 0 <span class="lk">(<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/BianchiGeneral.lean#L1029"><code>gr_test_passes_every_metric</code></a> <span class="pill fixed">PROVED</span>)</span>; his number fixed <span class="ein">"im Falle einer ruhenden Masse"</span> <span class="lk">(1915a, p. 834)</span>, with g<sub>ϱ4</sub> = g<sub>4ϱ</sub> = 0, which <span class="ein">"gelten exakt"</span> <span class="lk">(p. 833; IMPORT, comparison side)</span></div></div>
+  <div class="row"><div class="lab">The circumstance</div><div class="eq"><i>I</i>(<i>P</i>, <i>O</i>) = −𝒦(0 → <i>u</i>) = −ln γ(<i>u</i>) = 0, that is <i>u</i> = 0, between an observer <i>O</i> and the platform's observer <i>P</i> at its place; in general <i>I</i>(<i>O</i>, <i>O</i>′) = 0 between every two members <span class="lk">(<a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-2">Document 3, 3.2</a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/Circumstances.lean#L416"><code>fixed_amount_conserved_iff_fdr_zero</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>)</span></div></div>
+  <div class="row"><div class="lab">The amount (M0)</div><div class="eq"><i>f<sub>O</sub></i>·(𝓜/<i>f</i>) = 𝓜/γ(<i>u</i>): short of 𝓜 by 𝓜(1 − e<sup>−ln γ(<i>u</i>)</sup>)</div></div>
+  <div class="row"><div class="lab">The momentum (M1, with A3-M)</div><div class="eq"><i>D</i>(<i>V</i>) = (<i>V</i>/<i>C</i>⁴)(1 − <i>V</i>²/<i>C</i>²)[Σ<sub><i>i</i></sub> <i>h<sub>i</sub>w<sub>i</sub></i>²/(1 − <i>w<sub>i</sub>V</i>/<i>C</i>²) − Σ<sub><i>j</i></sub> <i>h′<sub>j</sub>w′<sub>j</sub></i>²/(1 − <i>w′<sub>j</sub>V</i>/<i>C</i>²)] along a line</div></div>
+  <div class="row"><div class="lab">The energy held (M2)</div><div class="eq">(γ<sub><i>V</i></sub> − 1)<i>H</i> − γ<sub><i>V</i></sub><i>V</i>·<i>P</i>, of either sign where <i>P</i> ≠ 0; (γ<sub><i>V</i></sub> − 1)<i>H</i> = <i>H</i>(e<sup>ln γ<sub><i>V</i></sub></sup> − 1) &gt; 0 where <i>P</i> = 0 and <i>V</i> ≠ 0</div></div>
+  <div class="row"><div class="lab">A cycle (M3, M4)</div><div class="eq">at one scale between <i>S</i> and <i>S<sub>V</sub></i>: −σε(γ<sub><i>V</i></sub> − 1), zero exactly when <i>V</i> = 0 (with <i>f</i> and γ<sub><i>V</i></sub><i>f</i>: 0); the box whose contents move, carried between <i>a</i> and <i>b</i>: μ<sub>c</sub><i>C</i>²<i>f<sub>a</sub></i>(e<sup>ln γ<sub>s</sub></sup> − 1)(e<sup><i>I</i><sub>p</sub></sup> − 1), ln γ<sub>s</sub> the work that changes the contents' motion per unit energy, <i>I</i><sub>p</sub> = <i>W</i>(<i>a</i> → <i>b</i>)/<i>C</i>²; zero exactly when μ<sub>c</sub> = 0 or either of the two is zero</div></div>
+  <div class="row"><div class="lab">Conserved instead</div><div class="eq">Σ<sub><i>i</i></sub> <i>E<sub>i</sub></i>γ(φ<sub><i>V</i></sub>(<i>w<sub>i</sub></i>)) and Σ<sub><i>i</i></sub> <i>E<sub>i</sub></i>γ(φ<sub><i>V</i></sub>(<i>w<sub>i</sub></i>))φ<sub><i>V</i></sub>(<i>w<sub>i</sub></i>)/<i>C</i>², the same before and after, for every <i>V</i> and every direction <span class="lk">(<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/SR/FromConservation.lean#L638"><code>balance_kept_in_every_frame</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> on a line; in every direction, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1649"><code>fixed_number_balance_kept_iff_nothing_exchanged</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, its conjunct for the variable)</span></div></div>
+</div>
+<p class="status">DERIVED, independently checked (CHECK-CE-I); the derivation: <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-6">Document 3, 3.6</a>. Lean: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/Motion.lean#L583"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (M0); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1649"><code>fixed_number_balance_kept_iff_nothing_exchanged</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (M1, M2); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L476"><code>constant_runs_a_machine_that_creates_energy</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (M3, M4). Symbols: section 4.</p>
+<div class="wrap">
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>Special relativity at a place</td><td><span class="label">IMPORT, reduced</span></td><td>M0 to M4</td><td>no reading between moving observers on file</td></tr>
+<tr><td>A3-M: momentum h<sub>i</sub> × velocity/C²</td><td><span class="label">UNTRACED</span></td><td>M1: where something is exchanged, fails at every nonzero speed but at most K − 3 per separating direction</td><td>each body's momentum a vector the same for every observer: both balances the same for every observer, kept; M0, M2 to M4 do not use it</td></tr>
+<tr><td>The held number sets the holder's force</td><td>the object tested, reading A</td><td>M4's cycle</td><td>—</td></tr>
+<tr><td>S on a platform where the integral of f · dr is zero</td><td>the class</td><td>isolates relative motion</td><td>M4 combines both halves</td></tr>
+</table>
+</div>
+<p class="note" style="margin-top:12px">Unreviewed: special relativity at a place (M0 to M4); A3-M (M1 only). The premise of general relativity touched and what would decide: <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#E1">Document 3, E1</a>.</p>
+<p class="obj"><span class="objs">This page tests Einstein's one fixed number, fixed for a source at rest, when observers who move relative to that source hold it, and one fixed number used as each moving body's energy, a use his printed lines do not write; it does not test his test, which passes for every metric, and it does not test a solution of his equations whose source moves relative to its observers, which is not computed here.</span></p>
+
+<h2 id="s2"><span class="n">2</span>The thought experiment</h2>
+<div class="road" id="roadmap">
+<p class="roadh">THOUGHT EXPERIMENT: the roadmap (not load bearing)</p>
+<p>This thought experiment sets the order of the steps. It carries nothing: each step points to the general statement that carries it, and no general step uses anything particular to the picture.</p>
+<p>Compose the velocities for S<sub>V</sub>; split them; sum each balance before and after; set the fixed numbers against the variable.</p>
+<figure id="fig1">
+<p class="figtitle">Picture 1 · The arrangement</p>
+<svg viewBox="0 0 760 360" role="img" aria-labelledby="ce2f1-t ce2f1-d">
+<title id="ce2f1-t">The arrangement: bodies meeting in a region where no force acts, read by observers S on a platform and by observers S_V moving past at V</title>
+<desc id="ce2f1-d">An open grid: a region where the integral of f · dr between all its places is zero. Bodies of arbitrary shape drift toward a meeting, each with a velocity arrow. Below, a row of observers S on a platform, and a second row S_V sliding past at V. Each body carries two tags: its energy as read, which differs on the two rows, and its fixed number, the same on both.</desc>
+<defs>
+<marker id="ce2f1-ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:currentColor"/></marker>
+<marker id="ce2f1-ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+<marker id="ce2f1-ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--minus)"/></marker>
+<marker id="ce2f1-ah-mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker>
+<marker id="ce2f1-ah-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fixed)"/></marker>
+</defs>
+<line class="grid" x1="20" y1="40" x2="20" y2="222" style="opacity:.55"/>
+<line class="grid" x1="60" y1="40" x2="60" y2="222" style="opacity:.55"/>
+<line class="grid" x1="100" y1="40" x2="100" y2="222" style="opacity:.55"/>
+<line class="grid" x1="140" y1="40" x2="140" y2="222" style="opacity:.55"/>
+<line class="grid" x1="180" y1="40" x2="180" y2="222" style="opacity:.55"/>
+<line class="grid" x1="220" y1="40" x2="220" y2="222" style="opacity:.55"/>
+<line class="grid" x1="260" y1="40" x2="260" y2="222" style="opacity:.55"/>
+<line class="grid" x1="300" y1="40" x2="300" y2="222" style="opacity:.55"/>
+<line class="grid" x1="340" y1="40" x2="340" y2="222" style="opacity:.55"/>
+<line class="grid" x1="380" y1="40" x2="380" y2="222" style="opacity:.55"/>
+<line class="grid" x1="420" y1="40" x2="420" y2="222" style="opacity:.55"/>
+<line class="grid" x1="460" y1="40" x2="460" y2="222" style="opacity:.55"/>
+<line class="grid" x1="500" y1="40" x2="500" y2="222" style="opacity:.55"/>
+<line class="grid" x1="540" y1="40" x2="540" y2="222" style="opacity:.55"/>
+<line class="grid" x1="580" y1="40" x2="580" y2="222" style="opacity:.55"/>
+<line class="grid" x1="620" y1="40" x2="620" y2="222" style="opacity:.55"/>
+<line class="grid" x1="660" y1="40" x2="660" y2="222" style="opacity:.55"/>
+<line class="grid" x1="700" y1="40" x2="700" y2="222" style="opacity:.55"/>
+<line class="grid" x1="740" y1="40" x2="740" y2="222" style="opacity:.55"/>
+<line class="grid" x1="20" y1="40" x2="740" y2="40" style="opacity:.55"/>
+<line class="grid" x1="20" y1="66" x2="740" y2="66" style="opacity:.55"/>
+<line class="grid" x1="20" y1="92" x2="740" y2="92" style="opacity:.55"/>
+<line class="grid" x1="20" y1="118" x2="740" y2="118" style="opacity:.55"/>
+<line class="grid" x1="20" y1="144" x2="740" y2="144" style="opacity:.55"/>
+<line class="grid" x1="20" y1="170" x2="740" y2="170" style="opacity:.55"/>
+<line class="grid" x1="20" y1="196" x2="740" y2="196" style="opacity:.55"/>
+<line class="grid" x1="20" y1="222" x2="740" y2="222" style="opacity:.55"/>
+<text class="t-h" x="380.0" y="24.0" text-anchor="middle">a region where no force acts: the integral of f · dr between all its places is zero</text>
+<path class="body" d="M160 118 c-6 -16 14 -26 28 -18 c14 8 18 26 4 34 c-12 8 -28 2 -32 -16 z"/>
+<line class="acc" style="stroke-width:2.2" x1="196.0" y1="122.0" x2="258.0" y2="138.0" marker-end="url(#ce2f1-ah-acc)"/>
+<text class="t-h" x="232.0" y="120.0" text-anchor="middle" style="fill:var(--accent)">w<tspan baseline-shift="-3" font-size="80%">1</tspan></text>
+<path class="body" d="M600 172 c4 -14 26 -16 32 -4 c6 12 -4 22 -16 24 c-12 2 -20 -8 -16 -20 z"/>
+<line class="acc" style="stroke-width:2.2" x1="596.0" y1="160.0" x2="532.0" y2="146.0" marker-end="url(#ce2f1-ah-acc)"/>
+<text class="t-h" x="566.0" y="140.0" text-anchor="middle" style="fill:var(--accent)">w<tspan baseline-shift="-3" font-size="80%">2</tspan></text>
+<path class="body" d="M312 196 c-2 -12 10 -20 22 -16 c10 4 22 0 24 10 c2 12 -12 18 -24 16 c-12 -2 -20 -2 -22 -10 z"/>
+<line class="acc" style="stroke-width:2.2" x1="342.0" y1="184.0" x2="372.0" y2="160.0" marker-end="url(#ce2f1-ah-acc)"/>
+<text class="t-h" x="380.0" y="182.0" text-anchor="middle" style="fill:var(--accent)">w<tspan baseline-shift="-3" font-size="80%">3</tspan></text>
+<line class="ax" style="opacity:.9" x1="148" y1="82" x2="164" y2="100"/>
+<line class="ax" style="opacity:.9" x1="640" y1="135" x2="626" y2="158"/>
+<line class="ax" style="opacity:.9" x1="286" y1="186" x2="310" y2="190"/>
+<rect x="40" y="51" width="104" height="36" rx="4" style="fill:var(--surface);stroke:var(--line)"/>
+<text class="t-s" x="46.0" y="65.0">read: E<tspan baseline-shift="-3" font-size="80%">1</tspan>γ(·)</text>
+<text class="t-s" x="46.0" y="80.0" style="fill:var(--minus);opacity:1">fixed: h<tspan baseline-shift="-3" font-size="80%">1</tspan></text>
+<rect x="624" y="99" width="104" height="36" rx="4" style="fill:var(--surface);stroke:var(--line)"/>
+<text class="t-s" x="630.0" y="113.0">read: E<tspan baseline-shift="-3" font-size="80%">2</tspan>γ(·)</text>
+<text class="t-s" x="630.0" y="128.0" style="fill:var(--minus);opacity:1">fixed: h<tspan baseline-shift="-3" font-size="80%">2</tspan></text>
+<rect x="182" y="165" width="104" height="36" rx="4" style="fill:var(--surface);stroke:var(--line)"/>
+<text class="t-s" x="188.0" y="179.0">read: E<tspan baseline-shift="-3" font-size="80%">3</tspan>γ(·)</text>
+<text class="t-s" x="188.0" y="194.0" style="fill:var(--minus);opacity:1">fixed: h<tspan baseline-shift="-3" font-size="80%">3</tspan></text>
+<circle cx="380" cy="132" r="18" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>
+<text class="t-s" x="380.0" y="106.0" text-anchor="middle">meeting</text>
+<line class="ink" style="stroke-width:2.6" x1="30" y1="282" x2="330" y2="282"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="50.0" cy="249.0" r="4"/><line x1="50.0" y1="253.0" x2="50.0" y2="268.0"/><line x1="50.0" y1="268.0" x2="46.0" y2="280.0"/><line x1="50.0" y1="268.0" x2="54.0" y2="280.0"/><line x1="45.0" y1="258.0" x2="55.0" y2="258.0"/></g>
+<circle cx="68.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="68.0" y1="252.0" x2="68.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="68.0" y1="252.0" x2="71.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="110.0" cy="249.0" r="4"/><line x1="110.0" y1="253.0" x2="110.0" y2="268.0"/><line x1="110.0" y1="268.0" x2="106.0" y2="280.0"/><line x1="110.0" y1="268.0" x2="114.0" y2="280.0"/><line x1="105.0" y1="258.0" x2="115.0" y2="258.0"/></g>
+<circle cx="128.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="128.0" y1="252.0" x2="128.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="128.0" y1="252.0" x2="131.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="170.0" cy="249.0" r="4"/><line x1="170.0" y1="253.0" x2="170.0" y2="268.0"/><line x1="170.0" y1="268.0" x2="166.0" y2="280.0"/><line x1="170.0" y1="268.0" x2="174.0" y2="280.0"/><line x1="165.0" y1="258.0" x2="175.0" y2="258.0"/></g>
+<circle cx="188.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="188.0" y1="252.0" x2="188.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="188.0" y1="252.0" x2="191.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="230.0" cy="249.0" r="4"/><line x1="230.0" y1="253.0" x2="230.0" y2="268.0"/><line x1="230.0" y1="268.0" x2="226.0" y2="280.0"/><line x1="230.0" y1="268.0" x2="234.0" y2="280.0"/><line x1="225.0" y1="258.0" x2="235.0" y2="258.0"/></g>
+<circle cx="248.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="248.0" y1="252.0" x2="248.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="248.0" y1="252.0" x2="251.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="290.0" cy="249.0" r="4"/><line x1="290.0" y1="253.0" x2="290.0" y2="268.0"/><line x1="290.0" y1="268.0" x2="286.0" y2="280.0"/><line x1="290.0" y1="268.0" x2="294.0" y2="280.0"/><line x1="285.0" y1="258.0" x2="295.0" y2="258.0"/></g>
+<circle cx="308.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="308.0" y1="252.0" x2="308.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="308.0" y1="252.0" x2="311.0" y2="252.0"/>
+<text class="t-l" x="30.0" y="302.0">S: observers on a platform in the region</text>
+<line class="ink" style="stroke-width:2.6" x1="420" y1="282" x2="720" y2="282"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="440.0" cy="249.0" r="4"/><line x1="440.0" y1="253.0" x2="440.0" y2="268.0"/><line x1="440.0" y1="268.0" x2="436.0" y2="280.0"/><line x1="440.0" y1="268.0" x2="444.0" y2="280.0"/><line x1="435.0" y1="258.0" x2="445.0" y2="258.0"/></g>
+<circle cx="458.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="458.0" y1="252.0" x2="458.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="458.0" y1="252.0" x2="461.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="500.0" cy="249.0" r="4"/><line x1="500.0" y1="253.0" x2="500.0" y2="268.0"/><line x1="500.0" y1="268.0" x2="496.0" y2="280.0"/><line x1="500.0" y1="268.0" x2="504.0" y2="280.0"/><line x1="495.0" y1="258.0" x2="505.0" y2="258.0"/></g>
+<circle cx="518.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="518.0" y1="252.0" x2="518.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="518.0" y1="252.0" x2="521.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="560.0" cy="249.0" r="4"/><line x1="560.0" y1="253.0" x2="560.0" y2="268.0"/><line x1="560.0" y1="268.0" x2="556.0" y2="280.0"/><line x1="560.0" y1="268.0" x2="564.0" y2="280.0"/><line x1="555.0" y1="258.0" x2="565.0" y2="258.0"/></g>
+<circle cx="578.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="578.0" y1="252.0" x2="578.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="578.0" y1="252.0" x2="581.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="620.0" cy="249.0" r="4"/><line x1="620.0" y1="253.0" x2="620.0" y2="268.0"/><line x1="620.0" y1="268.0" x2="616.0" y2="280.0"/><line x1="620.0" y1="268.0" x2="624.0" y2="280.0"/><line x1="615.0" y1="258.0" x2="625.0" y2="258.0"/></g>
+<circle cx="638.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="638.0" y1="252.0" x2="638.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="638.0" y1="252.0" x2="641.0" y2="252.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="680.0" cy="249.0" r="4"/><line x1="680.0" y1="253.0" x2="680.0" y2="268.0"/><line x1="680.0" y1="268.0" x2="676.0" y2="280.0"/><line x1="680.0" y1="268.0" x2="684.0" y2="280.0"/><line x1="675.0" y1="258.0" x2="685.0" y2="258.0"/></g>
+<circle cx="698.0" cy="252.0" r="6.0" style="fill:var(--accent);fill-opacity:0.40;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="698.0" y1="252.0" x2="698.0" y2="248.0"/><line class="ink" style="stroke-width:1.2" x1="698.0" y1="252.0" x2="701.0" y2="252.0"/>
+<line class="red" style="stroke-width:2.2" x1="560" y1="322" x2="660" y2="322" marker-end="url(#ce2f1-ah-red)"/>
+<text class="t-h" x="668.0" y="326.0" style="fill:var(--minus)">V</text>
+<text class="t-l" x="420.0" y="302.0">S<tspan baseline-shift="-3" font-size="80%">V</tspan>: observers moving at V relative to S</text>
+<text class="t-s" x="20.0" y="350.0">read: Eᵢγ(velocity relative to the reader), different on S and on S<tspan baseline-shift="-3" font-size="80%">V</tspan></text>
+<text class="t-s" x="740.0" y="350.0" text-anchor="end" style="fill:var(--minus);opacity:1">fixed: hᵢ, the same on both</text>
+</svg>
+<figcaption>The bodies, of arbitrary shape, may merge, split or scatter where they meet. The picture draws a few bodies and stands for N; it carries nothing.</figcaption>
+</figure>
+<div class="wrap">
+<table>
+<tr><th>(a) Who is where</th><th>What each reads</th><th>What carries the step</th></tr>
+<tr><td>S, on a platform</td><td>w<sub>i</sub>, E<sub>i</sub>; h<sub>i</sub> = E<sub>i</sub>γ(w<sub>i</sub>) in its units</td><td>the class</td></tr>
+<tr><td>S<sub>V</sub>, moving at V</td><td>φ<sub>V</sub>(w<sub>i</sub>); E<sub>i</sub>γ(φ<sub>V</sub>(w<sub>i</sub>))</td><td>composition (special relativity at a place)</td></tr>
+<tr><td>the bodies, before and after</td><td>the same h<sub>i</sub> on both</td><td>the split; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/SR/FromConservation.lean#L638"><code>balance_kept_in_every_frame</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span></td></tr>
+<tr><td>an observer at u</td><td>f/γ(u); 𝓜/f</td><td>M0: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/Motion.lean#L583"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span></td></tr>
+</table>
+</div>
+</div>
+
+<h2 id="s3"><span class="n">3</span>Where the energy and the momentum go missing</h2>
+<div class="res" id="result">
+<p><b>The general result.</b> M0: an observer moving at u holding its platform's number 𝓜/f holds 𝓜/γ(u), short by 𝓜(1 − e<sup>−ln γ(u)</sup>), zero exactly when u = 0 (<a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-2">Document 3, 3.2</a>). M1, for any number of bodies, any velocities, with A3-M: the momentum balance kept on S is kept on S<sub>V</sub> for every V, and on an interval of speeds along any separating direction, exactly when nothing is exchanged (at every velocity, the same fixed numbers before and after); otherwise it fails along every separating direction at every nonzero speed but at most K − 3 (K the number of distinct velocities, at least 3 when something is exchanged), missing D(V) on a line. Observers moving normal to every velocity keep it; the energy factor keeps it for all. M3: at one scale a cycle between S and S<sub>V</sub> nets −σε(γ<sub>V</sub> − 1), zero exactly when V = 0. Why: <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-6">Document 3, 3.6</a>.</p>
+</div>
+<div class="wrap">
+<table class="legs">
+<tr><th>Body i</th><th>In S (both)</th><th>In S<sub>V</sub>, variable</th><th>In S<sub>V</sub>, fixed number</th><th>Fixed minus variable</th></tr>
+<tr><td class="w">momentum</td><td>h<sub>i</sub>w<sub>i</sub>/C²</td><td>γ<sub>V</sub>h<sub>i</sub>(w<sub>i</sub> − V)/C²</td><td>h<sub>i</sub>(w<sub>i</sub> − V)/(C²(1 − w<sub>i</sub>V/C²))</td><td>h<sub>i</sub>(w<sub>i</sub> − V)[1/(1 − w<sub>i</sub>V/C²) − γ<sub>V</sub>]/C²</td></tr>
+<tr><td class="w">energy</td><td>h<sub>i</sub></td><td>h<sub>i</sub>γ<sub>V</sub>(1 − w<sub>i</sub>V/C²)</td><td>h<sub>i</sub></td><td>h<sub>i</sub>[1 − γ<sub>V</sub>(1 − w<sub>i</sub>V/C²)]</td></tr>
+</table>
+</div>
+<p class="status" style="margin-top:10px">Summed before minus after: the variable gives 0 and 0; the fixed number's momentum gives D(V), its energy 0, with (γ<sub>V</sub> − 1)H − γ<sub>V</sub>V·P from S<sub>V</sub>'s reading at both ends. Carriers and Lean: section 1.</p>
+<figure id="fig2">
+<p class="figtitle">Picture 2 · The balance, panel by panel</p>
+<svg viewBox="0 0 760 590" role="img" aria-labelledby="ce2f2-t ce2f2-d">
+<title id="ce2f2-t">The balance of energy and momentum, before and after an exchange, read on S and on S_V, with the variable and with the fixed numbers</title>
+<desc id="ce2f2-d">Four panels. Each holds two pairs of bars, energy and momentum; in each pair the variable is blue and the fixed number red. On S both agree, before and after. On S_V the variable is the same before and after; the fixed number keeps its energy bar at H, which differs from the variable, and its momentum bar after differs from before by D(V).</desc>
+<defs>
+<marker id="ce2f2-ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:currentColor"/></marker>
+<marker id="ce2f2-ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+<marker id="ce2f2-ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--minus)"/></marker>
+<marker id="ce2f2-ah-mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker>
+<marker id="ce2f2-ah-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fixed)"/></marker>
+</defs>
+<rect x="6" y="6" width="370" height="262" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="18.0" y="26.0">1 · before, read on S</text>
+<line class="ax" style="opacity:.9" x1="26" y1="138" x2="356" y2="138"/>
+<rect x="66.0" y="58.0" width="34" height="80.0" class="accf" style="fill-opacity:.85"/>
+<rect x="108.0" y="58.0" width="34" height="80.0" class="redf" style="fill-opacity:.85"/>
+<rect x="216.0" y="110.0" width="34" height="28.0" class="accf" style="fill-opacity:.85"/>
+<rect x="258.0" y="110.0" width="34" height="28.0" class="redf" style="fill-opacity:.85"/>
+<text class="t-s" x="104.0" y="220.0" text-anchor="middle">energy</text>
+<text class="t-s" x="254.0" y="220.0" text-anchor="middle">momentum</text>
+<text class="t-s" x="18.0" y="239.0">both: energy H, momentum P</text>
+<rect x="384" y="6" width="370" height="262" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="396.0" y="26.0">2 · after, read on S</text>
+<line class="ax" style="opacity:.9" x1="404" y1="138" x2="734" y2="138"/>
+<rect x="444.0" y="58.0" width="34" height="80.0" class="accf" style="fill-opacity:.85"/>
+<rect x="486.0" y="58.0" width="34" height="80.0" class="redf" style="fill-opacity:.85"/>
+<rect x="594.0" y="110.0" width="34" height="28.0" class="accf" style="fill-opacity:.85"/>
+<rect x="636.0" y="110.0" width="34" height="28.0" class="redf" style="fill-opacity:.85"/>
+<text class="t-s" x="482.0" y="220.0" text-anchor="middle">energy</text>
+<text class="t-s" x="632.0" y="220.0" text-anchor="middle">momentum</text>
+<text class="t-s" x="396.0" y="239.0">both: the same totals, kept</text>
+<rect x="6" y="278" width="370" height="262" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="18.0" y="298.0">3 · before, read on S<tspan baseline-shift="-3" font-size="80%">V</tspan></text>
+<line class="ax" style="opacity:.9" x1="26" y1="410" x2="356" y2="410"/>
+<rect x="66.0" y="315.6" width="34" height="94.4" class="accf" style="fill-opacity:.85"/>
+<rect x="108.0" y="330.0" width="34" height="80.0" class="redf" style="fill-opacity:.85"/>
+<rect x="216.0" y="410.0" width="34" height="49.6" class="accf" style="fill-opacity:.85"/>
+<rect x="258.0" y="410.0" width="34" height="33.6" class="redf" style="fill-opacity:.85"/>
+<text class="t-s" x="104.0" y="492.0" text-anchor="middle">energy</text>
+<text class="t-s" x="254.0" y="492.0" text-anchor="middle">momentum</text>
+<text class="t-s" x="18.0" y="511.0">variable: γ<tspan baseline-shift="-3" font-size="80%">V</tspan>(H − V·P), γ<tspan baseline-shift="-3" font-size="80%">V</tspan>(P − VH/C²)</text>
+<text class="t-s" x="18.0" y="526.0">fixed: H, Σhᵢ(wᵢ − V)/(C²(1 − wᵢV/C²))</text>
+<rect x="384" y="278" width="370" height="262" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="396.0" y="298.0">4 · after, read on S<tspan baseline-shift="-3" font-size="80%">V</tspan></text>
+<line class="ax" style="opacity:.9" x1="404" y1="410" x2="734" y2="410"/>
+<rect x="444.0" y="315.6" width="34" height="94.4" class="accf" style="fill-opacity:.85"/>
+<rect x="486.0" y="330.0" width="34" height="80.0" class="redf" style="fill-opacity:.85"/>
+<rect x="594.0" y="410.0" width="34" height="49.6" class="accf" style="fill-opacity:.85"/>
+<rect x="636.0" y="410.0" width="34" height="57.6" class="redf" style="fill-opacity:.85"/>
+<text class="t-s" x="482.0" y="492.0" text-anchor="middle">energy</text>
+<text class="t-s" x="632.0" y="492.0" text-anchor="middle">momentum</text>
+<text class="t-s" x="396.0" y="511.0">variable: the same as before</text>
+<text class="t-s" x="396.0" y="526.0">fixed: H again; momentum off by D(V)</text>
+<line x1="630.0" y1="443.6" x2="676.0" y2="443.6" style="stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 3"/>
+<line class="ink" x1="684.0" y1="444.6" x2="684.0" y2="466.6" marker-start="url(#ce2f2-ah-ink)" marker-end="url(#ce2f2-ah-ink)"/>
+<text class="t-s" x="690.0" y="453.6">D(V),</text>
+<text class="t-s" x="690.0" y="467.6">with A3-M</text>
+<path class="ink" style="stroke-width:1.4" d="M524.0 315.6 h6 v14.4 h-6"/>
+<text class="t-s" x="536.0" y="323.6">(γ<tspan baseline-shift="-3" font-size="80%">V</tspan> − 1)H − γ<tspan baseline-shift="-3" font-size="80%">V</tspan>V·P</text>
+<rect x="14" y="560" width="12" height="12" class="accf"/>
+<text class="t-l" x="32.0" y="571.0">the variable: each body's energy as each observer reads it, Eᵢγ</text>
+<rect x="500" y="560" width="12" height="12" class="redf"/>
+<text class="t-l" x="518.0" y="571.0">the fixed numbers hᵢ</text>
+</svg>
+<figcaption>The bar heights carry no values; the formulas under each panel are the readings. The picture stands for any exchange of N bodies; it carries nothing.</figcaption>
+</figure>
+<div class="toy" id="toy">
+<p class="toyh">WORKED EXAMPLE · TOY CALCULATION (not load bearing)</p>
+<p>This is a toy calculation to help explain the general counterexample above. It is not load bearing and is not required for the proof.</p>
+<p>Bodies of rest energy E at ±3C/5 in S merge at rest (5E/2; γ = 5/4); fixed numbers 5E/4, 5E/4, then 5E/2; V = 3C/5; with A3-M:</p>
+<table>
+<tr><th>Read on S<sub>V</sub></th><th>Before</th><th>After</th><th>Kept?</th></tr>
+<tr><td>velocities</td><td>0, −15C/17</td><td>−3C/5</td><td></td></tr>
+<tr><td>variable energy</td><td>E + 17E/8 = 25E/8</td><td>25E/8</td><td>yes</td></tr>
+<tr><td>variable momentum</td><td>−15E/(8C)</td><td>−15E/(8C)</td><td>yes</td></tr>
+<tr><td>fixed-number energy</td><td>5E/2</td><td>5E/2</td><td>yes, while S<sub>V</sub> reads 25E/8: 5E/8 = (γ<sub>V</sub> − 1)·5E/2 apart</td></tr>
+<tr><td>fixed-number momentum</td><td>−75E/(68C)</td><td>−102E/(68C)</td><td>no: 27E/(68C) apart, as D(V) gives</td></tr>
+</table>
+<figure id="fig3">
+<p class="figtitle">Picture 3 · The toy's meeting, read at every speed</p>
+<svg viewBox="0 0 760 270" role="img" aria-labelledby="ce2f3-t ce2f3-d">
+<title id="ce2f3-t">The toy's meeting, replayed while the speed V of the moving observers sweeps from −C to C, with the momentum the fixed numbers miss, D(V), traced by a moving point</title>
+<desc id="ce2f3-d">Left: two bodies of rest energy E approach at 3C/5 from either side and merge into a body at rest on S. Right: D(V) times C over E against V over C, from −C to C: zero at V = 0, where it changes sign, and at no other speed between −C and C; a point runs along it as V sweeps. The variable's difference is the flat line at zero.</desc>
+<defs>
+<marker id="ce2f3-ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:currentColor"/></marker>
+<marker id="ce2f3-ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+<marker id="ce2f3-ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--minus)"/></marker>
+<marker id="ce2f3-ah-mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker>
+<marker id="ce2f3-ah-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fixed)"/></marker>
+</defs>
+<line class="ink" style="stroke-width:2" x1="30" y1="200" x2="330" y2="200"/>
+<text class="t-s" x="180.0" y="222.0" text-anchor="middle">read on S: +3C/5 and −3C/5, merging at rest</text>
+<g class="anim-run">
+<circle cy="150" r="13" class="accf" style="fill-opacity:.7"><animate attributeName="cx" dur="2.5s" repeatCount="indefinite" values="60;166;166;60" keyTimes="0;0.5;0.9;1" calcMode="linear"/><animate attributeName="opacity" dur="2.5s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.98;1"/></circle>
+<circle cy="150" r="13" class="accf" style="fill-opacity:.7"><animate attributeName="cx" dur="2.5s" repeatCount="indefinite" values="300;194;194;300" keyTimes="0;0.5;0.9;1" calcMode="linear"/><animate attributeName="opacity" dur="2.5s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.49;0.5;0.98;1"/></circle>
+<circle cx="180" cy="150" r="18" class="opnf" style="fill-opacity:.75" opacity="0"><animate attributeName="opacity" dur="2.5s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.49;0.5;0.9;1"/></circle>
+</g>
+<g class="anim-still"><circle cx="100" cy="150" r="13" class="accf" style="fill-opacity:.7"/><circle cx="260" cy="150" r="13" class="accf" style="fill-opacity:.7"/></g>
+<line class="acc" x1="70" y1="120" x2="120" y2="120" marker-end="url(#ce2f3-ah-acc)"/>
+<line class="acc" x1="290" y1="120" x2="240" y2="120" marker-end="url(#ce2f3-ah-acc)"/>
+<text class="t-s" x="95.0" y="110.0" text-anchor="middle">E, +3C/5</text>
+<text class="t-s" x="265.0" y="110.0" text-anchor="middle">E, −3C/5</text>
+<line class="ax" style="opacity:.9" x1="380" y1="130.0" x2="740" y2="130.0"/>
+<line class="ax" style="opacity:.9" x1="560.0" y1="40" x2="560.0" y2="220"/>
+<line class="ax" x1="380.0" y1="126.0" x2="380.0" y2="134.0"/>
+<text class="t-s" x="380.0" y="120.0" text-anchor="middle">−C</text>
+<line class="ax" x1="452.0" y1="126.0" x2="452.0" y2="134.0"/>
+<text class="t-s" x="452.0" y="120.0" text-anchor="middle">−3C/5</text>
+<line class="ax" x1="668.0" y1="126.0" x2="668.0" y2="134.0"/>
+<text class="t-s" x="668.0" y="148.0" text-anchor="middle">3C/5</text>
+<line class="ax" x1="740.0" y1="126.0" x2="740.0" y2="134.0"/>
+<text class="t-s" x="740.0" y="148.0" text-anchor="middle">C</text>
+<path d="M380.0,130.0 L380.6,131.9 L381.2,133.7 L381.8,135.5 L382.4,137.2 L383.0,139.0 L383.6,140.7 L384.2,142.3 L384.8,144.0 L385.4,145.6 L386.0,147.2 L386.6,148.7 L387.2,150.3 L387.8,151.8 L388.4,153.2 L389.0,154.7 L389.6,156.1 L390.2,157.5 L390.8,158.9 L391.4,160.2 L392.0,161.5 L392.6,162.8 L393.2,164.1 L393.8,165.4 L394.4,166.6 L395.0,167.8 L395.6,169.0 L396.2,170.1 L396.8,171.2 L397.4,172.4 L398.0,173.5 L398.6,174.5 L399.2,175.6 L399.8,176.6 L400.4,177.6 L401.0,178.6 L401.6,179.5 L402.2,180.5 L402.8,181.4 L403.4,182.3 L404.0,183.2 L404.6,184.1 L405.2,184.9 L405.8,185.8 L406.4,186.6 L407.0,187.4 L407.6,188.2 L408.2,188.9 L408.8,189.7 L409.4,190.4 L410.0,191.1 L410.6,191.8 L411.2,192.5 L411.8,193.1 L412.4,193.8 L413.0,194.4 L413.6,195.0 L414.2,195.6 L414.8,196.2 L415.4,196.8 L416.0,197.4 L416.6,197.9 L417.2,198.4 L417.8,198.9 L418.4,199.4 L419.0,199.9 L419.6,200.4 L420.2,200.9 L420.8,201.3 L421.4,201.7 L422.0,202.2 L422.6,202.6 L423.2,203.0 L423.8,203.3 L424.4,203.7 L425.0,204.1 L425.6,204.4 L426.2,204.7 L426.8,205.1 L427.4,205.4 L428.0,205.7 L428.6,205.9 L429.2,206.2 L429.8,206.5 L430.4,206.7 L431.0,207.0 L431.6,207.2 L432.2,207.4 L432.8,207.6 L433.4,207.8 L434.0,208.0 L434.6,208.2 L435.2,208.4 L435.8,208.5 L436.4,208.7 L437.0,208.8 L437.6,208.9 L438.2,209.1 L438.8,209.2 L439.4,209.3 L440.0,209.4 L440.6,209.4 L441.2,209.5 L441.8,209.6 L442.4,209.6 L443.0,209.7 L443.6,209.7 L444.2,209.8 L444.8,209.8 L445.4,209.8 L446.0,209.8 L446.6,209.8 L447.2,209.8 L447.8,209.8 L448.4,209.7 L449.0,209.7 L449.6,209.7 L450.2,209.6 L450.8,209.5 L451.4,209.5 L452.0,209.4 L452.6,209.3 L453.2,209.2 L453.8,209.2 L454.4,209.0 L455.0,208.9 L455.6,208.8 L456.2,208.7 L456.8,208.6 L457.4,208.4 L458.0,208.3 L458.6,208.1 L459.2,208.0 L459.8,207.8 L460.4,207.7 L461.0,207.5 L461.6,207.3 L462.2,207.1 L462.8,206.9 L463.4,206.7 L464.0,206.5 L464.6,206.3 L465.2,206.1 L465.8,205.9 L466.4,205.7 L467.0,205.4 L467.6,205.2 L468.2,204.9 L468.8,204.7 L469.4,204.4 L470.0,204.2 L470.6,203.9 L471.2,203.6 L471.8,203.4 L472.4,203.1 L473.0,202.8 L473.6,202.5 L474.2,202.2 L474.8,201.9 L475.4,201.6 L476.0,201.3 L476.6,201.0 L477.2,200.7 L477.8,200.3 L478.4,200.0 L479.0,199.7 L479.6,199.3 L480.2,199.0 L480.8,198.7 L481.4,198.3 L482.0,197.9 L482.6,197.6 L483.2,197.2 L483.8,196.9 L484.4,196.5 L485.0,196.1 L485.6,195.7 L486.2,195.3 L486.8,195.0 L487.4,194.6 L488.0,194.2 L488.6,193.8 L489.2,193.4 L489.8,193.0 L490.4,192.6 L491.0,192.1 L491.6,191.7 L492.2,191.3 L492.8,190.9 L493.4,190.5 L494.0,190.0 L494.6,189.6 L495.2,189.2 L495.8,188.7 L496.4,188.3 L497.0,187.8 L497.6,187.4 L498.2,186.9 L498.8,186.5 L499.4,186.0 L500.0,185.6 L500.6,185.1 L501.2,184.6 L501.8,184.2 L502.4,183.7 L503.0,183.2 L503.6,182.7 L504.2,182.2 L504.8,181.8 L505.4,181.3 L506.0,180.8 L506.6,180.3 L507.2,179.8 L507.8,179.3 L508.4,178.8 L509.0,178.3 L509.6,177.8 L510.2,177.3 L510.8,176.8 L511.4,176.3 L512.0,175.8 L512.6,175.2 L513.2,174.7 L513.8,174.2 L514.4,173.7 L515.0,173.2 L515.6,172.6 L516.2,172.1 L516.8,171.6 L517.4,171.0 L518.0,170.5 L518.6,170.0 L519.2,169.4 L519.8,168.9 L520.4,168.4 L521.0,167.8 L521.6,167.3 L522.2,166.7 L522.8,166.2 L523.4,165.6 L524.0,165.1 L524.6,164.5 L525.2,164.0 L525.8,163.4 L526.4,162.8 L527.0,162.3 L527.6,161.7 L528.2,161.2 L528.8,160.6 L529.4,160.0 L530.0,159.5 L530.6,158.9 L531.2,158.3 L531.8,157.8 L532.4,157.2 L533.0,156.6 L533.6,156.0 L534.2,155.5 L534.8,154.9 L535.4,154.3 L536.0,153.7 L536.6,153.1 L537.2,152.6 L537.8,152.0 L538.4,151.4 L539.0,150.8 L539.6,150.2 L540.2,149.6 L540.8,149.1 L541.4,148.5 L542.0,147.9 L542.6,147.3 L543.2,146.7 L543.8,146.1 L544.4,145.5 L545.0,144.9 L545.6,144.3 L546.2,143.7 L546.8,143.2 L547.4,142.6 L548.0,142.0 L548.6,141.4 L549.2,140.8 L549.8,140.2 L550.4,139.6 L551.0,139.0 L551.6,138.4 L552.2,137.8 L552.8,137.2 L553.4,136.6 L554.0,136.0 L554.6,135.4 L555.2,134.8 L555.8,134.2 L556.4,133.6 L557.0,133.0 L557.6,132.4 L558.2,131.8 L558.8,131.2 L559.4,130.6 L560.0,130.0 L560.6,129.4 L561.2,128.8 L561.8,128.2 L562.4,127.6 L563.0,127.0 L563.6,126.4 L564.2,125.8 L564.8,125.2 L565.4,124.6 L566.0,124.0 L566.6,123.4 L567.2,122.8 L567.8,122.2 L568.4,121.6 L569.0,121.0 L569.6,120.4 L570.2,119.8 L570.8,119.2 L571.4,118.6 L572.0,118.0 L572.6,117.4 L573.2,116.8 L573.8,116.3 L574.4,115.7 L575.0,115.1 L575.6,114.5 L576.2,113.9 L576.8,113.3 L577.4,112.7 L578.0,112.1 L578.6,111.5 L579.2,110.9 L579.8,110.4 L580.4,109.8 L581.0,109.2 L581.6,108.6 L582.2,108.0 L582.8,107.4 L583.4,106.9 L584.0,106.3 L584.6,105.7 L585.2,105.1 L585.8,104.5 L586.4,104.0 L587.0,103.4 L587.6,102.8 L588.2,102.2 L588.8,101.7 L589.4,101.1 L590.0,100.5 L590.6,100.0 L591.2,99.4 L591.8,98.8 L592.4,98.3 L593.0,97.7 L593.6,97.2 L594.2,96.6 L594.8,96.0 L595.4,95.5 L596.0,94.9 L596.6,94.4 L597.2,93.8 L597.8,93.3 L598.4,92.7 L599.0,92.2 L599.6,91.6 L600.2,91.1 L600.8,90.6 L601.4,90.0 L602.0,89.5 L602.6,89.0 L603.2,88.4 L603.8,87.9 L604.4,87.4 L605.0,86.8 L605.6,86.3 L606.2,85.8 L606.8,85.3 L607.4,84.8 L608.0,84.2 L608.6,83.7 L609.2,83.2 L609.8,82.7 L610.4,82.2 L611.0,81.7 L611.6,81.2 L612.2,80.7 L612.8,80.2 L613.4,79.7 L614.0,79.2 L614.6,78.7 L615.2,78.2 L615.8,77.8 L616.4,77.3 L617.0,76.8 L617.6,76.3 L618.2,75.8 L618.8,75.4 L619.4,74.9 L620.0,74.4 L620.6,74.0 L621.2,73.5 L621.8,73.1 L622.4,72.6 L623.0,72.2 L623.6,71.7 L624.2,71.3 L624.8,70.8 L625.4,70.4 L626.0,70.0 L626.6,69.5 L627.2,69.1 L627.8,68.7 L628.4,68.3 L629.0,67.9 L629.6,67.4 L630.2,67.0 L630.8,66.6 L631.4,66.2 L632.0,65.8 L632.6,65.4 L633.2,65.0 L633.8,64.7 L634.4,64.3 L635.0,63.9 L635.6,63.5 L636.2,63.1 L636.8,62.8 L637.4,62.4 L638.0,62.1 L638.6,61.7 L639.2,61.3 L639.8,61.0 L640.4,60.7 L641.0,60.3 L641.6,60.0 L642.2,59.7 L642.8,59.3 L643.4,59.0 L644.0,58.7 L644.6,58.4 L645.2,58.1 L645.8,57.8 L646.4,57.5 L647.0,57.2 L647.6,56.9 L648.2,56.6 L648.8,56.4 L649.4,56.1 L650.0,55.8 L650.6,55.6 L651.2,55.3 L651.8,55.1 L652.4,54.8 L653.0,54.6 L653.6,54.3 L654.2,54.1 L654.8,53.9 L655.4,53.7 L656.0,53.5 L656.6,53.3 L657.2,53.1 L657.8,52.9 L658.4,52.7 L659.0,52.5 L659.6,52.3 L660.2,52.2 L660.8,52.0 L661.4,51.9 L662.0,51.7 L662.6,51.6 L663.2,51.4 L663.8,51.3 L664.4,51.2 L665.0,51.1 L665.6,51.0 L666.2,50.8 L666.8,50.8 L667.4,50.7 L668.0,50.6 L668.6,50.5 L669.2,50.5 L669.8,50.4 L670.4,50.3 L671.0,50.3 L671.6,50.3 L672.2,50.2 L672.8,50.2 L673.4,50.2 L674.0,50.2 L674.6,50.2 L675.2,50.2 L675.8,50.2 L676.4,50.3 L677.0,50.3 L677.6,50.4 L678.2,50.4 L678.8,50.5 L679.4,50.6 L680.0,50.6 L680.6,50.7 L681.2,50.8 L681.8,50.9 L682.4,51.1 L683.0,51.2 L683.6,51.3 L684.2,51.5 L684.8,51.6 L685.4,51.8 L686.0,52.0 L686.6,52.2 L687.2,52.4 L687.8,52.6 L688.4,52.8 L689.0,53.0 L689.6,53.3 L690.2,53.5 L690.8,53.8 L691.4,54.1 L692.0,54.3 L692.6,54.6 L693.2,54.9 L693.8,55.3 L694.4,55.6 L695.0,55.9 L695.6,56.3 L696.2,56.7 L696.8,57.0 L697.4,57.4 L698.0,57.8 L698.6,58.3 L699.2,58.7 L699.8,59.1 L700.4,59.6 L701.0,60.1 L701.6,60.6 L702.2,61.1 L702.8,61.6 L703.4,62.1 L704.0,62.6 L704.6,63.2 L705.2,63.8 L705.8,64.4 L706.4,65.0 L707.0,65.6 L707.6,66.2 L708.2,66.9 L708.8,67.5 L709.4,68.2 L710.0,68.9 L710.6,69.6 L711.2,70.3 L711.8,71.1 L712.4,71.8 L713.0,72.6 L713.6,73.4 L714.2,74.2 L714.8,75.1 L715.4,75.9 L716.0,76.8 L716.6,77.7 L717.2,78.6 L717.8,79.5 L718.4,80.5 L719.0,81.4 L719.6,82.4 L720.2,83.4 L720.8,84.4 L721.4,85.5 L722.0,86.5 L722.6,87.6 L723.2,88.8 L723.8,89.9 L724.4,91.0 L725.0,92.2 L725.6,93.4 L726.2,94.6 L726.8,95.9 L727.4,97.2 L728.0,98.5 L728.6,99.8 L729.2,101.1 L729.8,102.5 L730.4,103.9 L731.0,105.3 L731.6,106.8 L732.2,108.2 L732.8,109.7 L733.4,111.3 L734.0,112.8 L734.6,114.4 L735.2,116.0 L735.8,117.7 L736.4,119.3 L737.0,121.0 L737.6,122.8 L738.2,124.5 L738.8,126.3 L739.4,128.1 L740.0,130.0" style="fill:none;stroke:var(--minus);stroke-width:2.6"/>
+<path d="M380.0,130.0 L740.0,130.0" style="fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:7 5"/>
+<text class="t-l" x="740.0" y="258.0" text-anchor="end">V, the speed of S<tspan baseline-shift="-3" font-size="80%">V</tspan> relative to S</text>
+<text class="t-l" x="380.0" y="26.0">momentum missed × C/E</text>
+<text class="t-s" x="470.0" y="70.0" text-anchor="middle" style="fill:var(--minus);opacity:1">fixed numbers, with A3-M: D(V)</text>
+<text class="t-s" x="461.0" y="152.0" text-anchor="middle" style="fill:var(--accent);opacity:1">variable: 0</text>
+<g class="anim-run"><circle r="5.5" class="redf"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M380.0,130.0 L380.6,131.9 L381.2,133.7 L381.8,135.5 L382.4,137.2 L383.0,139.0 L383.6,140.7 L384.2,142.3 L384.8,144.0 L385.4,145.6 L386.0,147.2 L386.6,148.7 L387.2,150.3 L387.8,151.8 L388.4,153.2 L389.0,154.7 L389.6,156.1 L390.2,157.5 L390.8,158.9 L391.4,160.2 L392.0,161.5 L392.6,162.8 L393.2,164.1 L393.8,165.4 L394.4,166.6 L395.0,167.8 L395.6,169.0 L396.2,170.1 L396.8,171.2 L397.4,172.4 L398.0,173.5 L398.6,174.5 L399.2,175.6 L399.8,176.6 L400.4,177.6 L401.0,178.6 L401.6,179.5 L402.2,180.5 L402.8,181.4 L403.4,182.3 L404.0,183.2 L404.6,184.1 L405.2,184.9 L405.8,185.8 L406.4,186.6 L407.0,187.4 L407.6,188.2 L408.2,188.9 L408.8,189.7 L409.4,190.4 L410.0,191.1 L410.6,191.8 L411.2,192.5 L411.8,193.1 L412.4,193.8 L413.0,194.4 L413.6,195.0 L414.2,195.6 L414.8,196.2 L415.4,196.8 L416.0,197.4 L416.6,197.9 L417.2,198.4 L417.8,198.9 L418.4,199.4 L419.0,199.9 L419.6,200.4 L420.2,200.9 L420.8,201.3 L421.4,201.7 L422.0,202.2 L422.6,202.6 L423.2,203.0 L423.8,203.3 L424.4,203.7 L425.0,204.1 L425.6,204.4 L426.2,204.7 L426.8,205.1 L427.4,205.4 L428.0,205.7 L428.6,205.9 L429.2,206.2 L429.8,206.5 L430.4,206.7 L431.0,207.0 L431.6,207.2 L432.2,207.4 L432.8,207.6 L433.4,207.8 L434.0,208.0 L434.6,208.2 L435.2,208.4 L435.8,208.5 L436.4,208.7 L437.0,208.8 L437.6,208.9 L438.2,209.1 L438.8,209.2 L439.4,209.3 L440.0,209.4 L440.6,209.4 L441.2,209.5 L441.8,209.6 L442.4,209.6 L443.0,209.7 L443.6,209.7 L444.2,209.8 L444.8,209.8 L445.4,209.8 L446.0,209.8 L446.6,209.8 L447.2,209.8 L447.8,209.8 L448.4,209.7 L449.0,209.7 L449.6,209.7 L450.2,209.6 L450.8,209.5 L451.4,209.5 L452.0,209.4 L452.6,209.3 L453.2,209.2 L453.8,209.2 L454.4,209.0 L455.0,208.9 L455.6,208.8 L456.2,208.7 L456.8,208.6 L457.4,208.4 L458.0,208.3 L458.6,208.1 L459.2,208.0 L459.8,207.8 L460.4,207.7 L461.0,207.5 L461.6,207.3 L462.2,207.1 L462.8,206.9 L463.4,206.7 L464.0,206.5 L464.6,206.3 L465.2,206.1 L465.8,205.9 L466.4,205.7 L467.0,205.4 L467.6,205.2 L468.2,204.9 L468.8,204.7 L469.4,204.4 L470.0,204.2 L470.6,203.9 L471.2,203.6 L471.8,203.4 L472.4,203.1 L473.0,202.8 L473.6,202.5 L474.2,202.2 L474.8,201.9 L475.4,201.6 L476.0,201.3 L476.6,201.0 L477.2,200.7 L477.8,200.3 L478.4,200.0 L479.0,199.7 L479.6,199.3 L480.2,199.0 L480.8,198.7 L481.4,198.3 L482.0,197.9 L482.6,197.6 L483.2,197.2 L483.8,196.9 L484.4,196.5 L485.0,196.1 L485.6,195.7 L486.2,195.3 L486.8,195.0 L487.4,194.6 L488.0,194.2 L488.6,193.8 L489.2,193.4 L489.8,193.0 L490.4,192.6 L491.0,192.1 L491.6,191.7 L492.2,191.3 L492.8,190.9 L493.4,190.5 L494.0,190.0 L494.6,189.6 L495.2,189.2 L495.8,188.7 L496.4,188.3 L497.0,187.8 L497.6,187.4 L498.2,186.9 L498.8,186.5 L499.4,186.0 L500.0,185.6 L500.6,185.1 L501.2,184.6 L501.8,184.2 L502.4,183.7 L503.0,183.2 L503.6,182.7 L504.2,182.2 L504.8,181.8 L505.4,181.3 L506.0,180.8 L506.6,180.3 L507.2,179.8 L507.8,179.3 L508.4,178.8 L509.0,178.3 L509.6,177.8 L510.2,177.3 L510.8,176.8 L511.4,176.3 L512.0,175.8 L512.6,175.2 L513.2,174.7 L513.8,174.2 L514.4,173.7 L515.0,173.2 L515.6,172.6 L516.2,172.1 L516.8,171.6 L517.4,171.0 L518.0,170.5 L518.6,170.0 L519.2,169.4 L519.8,168.9 L520.4,168.4 L521.0,167.8 L521.6,167.3 L522.2,166.7 L522.8,166.2 L523.4,165.6 L524.0,165.1 L524.6,164.5 L525.2,164.0 L525.8,163.4 L526.4,162.8 L527.0,162.3 L527.6,161.7 L528.2,161.2 L528.8,160.6 L529.4,160.0 L530.0,159.5 L530.6,158.9 L531.2,158.3 L531.8,157.8 L532.4,157.2 L533.0,156.6 L533.6,156.0 L534.2,155.5 L534.8,154.9 L535.4,154.3 L536.0,153.7 L536.6,153.1 L537.2,152.6 L537.8,152.0 L538.4,151.4 L539.0,150.8 L539.6,150.2 L540.2,149.6 L540.8,149.1 L541.4,148.5 L542.0,147.9 L542.6,147.3 L543.2,146.7 L543.8,146.1 L544.4,145.5 L545.0,144.9 L545.6,144.3 L546.2,143.7 L546.8,143.2 L547.4,142.6 L548.0,142.0 L548.6,141.4 L549.2,140.8 L549.8,140.2 L550.4,139.6 L551.0,139.0 L551.6,138.4 L552.2,137.8 L552.8,137.2 L553.4,136.6 L554.0,136.0 L554.6,135.4 L555.2,134.8 L555.8,134.2 L556.4,133.6 L557.0,133.0 L557.6,132.4 L558.2,131.8 L558.8,131.2 L559.4,130.6 L560.0,130.0 L560.6,129.4 L561.2,128.8 L561.8,128.2 L562.4,127.6 L563.0,127.0 L563.6,126.4 L564.2,125.8 L564.8,125.2 L565.4,124.6 L566.0,124.0 L566.6,123.4 L567.2,122.8 L567.8,122.2 L568.4,121.6 L569.0,121.0 L569.6,120.4 L570.2,119.8 L570.8,119.2 L571.4,118.6 L572.0,118.0 L572.6,117.4 L573.2,116.8 L573.8,116.3 L574.4,115.7 L575.0,115.1 L575.6,114.5 L576.2,113.9 L576.8,113.3 L577.4,112.7 L578.0,112.1 L578.6,111.5 L579.2,110.9 L579.8,110.4 L580.4,109.8 L581.0,109.2 L581.6,108.6 L582.2,108.0 L582.8,107.4 L583.4,106.9 L584.0,106.3 L584.6,105.7 L585.2,105.1 L585.8,104.5 L586.4,104.0 L587.0,103.4 L587.6,102.8 L588.2,102.2 L588.8,101.7 L589.4,101.1 L590.0,100.5 L590.6,100.0 L591.2,99.4 L591.8,98.8 L592.4,98.3 L593.0,97.7 L593.6,97.2 L594.2,96.6 L594.8,96.0 L595.4,95.5 L596.0,94.9 L596.6,94.4 L597.2,93.8 L597.8,93.3 L598.4,92.7 L599.0,92.2 L599.6,91.6 L600.2,91.1 L600.8,90.6 L601.4,90.0 L602.0,89.5 L602.6,89.0 L603.2,88.4 L603.8,87.9 L604.4,87.4 L605.0,86.8 L605.6,86.3 L606.2,85.8 L606.8,85.3 L607.4,84.8 L608.0,84.2 L608.6,83.7 L609.2,83.2 L609.8,82.7 L610.4,82.2 L611.0,81.7 L611.6,81.2 L612.2,80.7 L612.8,80.2 L613.4,79.7 L614.0,79.2 L614.6,78.7 L615.2,78.2 L615.8,77.8 L616.4,77.3 L617.0,76.8 L617.6,76.3 L618.2,75.8 L618.8,75.4 L619.4,74.9 L620.0,74.4 L620.6,74.0 L621.2,73.5 L621.8,73.1 L622.4,72.6 L623.0,72.2 L623.6,71.7 L624.2,71.3 L624.8,70.8 L625.4,70.4 L626.0,70.0 L626.6,69.5 L627.2,69.1 L627.8,68.7 L628.4,68.3 L629.0,67.9 L629.6,67.4 L630.2,67.0 L630.8,66.6 L631.4,66.2 L632.0,65.8 L632.6,65.4 L633.2,65.0 L633.8,64.7 L634.4,64.3 L635.0,63.9 L635.6,63.5 L636.2,63.1 L636.8,62.8 L637.4,62.4 L638.0,62.1 L638.6,61.7 L639.2,61.3 L639.8,61.0 L640.4,60.7 L641.0,60.3 L641.6,60.0 L642.2,59.7 L642.8,59.3 L643.4,59.0 L644.0,58.7 L644.6,58.4 L645.2,58.1 L645.8,57.8 L646.4,57.5 L647.0,57.2 L647.6,56.9 L648.2,56.6 L648.8,56.4 L649.4,56.1 L650.0,55.8 L650.6,55.6 L651.2,55.3 L651.8,55.1 L652.4,54.8 L653.0,54.6 L653.6,54.3 L654.2,54.1 L654.8,53.9 L655.4,53.7 L656.0,53.5 L656.6,53.3 L657.2,53.1 L657.8,52.9 L658.4,52.7 L659.0,52.5 L659.6,52.3 L660.2,52.2 L660.8,52.0 L661.4,51.9 L662.0,51.7 L662.6,51.6 L663.2,51.4 L663.8,51.3 L664.4,51.2 L665.0,51.1 L665.6,51.0 L666.2,50.8 L666.8,50.8 L667.4,50.7 L668.0,50.6 L668.6,50.5 L669.2,50.5 L669.8,50.4 L670.4,50.3 L671.0,50.3 L671.6,50.3 L672.2,50.2 L672.8,50.2 L673.4,50.2 L674.0,50.2 L674.6,50.2 L675.2,50.2 L675.8,50.2 L676.4,50.3 L677.0,50.3 L677.6,50.4 L678.2,50.4 L678.8,50.5 L679.4,50.6 L680.0,50.6 L680.6,50.7 L681.2,50.8 L681.8,50.9 L682.4,51.1 L683.0,51.2 L683.6,51.3 L684.2,51.5 L684.8,51.6 L685.4,51.8 L686.0,52.0 L686.6,52.2 L687.2,52.4 L687.8,52.6 L688.4,52.8 L689.0,53.0 L689.6,53.3 L690.2,53.5 L690.8,53.8 L691.4,54.1 L692.0,54.3 L692.6,54.6 L693.2,54.9 L693.8,55.3 L694.4,55.6 L695.0,55.9 L695.6,56.3 L696.2,56.7 L696.8,57.0 L697.4,57.4 L698.0,57.8 L698.6,58.3 L699.2,58.7 L699.8,59.1 L700.4,59.6 L701.0,60.1 L701.6,60.6 L702.2,61.1 L702.8,61.6 L703.4,62.1 L704.0,62.6 L704.6,63.2 L705.2,63.8 L705.8,64.4 L706.4,65.0 L707.0,65.6 L707.6,66.2 L708.2,66.9 L708.8,67.5 L709.4,68.2 L710.0,68.9 L710.6,69.6 L711.2,70.3 L711.8,71.1 L712.4,71.8 L713.0,72.6 L713.6,73.4 L714.2,74.2 L714.8,75.1 L715.4,75.9 L716.0,76.8 L716.6,77.7 L717.2,78.6 L717.8,79.5 L718.4,80.5 L719.0,81.4 L719.6,82.4 L720.2,83.4 L720.8,84.4 L721.4,85.5 L722.0,86.5 L722.6,87.6 L723.2,88.8 L723.8,89.9 L724.4,91.0 L725.0,92.2 L725.6,93.4 L726.2,94.6 L726.8,95.9 L727.4,97.2 L728.0,98.5 L728.6,99.8 L729.2,101.1 L729.8,102.5 L730.4,103.9 L731.0,105.3 L731.6,106.8 L732.2,108.2 L732.8,109.7 L733.4,111.3 L734.0,112.8 L734.6,114.4 L735.2,116.0 L735.8,117.7 L736.4,119.3 L737.0,121.0 L737.6,122.8 L738.2,124.5 L738.8,126.3 L739.4,128.1 L740.0,130.0"/></circle><circle r="4.5" class="accf"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M380.0,130.0 L740.0,130.0"/></circle></g>
+<g class="anim-still"><circle cx="668.0" cy="50.6" r="5.5" class="redf"/><circle cx="668.0" cy="130.0" r="4.5" class="accf"/></g>
+<circle cx="668.0" cy="50.6" r="3" style="fill:none;stroke:currentColor"/>
+<text class="t-s" x="668.0" y="40.6" text-anchor="middle">27/68 at 3C/5</text>
+</svg>
+<figcaption>This picture draws the toy calculation of this box and carries nothing. Right, the toy's D(V) = (V/C⁴)(1 − V²/C²)(9EC²/10)/(1 − 9V²/(25C²)), zero between −C and C only at V = 0, where it changes sign; the variable's difference is zero at every V.</figcaption>
+</figure>
+<p>Section 3's general result carries every statement this box illustrates.</p>
+</div>
+
+<h2 id="s4"><span class="n">4</span>The quantities, and what fixes each</h2>
+<div class="wrap">
+<table>
+<tr><th>Quantity</th><th>What it is</th><th>What fixes it</th></tr>
+<tr><td class="c">E<sub>i</sub>, w<sub>i</sub>; H, P</td><td>rest energies, velocities read by S; Σh<sub>i</sub>, Σh<sub>i</sub>w<sub>i</sub>/C² (′: after)</td><td><span class="pill fixed">Read</span></td></tr>
+<tr><td class="c">h<sub>i</sub></td><td>the fixed numbers, here E<sub>i</sub>γ(w<sub>i</sub>)</td><td><span class="pill open">The object tested</span></td></tr>
+<tr><td class="c">u, V</td><td>an observer's velocity; S<sub>V</sub>'s velocity relative to S</td><td><span class="pill q">Any</span> below C</td></tr>
+<tr><td class="c">γ, φ<sub>V</sub>, 𝒦, χ</td><td>energy factor; S<sub>V</sub>'s reading (w − V)/(1 − wV/C²); 𝒦(0 → u) = ln γ(u), the work that changes the motion per unit energy, so that I(P, O) = −𝒦(0 → u) from the platform's observer P to an observer O moving at u; the unit of momentum, any χ ≠ 0 (1/C² here)</td><td><span class="pill df">Defined</span></td></tr>
+<tr><td class="c">μ<sub>w</sub>, μ<sub>c</sub>, γ<sub>s</sub>, f<sub>a</sub>, f<sub>b</sub>, I<sub>p</sub></td><td>the box: walls, contents, their energy factor; its places' clock rates, I<sub>p</sub> = ln(f<sub>b</sub>/f<sub>a</sub>)</td><td><span class="pill fixed">Set by the arrangement</span></td></tr>
+<tr><td class="c">C</td><td>the constant of the documents</td><td><span class="pill df">Named, value not printed</span></td></tr>
+</table>
+</div>
+
+<h2 id="s5"><span class="n">5</span>What is not yet understood</h2>
+<ul class="gaps">
+<li><b>Whether the momentum clause holds with a fixed number.</b> <span class="label">UNTRACED</span> M1 rests on it; its derivation from the theory's objects, or its exclusion, would settle it.</li>
+<li><b>Exchanges across places of different clock rate in relative motion.</b> They need <a href="Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>'s paths and, at a moment, <a class="ph5" data-stub="STUB-CE-1" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/AtOnce.lean">proof to come with "Conservation Requires That Changes Are Instantaneous"</a>.</li>
+<li><b>Special relativity at a place in every direction.</b> <span class="label">IMPORT, reduced</span> Its anchors are HINT, UNTRACED and OBSERVED. In the Lean the reading in every direction is a definition, the boost of the velocity, read as special relativity at a place: its component along the motion is the composition on a line and its energy factor is γ_Vγ(w)(1 − V·w/C²); with it the balances are proved in every direction (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1649"><code>fixed_number_balance_kept_iff_nothing_exchanged</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>). Its derivation from the anchors in every direction is not written.</li>
+<li><b>What a solution of his equations whose source moves relative to its observers gives an observer in motion</b>, set against γ𝓜/f: not computed.</li>
+</ul>
+
+<footer>
+<p><b>Sources.</b> <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-2">Document 3, 3.2</a> (the circumstances), <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-6">Document 3, 3.6</a> (in full), <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#appxD">Document 3, Appendix D</a> (Einstein's lines: 1915a, 18 November 1915). <a href="Document_3_Counterexample_1_A_Force_Between_Places.html">Counterexample 1, A Force Between Places</a>. <a href="Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">Document 1</a>, <a href="Document_2_Einsteins_Equations_Hold_the_Constant_Where_Conservation_Requires_the_Variable.html">Document 2</a>, <a href="Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>; Document 5 (to come). Lean: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/tree/gr-site-v2.23.0/general-relativity/Proofs/General">Proofs/General</a>.</p>
+<p class="note">Labels: IMPORT, comparison side, Einstein's lines, never a premise; IMPORT, reduced, reduced to stated anchors; UNTRACED, not yet traced; HINT, the author's words; OBSERVED, observed.</p>
+</footer>
+</main>
+</body>
+</html>

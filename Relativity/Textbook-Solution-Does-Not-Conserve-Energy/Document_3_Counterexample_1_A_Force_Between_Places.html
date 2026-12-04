@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Force Between Places · Counterexample 1 of Document 3</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.formula .eq{font-size:17.5px}
+.eq .lk{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2)}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+.pill.q{color:var(--accent);background:var(--accent-soft)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px}
+.ph5{font:600 13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);text-decoration:none;border-bottom:1px dashed var(--open)}
+code{font-family:ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;font-size:.86em}
+/* The roadmap box: a thought experiment that carries nothing. */
+.road{border:2px dashed var(--accent);border-radius:6px;padding:12px 16px 6px;margin:0 0 16px;background:var(--surface);font-size:15.5px}
+.road>p.roadh{font:700 13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--accent);margin:0 0 8px}
+.road figure{margin:10px 0 14px;background:var(--bg)}
+.road table{font-size:14px;margin:0 0 12px}
+/* The toy box: a toy calculation that carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:18px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.toy table{font-size:14px;margin:0 0 10px}
+.toy figure{margin:10px 0 12px}
+/* The hypotheses, and the leg-by-leg accounts: compact tables. */
+table.hyp,table.legs{font-size:14px}
+table.hyp th,table.hyp td,table.legs th,table.legs td{padding:7px 8px}
+table.legs td{font-family:"Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+table.legs td.w{font-family:Georgia,"Iowan Old Style",serif;white-space:normal}
+table.legs th.g{text-align:center;border-left:1px solid var(--line)}
+table.legs td.gl,table.legs th.gl{border-left:1px solid var(--line)}
+table.legs tr.tot td{font-weight:700;background:var(--bg)}
+.obj{border-left:4px solid var(--open);padding:8px 12px;background:var(--surface);border-radius:4px;margin:0 0 14px}
+.status{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:0 0 14px}
+.res{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.res p:last-child{margin-bottom:0}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.body{fill:var(--zero);fill-opacity:.28;stroke:var(--zero);stroke-width:1.4}
+.ink{stroke:currentColor;fill:none;stroke-width:1.6}
+.inkf{fill:currentColor}
+.acc{stroke:var(--accent);fill:none;stroke-width:2}
+.accf{fill:var(--accent)}
+.red{stroke:var(--minus);fill:none;stroke-width:2}
+.redf{fill:var(--minus)}
+.grn{stroke:var(--fixed);fill:none;stroke-width:2}
+.grnf{fill:var(--fixed)}
+.opn{stroke:var(--open);fill:none;stroke-width:2}
+.opnf{fill:var(--open)}
+.path{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.light{stroke:var(--plus);stroke-width:2;fill:none}
+.anim-still{display:none}
+@media (prefers-reduced-motion: reduce){
+  .anim-run{display:none}
+  .anim-still{display:inline}
+}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+
+</head>
+<body>
+<main>
+<p class="kicker">Counterexamples · Einstein's definition of conservation</p>
+<h1>A Force Between Places</h1>
+<p class="sub">Counterexample 1 of Document 3 · circumstance (i), the f · dr requirement · at a glance</p>
+
+<div class="summary" id="summary">
+<p style="margin:0">Einstein's definition (and test) of conservation laws is incomplete: it only applies where the integral of f · dr is zero between all objects of the frame of the calculation, with nothing moving relative to the frame (at infinite distance is one instance), and where nothing changes during the time light takes between the parts. As such, Einstein's field equations, derived with that definition, are only valid for scenarios consistent with those two requirements; if used elsewhere, the results rely on an incorrect definition of conservation. Einstein's derivation writes a source's amount of energy as one number in every observer's law; axiom A3 converts each reading to A's units, at infinite distance, by the clock rate f at its place. Where the integral of f · dr between places is not zero, the one number cannot do both: converted by f, it is not the amount there (<a href="Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">Document 1</a>); kept as the amount, a probe lowered, emptied of a share ε of its energy as light, and raised again returns more energy than it took in that account, every cycle; 𝓜/f returns exactly what it took, and any entry added beside the number closes the cycles only as 𝓜/f. <span class="objs-short">The page tests his one fixed number, not his test or a solution of his equations (<a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-5">Document 3, 3.5</a>).</span> Not yet shown: arrangements that change in time.</p>
+</div>
+
+<h2 id="s1"><span class="n">1</span>The circumstance, and what happens outside it</h2>
+<p>Einstein's one fixed number keeps the conservation laws on a set of places exactly when the integral of f · dr between every two of them is zero, the place where the number was fixed included. Wherever it is not zero, the number is used outside the circumstance it covers, and it does not conserve energy there: kept as the amount, it lets a closed cycle create energy; converted by the clock rate, it is not the amount.</p>
+<div class="formula">
+  <div class="row"><div class="lab">Einstein's definition</div><div class="eq">∇<sub>μ</sub><i>T</i><sup>μν</sup> = 0, <span class="ein">"Wie stets"</span> <span class="lk">(1915b, p. 845; IMPORT, comparison side); passes for every metric: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/BianchiGeneral.lean#L1029"><code>gr_test_passes_every_metric</code></a> <span class="pill fixed">PROVED</span></span></div></div>
+  <div class="row"><div class="lab">His one number</div><div class="eq"><i>m</i>(<i>x</i>) = 𝓜 at every place; one number <i>X</i> in every law, with A3.3: <i>c</i>(<i>x</i>)·<i>X</i> = 𝓜 ⟺ <i>c</i>(<i>x</i>) = 𝓜/<i>X</i> = σ at every <i>x</i> (<i>X</i> ≠ 0; ⟹ for every <i>X</i>): one scale <span class="lk">(Lemma 0)</span></div></div>
+  <div class="row"><div class="lab">The circumstance</div><div class="eq"><i>f</i>(<i>x<sub>j</sub></i>) = <i>f</i>(<i>x<sub>k</sub></i>), that is <i>W</i>(<i>x<sub>j</sub></i> → <i>x<sub>k</sub></i>) = 0, for any places of the set, the place where the number was fixed included; on an open region, no force acts <span class="lk">(<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L65"><code>same_clock_iff_fdr_integral_zero</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/Clock.lean#L368"><code>clock_paths_from_conservation</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/Frames/FrameSizeND.lean#L46"><code>zero_work_zero_force_nd</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>)</span></div></div>
+  <div class="row"><div class="lab">Where it breaks</div><div class="eq">every closed cycle: σ·Σ<sub><i>k</i></sub> <i>E<sub>k</sub></i> = σ·Σ<sub><i>k</i></sub> <i>E<sub>k</sub></i>(1 − <i>f</i>(<i>x<sub>k</sub></i>)/<i>f</i>(<i>x<sub>r</sub></i>)); the probe-and-light cycle between any places <i>a</i> and <i>b</i>: σε(<i>W</i>/<i>C</i>² − 1 + e<sup>−<i>W</i>/<i>C</i>²</sup>) &gt; 0 for every <i>W</i> ≠ 0, <i>W</i>/<i>C</i>² = ln(<i>f<sub>b</sub></i>/<i>f<sub>a</sub></i>)</div></div>
+  <div class="row"><div class="lab">Every conversion</div><div class="eq">0 = Σ<sub><i>k</i></sub> <i>c</i>(<i>x<sub>k</sub></i>)<i>E<sub>k</sub></i> for every closed cycle that leaves energy at places of the set ⟺ <i>c</i>/<i>f</i> is the same at every place of the set</div></div>
+  <div class="row"><div class="lab">Conserved instead</div><div class="eq">0 = Σ<sub><i>k</i></sub> <i>f</i>(<i>x<sub>k</sub></i>)<i>E<sub>k</sub></i> for every closed cycle <span class="lk">(A3.1 with A3.2)</span>, equivalently <i>f</i>·<i>m</i> = 𝓜 at every place <span class="lk">(A3.3)</span></div></div>
+</div>
+<p class="status">DERIVED, independently checked (CHECK-CE-I); the derivation: <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-6">Document 3, 3.6</a>. Lean: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L476"><code>constant_runs_a_machine_that_creates_energy</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. Symbols: section 4.</p>
+<div class="wrap">
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>Every part still</td><td>the class</td><td>as stated</td><td>not shown: needs f at every moment</td></tr>
+<tr><td>A3.1, A3.2, A3.3</td><td><span class="label">DEFINITION</span></td><td>the two accounts</td><td>—</td></tr>
+<tr><td>The clock step; a carrier keeps f·E</td><td><span class="label">DERIVED</span></td><td>the readings</td><td>—</td></tr>
+<tr><td>A probe: the derivative at zero rest amount (exact)</td><td><span class="label">DEFINITION</span></td><td>f unchanged</td><td>bodies that change f: total still zero (A3.1); one scale not computed</td></tr>
+<tr><td>One conversion σ for held amounts and readings</td><td>the object tested (reading B; forced by A3.1 at an exchange)</td><td>creates σε(W/C² − 1 + e<sup>−W/C²</sup>)</td><td>reading A, by f: not the amount where f ≠ σ (<a href="Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">Document 1</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/DoesNotImply.lean#L1076"><code>conservedOn_fixed_iff</code></a> <span class="pill fixed">PROVED</span>)</td></tr>
+</table>
+</div>
+<p class="note" style="margin-top:12px">Unreviewed laws and imports: none for stores on platforms; special relativity at a place (IMPORT, reduced) for the energy factor γf of a store at rest with an observer in motion; the object sentence below rests on the two readings it names (IMPORT, comparison side). The premise of general relativity touched (<span class="ein">"α eine durch die Sonnenmasse bestimmte Konstante"</span>, 1915a, p. 833) and what would decide: <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#E1">Document 3, E1</a>.</p>
+<p class="obj"><span class="objs">This page tests Einstein's one fixed number held as the amount of energy in every observer's law; it does not test his test, which passes for every metric, and it does not test a solution of his equations, which, read with its own clock in an arrangement every part of which is still, closes every cycle of this kind (with its time–time component read as the clock rate, and its holders' and its light's readings those of the clock step and the carrier's entry for that clock rate: IMPORT, comparison side; <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-5">Document 3, 3.5</a>).</span></p>
+
+<h2 id="s2"><span class="n">2</span>The thought experiment</h2>
+<div class="road" id="roadmap">
+<p class="roadh">THOUGHT EXPERIMENT: the roadmap (not load bearing)</p>
+<p>This thought experiment sets the order of the steps. It carries nothing: each step points to the general statement that carries it, and no general step uses anything particular to the picture.</p>
+<p>A probe (rest amount μ) goes down from b to a (f<sub>a</sub> &lt; f<sub>b</sub>), sends light ε up, comes back, takes the light in and is topped up at b; N places chain such cycles.</p>
+<figure id="fig1">
+<p class="figtitle">Picture 1 · The arrangement</p>
+<svg viewBox="0 0 760 335" role="img" aria-labelledby="ce1f1-t ce1f1-d">
+<title id="ce1f1-t">The arrangement: bodies of arbitrary shape and observers on platforms at the places x1 to xN</title>
+<desc id="ce1f1-d">Irregular bodies (a lump, a ring, a spread cloud) in the middle. Around them, platforms at a few places, each with an observer, a clock tinted by its rate, a holder with a rope and a probe, a store, a lamp and a detector. A dashed closed path runs through the platforms. An arrow points off to A at infinite distance.</desc>
+<defs>
+<marker id="ce1f1-ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:currentColor"/></marker>
+<marker id="ce1f1-ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+<marker id="ce1f1-ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--minus)"/></marker>
+<marker id="ce1f1-ah-mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker>
+<marker id="ce1f1-ah-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fixed)"/></marker>
+</defs>
+<path class="path" d="M120 222 C92 160 112 104 162 78 C258 34 398 44 472 62 C556 82 660 104 676 146 C690 196 600 244 516 224 C402 282 220 288 120 222 Z"/>
+<path class="body" d="M222 186 C210 158 240 140 262 150 C288 160 296 188 282 206 C264 228 230 220 222 186 Z"/>
+<path class="body" fill-rule="evenodd" d="M312 166 a33 19 0 1 0 66 0 a33 19 0 1 0 -66 0 Z M328 166 a17 8 0 1 0 34 0 a17 8 0 1 0 -34 0 Z"/>
+<circle class="body" style="stroke-width:0.8" cx="300" cy="224.0" r="5.0"/>
+<circle class="body" style="stroke-width:0.8" cx="314" cy="236.0" r="4.0"/>
+<circle class="body" style="stroke-width:0.8" cx="327" cy="222.0" r="6.0"/>
+<circle class="body" style="stroke-width:0.8" cx="342" cy="238.0" r="3.5"/>
+<circle class="body" style="stroke-width:0.8" cx="290" cy="240.0" r="3.0"/>
+<circle class="body" style="stroke-width:0.8" cx="352" cy="226.0" r="4.5"/>
+<circle class="body" style="stroke-width:0.8" cx="320" cy="250.0" r="3.0"/>
+<circle class="body" style="stroke-width:0.8" cx="336" cy="252.0" r="2.5"/>
+<circle class="body" style="stroke-width:0.8" cx="306" cy="212.0" r="3.0"/>
+<text class="t-s" x="300.0" y="118.0" text-anchor="middle">bodies of arbitrary shape:</text>
+<text class="t-s" x="300.0" y="132.0" text-anchor="middle">they enter only through f</text>
+<g>
+<line class="ink" style="stroke-width:2.6" x1="64.0" y1="250.0" x2="156.0" y2="250.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="73.0" cy="219.0" r="4"/><line x1="73.0" y1="223.0" x2="73.0" y2="238.0"/><line x1="73.0" y1="238.0" x2="69.0" y2="250.0"/><line x1="73.0" y1="238.0" x2="77.0" y2="250.0"/><line x1="68.0" y1="228.0" x2="78.0" y2="228.0"/></g>
+<circle cx="91.0" cy="222.0" r="8.0" style="fill:var(--accent);fill-opacity:0.82;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="91.0" y1="222.0" x2="91.0" y2="216.0"/><line class="ink" style="stroke-width:1.2" x1="91.0" y1="222.0" x2="96.0" y2="222.0"/>
+<line class="ink" style="stroke-width:1.6" x1="106.0" y1="250.0" x2="106.0" y2="206.0"/>
+<line class="ink" style="stroke-width:1.6" x1="106.0" y1="206.0" x2="120.0" y2="206.0"/>
+<line class="ink" style="stroke-width:1" x1="120.0" y1="206.0" x2="120.0" y2="223.0"/>
+<rect class="accf" x="116.0" y="223.0" width="8" height="7"/>
+<rect x="126.0" y="240.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="130.5" y1="238.5" x2="134.5" y2="238.5"/><line class="grn" style="stroke-width:1.2" x1="129.5" y1="244.5" x2="135.5" y2="244.5"/>
+<circle cx="133.0" cy="219.0" r="3" class="opnf"/><line class="opn" style="stroke-width:1" x1="137.5" y1="219.0" x2="140.5" y2="219.0"/><line class="opn" style="stroke-width:1" x1="136.2" y1="222.2" x2="138.3" y2="224.3"/><line class="opn" style="stroke-width:1" x1="133.0" y1="223.5" x2="133.0" y2="226.5"/><line class="opn" style="stroke-width:1" x1="129.8" y1="222.2" x2="127.7" y2="224.3"/><line class="opn" style="stroke-width:1" x1="128.5" y1="219.0" x2="125.5" y2="219.0"/><line class="opn" style="stroke-width:1" x1="129.8" y1="215.8" x2="127.7" y2="213.7"/><line class="opn" style="stroke-width:1" x1="133.0" y1="214.5" x2="133.0" y2="211.5"/><line class="opn" style="stroke-width:1" x1="136.2" y1="215.8" x2="138.3" y2="213.7"/>
+<path class="ink" style="stroke-width:1.4" d="M141.0 228.0 a6 6 0 0 1 12 0 z"/><line class="ink" style="stroke-width:1.4" x1="147.0" y1="228.0" x2="147.0" y2="236.0"/>
+</g>
+<text class="t-h" x="110.0" y="267.0" text-anchor="middle">x<tspan baseline-shift="-3" font-size="80%">1</tspan></text>
+<g>
+<line class="ink" style="stroke-width:2.6" x1="106.0" y1="96.0" x2="198.0" y2="96.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="115.0" cy="65.0" r="4"/><line x1="115.0" y1="69.0" x2="115.0" y2="84.0"/><line x1="115.0" y1="84.0" x2="111.0" y2="96.0"/><line x1="115.0" y1="84.0" x2="119.0" y2="96.0"/><line x1="110.0" y1="74.0" x2="120.0" y2="74.0"/></g>
+<circle cx="133.0" cy="68.0" r="8.0" style="fill:var(--accent);fill-opacity:0.55;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="133.0" y1="68.0" x2="133.0" y2="62.0"/><line class="ink" style="stroke-width:1.2" x1="133.0" y1="68.0" x2="138.0" y2="68.0"/>
+<line class="ink" style="stroke-width:1.6" x1="148.0" y1="96.0" x2="148.0" y2="52.0"/>
+<line class="ink" style="stroke-width:1.6" x1="148.0" y1="52.0" x2="162.0" y2="52.0"/>
+<line class="ink" style="stroke-width:1" x1="162.0" y1="52.0" x2="162.0" y2="69.0"/>
+<rect class="accf" x="158.0" y="69.0" width="8" height="7"/>
+<rect x="168.0" y="86.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="172.5" y1="84.5" x2="176.5" y2="84.5"/><line class="grn" style="stroke-width:1.2" x1="171.5" y1="90.5" x2="177.5" y2="90.5"/>
+<circle cx="175.0" cy="65.0" r="3" class="opnf"/><line class="opn" style="stroke-width:1" x1="179.5" y1="65.0" x2="182.5" y2="65.0"/><line class="opn" style="stroke-width:1" x1="178.2" y1="68.2" x2="180.3" y2="70.3"/><line class="opn" style="stroke-width:1" x1="175.0" y1="69.5" x2="175.0" y2="72.5"/><line class="opn" style="stroke-width:1" x1="171.8" y1="68.2" x2="169.7" y2="70.3"/><line class="opn" style="stroke-width:1" x1="170.5" y1="65.0" x2="167.5" y2="65.0"/><line class="opn" style="stroke-width:1" x1="171.8" y1="61.8" x2="169.7" y2="59.7"/><line class="opn" style="stroke-width:1" x1="175.0" y1="60.5" x2="175.0" y2="57.5"/><line class="opn" style="stroke-width:1" x1="178.2" y1="61.8" x2="180.3" y2="59.7"/>
+<path class="ink" style="stroke-width:1.4" d="M183.0 74.0 a6 6 0 0 1 12 0 z"/><line class="ink" style="stroke-width:1.4" x1="189.0" y1="74.0" x2="189.0" y2="82.0"/>
+</g>
+<text class="t-h" x="152.0" y="113.0" text-anchor="middle">x<tspan baseline-shift="-3" font-size="80%">2</tspan></text>
+<g>
+<line class="ink" style="stroke-width:2.6" x1="418.0" y1="80.0" x2="510.0" y2="80.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="427.0" cy="49.0" r="4"/><line x1="427.0" y1="53.0" x2="427.0" y2="68.0"/><line x1="427.0" y1="68.0" x2="423.0" y2="80.0"/><line x1="427.0" y1="68.0" x2="431.0" y2="80.0"/><line x1="422.0" y1="58.0" x2="432.0" y2="58.0"/></g>
+<circle cx="445.0" cy="52.0" r="8.0" style="fill:var(--accent);fill-opacity:0.48;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="445.0" y1="52.0" x2="445.0" y2="46.0"/><line class="ink" style="stroke-width:1.2" x1="445.0" y1="52.0" x2="450.0" y2="52.0"/>
+<line class="ink" style="stroke-width:1.6" x1="460.0" y1="80.0" x2="460.0" y2="36.0"/>
+<line class="ink" style="stroke-width:1.6" x1="460.0" y1="36.0" x2="474.0" y2="36.0"/>
+<line class="ink" style="stroke-width:1" x1="474.0" y1="36.0" x2="474.0" y2="53.0"/>
+<rect class="accf" x="470.0" y="53.0" width="8" height="7"/>
+<rect x="480.0" y="70.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="484.5" y1="68.5" x2="488.5" y2="68.5"/><line class="grn" style="stroke-width:1.2" x1="483.5" y1="74.5" x2="489.5" y2="74.5"/>
+<circle cx="487.0" cy="49.0" r="3" class="opnf"/><line class="opn" style="stroke-width:1" x1="491.5" y1="49.0" x2="494.5" y2="49.0"/><line class="opn" style="stroke-width:1" x1="490.2" y1="52.2" x2="492.3" y2="54.3"/><line class="opn" style="stroke-width:1" x1="487.0" y1="53.5" x2="487.0" y2="56.5"/><line class="opn" style="stroke-width:1" x1="483.8" y1="52.2" x2="481.7" y2="54.3"/><line class="opn" style="stroke-width:1" x1="482.5" y1="49.0" x2="479.5" y2="49.0"/><line class="opn" style="stroke-width:1" x1="483.8" y1="45.8" x2="481.7" y2="43.7"/><line class="opn" style="stroke-width:1" x1="487.0" y1="44.5" x2="487.0" y2="41.5"/><line class="opn" style="stroke-width:1" x1="490.2" y1="45.8" x2="492.3" y2="43.7"/>
+<path class="ink" style="stroke-width:1.4" d="M495.0 58.0 a6 6 0 0 1 12 0 z"/><line class="ink" style="stroke-width:1.4" x1="501.0" y1="58.0" x2="501.0" y2="66.0"/>
+</g>
+<text class="t-h" x="464.0" y="97.0" text-anchor="middle">x<tspan baseline-shift="-3" font-size="80%">3</tspan></text>
+<g>
+<line class="ink" style="stroke-width:2.6" x1="452.0" y1="250.0" x2="544.0" y2="250.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="461.0" cy="219.0" r="4"/><line x1="461.0" y1="223.0" x2="461.0" y2="238.0"/><line x1="461.0" y1="238.0" x2="457.0" y2="250.0"/><line x1="461.0" y1="238.0" x2="465.0" y2="250.0"/><line x1="456.0" y1="228.0" x2="466.0" y2="228.0"/></g>
+<circle cx="479.0" cy="222.0" r="8.0" style="fill:var(--accent);fill-opacity:0.66;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="479.0" y1="222.0" x2="479.0" y2="216.0"/><line class="ink" style="stroke-width:1.2" x1="479.0" y1="222.0" x2="484.0" y2="222.0"/>
+<line class="ink" style="stroke-width:1.6" x1="494.0" y1="250.0" x2="494.0" y2="206.0"/>
+<line class="ink" style="stroke-width:1.6" x1="494.0" y1="206.0" x2="508.0" y2="206.0"/>
+<line class="ink" style="stroke-width:1" x1="508.0" y1="206.0" x2="508.0" y2="223.0"/>
+<rect class="accf" x="504.0" y="223.0" width="8" height="7"/>
+<rect x="514.0" y="240.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="518.5" y1="238.5" x2="522.5" y2="238.5"/><line class="grn" style="stroke-width:1.2" x1="517.5" y1="244.5" x2="523.5" y2="244.5"/>
+<circle cx="521.0" cy="219.0" r="3" class="opnf"/><line class="opn" style="stroke-width:1" x1="525.5" y1="219.0" x2="528.5" y2="219.0"/><line class="opn" style="stroke-width:1" x1="524.2" y1="222.2" x2="526.3" y2="224.3"/><line class="opn" style="stroke-width:1" x1="521.0" y1="223.5" x2="521.0" y2="226.5"/><line class="opn" style="stroke-width:1" x1="517.8" y1="222.2" x2="515.7" y2="224.3"/><line class="opn" style="stroke-width:1" x1="516.5" y1="219.0" x2="513.5" y2="219.0"/><line class="opn" style="stroke-width:1" x1="517.8" y1="215.8" x2="515.7" y2="213.7"/><line class="opn" style="stroke-width:1" x1="521.0" y1="214.5" x2="521.0" y2="211.5"/><line class="opn" style="stroke-width:1" x1="524.2" y1="215.8" x2="526.3" y2="213.7"/>
+<path class="ink" style="stroke-width:1.4" d="M529.0 228.0 a6 6 0 0 1 12 0 z"/><line class="ink" style="stroke-width:1.4" x1="535.0" y1="228.0" x2="535.0" y2="236.0"/>
+</g>
+<text class="t-h" x="498.0" y="267.0" text-anchor="middle">x<tspan baseline-shift="-3" font-size="80%">4</tspan></text>
+<g>
+<line class="ink" style="stroke-width:2.6" x1="618.0" y1="162.0" x2="710.0" y2="162.0"/>
+<g class="ink" style="stroke-width:1.4"><circle cx="627.0" cy="131.0" r="4"/><line x1="627.0" y1="135.0" x2="627.0" y2="150.0"/><line x1="627.0" y1="150.0" x2="623.0" y2="162.0"/><line x1="627.0" y1="150.0" x2="631.0" y2="162.0"/><line x1="622.0" y1="140.0" x2="632.0" y2="140.0"/></g>
+<circle cx="645.0" cy="134.0" r="8.0" style="fill:var(--accent);fill-opacity:0.18;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="645.0" y1="134.0" x2="645.0" y2="128.0"/><line class="ink" style="stroke-width:1.2" x1="645.0" y1="134.0" x2="650.0" y2="134.0"/>
+<line class="ink" style="stroke-width:1.6" x1="660.0" y1="162.0" x2="660.0" y2="118.0"/>
+<line class="ink" style="stroke-width:1.6" x1="660.0" y1="118.0" x2="674.0" y2="118.0"/>
+<line class="ink" style="stroke-width:1" x1="674.0" y1="118.0" x2="674.0" y2="135.0"/>
+<rect class="accf" x="670.0" y="135.0" width="8" height="7"/>
+<rect x="680.0" y="152.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="684.5" y1="150.5" x2="688.5" y2="150.5"/><line class="grn" style="stroke-width:1.2" x1="683.5" y1="156.5" x2="689.5" y2="156.5"/>
+<circle cx="687.0" cy="131.0" r="3" class="opnf"/><line class="opn" style="stroke-width:1" x1="691.5" y1="131.0" x2="694.5" y2="131.0"/><line class="opn" style="stroke-width:1" x1="690.2" y1="134.2" x2="692.3" y2="136.3"/><line class="opn" style="stroke-width:1" x1="687.0" y1="135.5" x2="687.0" y2="138.5"/><line class="opn" style="stroke-width:1" x1="683.8" y1="134.2" x2="681.7" y2="136.3"/><line class="opn" style="stroke-width:1" x1="682.5" y1="131.0" x2="679.5" y2="131.0"/><line class="opn" style="stroke-width:1" x1="683.8" y1="127.8" x2="681.7" y2="125.7"/><line class="opn" style="stroke-width:1" x1="687.0" y1="126.5" x2="687.0" y2="123.5"/><line class="opn" style="stroke-width:1" x1="690.2" y1="127.8" x2="692.3" y2="125.7"/>
+<path class="ink" style="stroke-width:1.4" d="M695.0 140.0 a6 6 0 0 1 12 0 z"/><line class="ink" style="stroke-width:1.4" x1="701.0" y1="140.0" x2="701.0" y2="148.0"/>
+</g>
+<text class="t-h" x="664.0" y="179.0" text-anchor="middle">x<tspan baseline-shift="-3" font-size="80%">N</tspan></text>
+<text class="t-h" x="590.0" y="238.0" text-anchor="middle" style="font-size:20px">…</text>
+<line class="ink" style="stroke-width:1.4" x1="612" y1="304" x2="748" y2="304" marker-end="url(#ce1f1-ah-ink)"/>
+<text class="t-s" x="748.0" y="294.0" text-anchor="end">to A, at infinite distance, f = 1</text>
+<text class="t-s" x="18.0" y="326.0">clock rate f:  lower</text>
+<rect x="134" y="315" width="16" height="12" style="fill:var(--accent);fill-opacity:0.85;stroke:var(--muted);stroke-width:.6"/>
+<rect x="152" y="315" width="16" height="12" style="fill:var(--accent);fill-opacity:0.66;stroke:var(--muted);stroke-width:.6"/>
+<rect x="170" y="315" width="16" height="12" style="fill:var(--accent);fill-opacity:0.48;stroke:var(--muted);stroke-width:.6"/>
+<rect x="188" y="315" width="16" height="12" style="fill:var(--accent);fill-opacity:0.30;stroke:var(--muted);stroke-width:.6"/>
+<rect x="206" y="315" width="16" height="12" style="fill:var(--accent);fill-opacity:0.14;stroke:var(--muted);stroke-width:.6"/>
+<text class="t-s" x="228.0" y="326.0">higher</text>
+</svg>
+<figcaption>Each clock is filled more strongly where its rate is lower. The picture draws a few places and stands for N; it carries nothing.</figcaption>
+</figure>
+<div class="wrap">
+<table>
+<tr><th>(a) Who is where</th><th>What each reads</th><th>What carries the step</th></tr>
+<tr><td>holders along the path</td><td>μC² d ln f per step down, (μC² − ε) d ln f up</td><td>the clock step, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/Clock.lean#L323"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span></td></tr>
+<tr><td>the lamp at a</td><td>ε</td><td>A3.1</td></tr>
+<tr><td>the detector and store at b</td><td>ε f<sub>a</sub>/f<sub>b</sub>; the store gives ε(1 − f<sub>a</sub>/f<sub>b</sub>)</td><td>the carrier's entry f·E (DERIVED); A3.1</td></tr>
+<tr><td>A</td><td>f times each reading</td><td>A3.2</td></tr>
+</table>
+</div>
+</div>
+
+<h2 id="s3"><span class="n">3</span>Where the energy goes missing</h2>
+<div class="res" id="result">
+<p><b>The general result.</b> For every still arrangement (N bodies of arbitrary shape, N places, N clocks), every set of places and every closed cycle of probes, carriers and stores: 𝓜/f returns zero; the one fixed number returns zero on every cycle that leaves energy only at places of the set exactly when the integral of f · dr between any of them is zero, and the probe-and-light cycle returns σε(W/C² − 1 + e<sup>−W/C²</sup>) &gt; 0 for every W ≠ 0; every conversion c(x), with any entry beside it that depends only on where energy is left, closes every such cycle exactly when c/f is the same at every place of the set (why: <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-6">Document 3, 3.6</a>).</p>
+</div>
+<div class="wrap">
+<table class="legs">
+<tr><th rowspan="2">Leg, y = ln(f<sub>b</sub>/f<sub>a</sub>)</th><th colspan="3" class="g">The amount as each observer reads it</th><th colspan="3" class="g">The one fixed number</th></tr>
+<tr><th class="gl">delivered</th><th>change of entries</th><th>created</th><th class="gl">delivered</th><th>change of entries</th><th>created</th></tr>
+<tr><td class="w">L1 lower μ from b to a</td><td class="gl">μC²(f<sub>b</sub> − f<sub>a</sub>)</td><td>−μC²(f<sub>b</sub> − f<sub>a</sub>)</td><td>0</td><td class="gl">σμC²y</td><td>0</td><td>+σμC²y</td></tr>
+<tr><td class="w">L2 light sent at a</td><td class="gl">0</td><td>0</td><td>0</td><td class="gl">0</td><td>0</td><td>0</td></tr>
+<tr><td class="w">L3 raise μ − ε/C² to b</td><td class="gl">−(μC² − ε)(f<sub>b</sub> − f<sub>a</sub>)</td><td>+(μC² − ε)(f<sub>b</sub> − f<sub>a</sub>)</td><td>0</td><td class="gl">−σ(μC² − ε)y</td><td>0</td><td>−σ(μC² − ε)y</td></tr>
+<tr><td class="w">L4 the light climbs, taken in at b</td><td class="gl">0</td><td>0</td><td>0</td><td class="gl">0</td><td>−σε(1 − e<sup>−y</sup>)</td><td>−σε(1 − e<sup>−y</sup>)</td></tr>
+<tr><td class="w">L5 the store tops up</td><td class="gl">−ε(f<sub>b</sub> − f<sub>a</sub>)</td><td>+ε(f<sub>b</sub> − f<sub>a</sub>)</td><td>0</td><td class="gl">−σε(1 − e<sup>−y</sup>)</td><td>+σε(1 − e<sup>−y</sup>)</td><td>0</td></tr>
+<tr class="tot"><td class="w">The cycle</td><td class="gl">0</td><td>0</td><td>0</td><td class="gl">σε(y − 1 + e<sup>−y</sup>)</td><td>0</td><td>σε(y − 1 + e<sup>−y</sup>)</td></tr>
+</table>
+</div>
+<p class="status" style="margin-top:10px">The one number credits y per unit down and up, debits 1 − e<sup>−y</sup> on the climb. DERIVED, independently checked (CHECK-CE-I); Lean: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L476"><code>constant_runs_a_machine_that_creates_energy</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>.</p>
+<figure id="fig2">
+<p class="figtitle">Picture 2 · The cycle, panel by panel</p>
+<svg viewBox="0 0 760 535" role="img" aria-labelledby="ce1f2-t ce1f2-d">
+<title id="ce1f2-t">The probe-and-light cycle between places a and b, in six panels, with the two running totals under each</title>
+<desc id="ce1f2-d">Six panels in two rows. In each, platform b above with a faster clock and platform a below with a slower clock, joined by a dashed path; the probe, the light and the store at b. Under each panel two running totals: the amount as each observer reads it, which ends the cycle at zero, and the one fixed number, which ends it at sigma epsilon times (y minus 1 plus e to the minus y).</desc>
+<defs>
+<marker id="ce1f2-ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:currentColor"/></marker>
+<marker id="ce1f2-ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+<marker id="ce1f2-ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--minus)"/></marker>
+<marker id="ce1f2-ah-mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker>
+<marker id="ce1f2-ah-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fixed)"/></marker>
+</defs>
+<rect x="6" y="6" width="244" height="228" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="16.0" y="24.0">1 · the probe, rest amount μ,</text>
+<text class="t-h" x="16.0" y="40.0">hangs at b</text>
+<line class="ink" style="stroke-width:2.4" x1="32.0" y1="72.0" x2="114.0" y2="72.0"/>
+<circle cx="44.0" cy="60.0" r="7.0" style="fill:var(--accent);fill-opacity:0.22;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="60.0" x2="44.0" y2="55.0"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="60.0" x2="48.0" y2="60.0"/>
+<text class="t-h" x="22.0" y="76.0" text-anchor="middle">b</text>
+<line class="ink" style="stroke-width:2.4" x1="32.0" y1="148.0" x2="114.0" y2="148.0"/>
+<circle cx="44.0" cy="136.0" r="7.0" style="fill:var(--accent);fill-opacity:0.78;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="136.0" x2="44.0" y2="131.0"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="136.0" x2="48.0" y2="136.0"/>
+<text class="t-h" x="22.0" y="152.0" text-anchor="middle">a</text>
+<path class="path" d="M82.0 72.0 C114.0 98.0 50.0 114.0 82.0 148.0"/>
+<rect x="96.0" y="60.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="100.5" y1="58.5" x2="104.5" y2="58.5"/><line class="grn" style="stroke-width:1.2" x1="99.5" y1="64.5" x2="105.5" y2="64.5"/>
+<rect class="accf" x="76.5" y="63.0" width="11" height="9"/>
+<rect x="18" y="178" width="10" height="10" class="grnf"/>
+<text class="t-l" x="34.0" y="187.0">0</text>
+<rect x="18" y="200" width="10" height="10" class="redf"/>
+<text class="t-l" x="34.0" y="209.0">0</text>
+<rect x="258" y="6" width="244" height="228" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="268.0" y="24.0">2 · it is lowered along</text>
+<text class="t-h" x="268.0" y="40.0">any path to a</text>
+<line class="ink" style="stroke-width:2.4" x1="284.0" y1="72.0" x2="366.0" y2="72.0"/>
+<circle cx="296.0" cy="60.0" r="7.0" style="fill:var(--accent);fill-opacity:0.22;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="60.0" x2="296.0" y2="55.0"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="60.0" x2="300.0" y2="60.0"/>
+<text class="t-h" x="274.0" y="76.0" text-anchor="middle">b</text>
+<line class="ink" style="stroke-width:2.4" x1="284.0" y1="148.0" x2="366.0" y2="148.0"/>
+<circle cx="296.0" cy="136.0" r="7.0" style="fill:var(--accent);fill-opacity:0.78;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="136.0" x2="296.0" y2="131.0"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="136.0" x2="300.0" y2="136.0"/>
+<text class="t-h" x="274.0" y="152.0" text-anchor="middle">a</text>
+<path class="path" d="M334.0 72.0 C366.0 98.0 302.0 114.0 334.0 148.0"/>
+<rect x="348.0" y="60.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="352.5" y1="58.5" x2="356.5" y2="58.5"/><line class="grn" style="stroke-width:1.2" x1="351.5" y1="64.5" x2="357.5" y2="64.5"/>
+<rect class="accf" x="328.5" y="139.0" width="11" height="9"/>
+<line class="ink" x1="408.0" y1="78.0" x2="408.0" y2="140.0" marker-end="url(#ce1f2-ah-ink)"/>
+<rect x="270" y="178" width="10" height="10" class="grnf"/>
+<text class="t-l" x="286.0" y="187.0">μC²(f<tspan baseline-shift="-3" font-size="80%">b</tspan> − f<tspan baseline-shift="-3" font-size="80%">a</tspan>)</text>
+<rect x="270" y="200" width="10" height="10" class="redf"/>
+<text class="t-l" x="286.0" y="209.0">σμC²y</text>
+<rect x="510" y="6" width="244" height="228" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="520.0" y="24.0">3 · at a it sends light of own</text>
+<text class="t-h" x="520.0" y="40.0">energy ε toward b</text>
+<line class="ink" style="stroke-width:2.4" x1="536.0" y1="72.0" x2="618.0" y2="72.0"/>
+<circle cx="548.0" cy="60.0" r="7.0" style="fill:var(--accent);fill-opacity:0.22;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="60.0" x2="548.0" y2="55.0"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="60.0" x2="552.0" y2="60.0"/>
+<text class="t-h" x="526.0" y="76.0" text-anchor="middle">b</text>
+<line class="ink" style="stroke-width:2.4" x1="536.0" y1="148.0" x2="618.0" y2="148.0"/>
+<circle cx="548.0" cy="136.0" r="7.0" style="fill:var(--accent);fill-opacity:0.78;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="136.0" x2="548.0" y2="131.0"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="136.0" x2="552.0" y2="136.0"/>
+<text class="t-h" x="526.0" y="152.0" text-anchor="middle">a</text>
+<path class="path" d="M586.0 72.0 C618.0 98.0 554.0 114.0 586.0 148.0"/>
+<rect x="600.0" y="60.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="604.5" y1="58.5" x2="608.5" y2="58.5"/><line class="grn" style="stroke-width:1.2" x1="603.5" y1="64.5" x2="609.5" y2="64.5"/>
+<rect class="accf" x="580.5" y="139.0" width="11" height="9"/>
+<circle cx="570.0" cy="142.0" r="3" class="opnf"/><line class="opn" style="stroke-width:1" x1="574.5" y1="142.0" x2="577.5" y2="142.0"/><line class="opn" style="stroke-width:1" x1="573.2" y1="145.2" x2="575.3" y2="147.3"/><line class="opn" style="stroke-width:1" x1="570.0" y1="146.5" x2="570.0" y2="149.5"/><line class="opn" style="stroke-width:1" x1="566.8" y1="145.2" x2="564.7" y2="147.3"/><line class="opn" style="stroke-width:1" x1="565.5" y1="142.0" x2="562.5" y2="142.0"/><line class="opn" style="stroke-width:1" x1="566.8" y1="138.8" x2="564.7" y2="136.7"/><line class="opn" style="stroke-width:1" x1="570.0" y1="137.5" x2="570.0" y2="134.5"/><line class="opn" style="stroke-width:1" x1="573.2" y1="138.8" x2="575.3" y2="136.7"/>
+<path class="light" d="M642.0 144.0 q4 -5 0 -10 q-4 -5 0 -10 q4 -5 0 -10" marker-end="url(#ce1f2-ah-acc)"/>
+<rect x="522" y="178" width="10" height="10" class="grnf"/>
+<text class="t-l" x="538.0" y="187.0">μC²(f<tspan baseline-shift="-3" font-size="80%">b</tspan> − f<tspan baseline-shift="-3" font-size="80%">a</tspan>)</text>
+<rect x="522" y="200" width="10" height="10" class="redf"/>
+<text class="t-l" x="538.0" y="209.0">σμC²y</text>
+<rect x="6" y="244" width="244" height="228" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="16.0" y="262.0">4 · raised back to b, its rest</text>
+<text class="t-h" x="16.0" y="278.0">amount now μ − ε/C²</text>
+<line class="ink" style="stroke-width:2.4" x1="32.0" y1="310.0" x2="114.0" y2="310.0"/>
+<circle cx="44.0" cy="298.0" r="7.0" style="fill:var(--accent);fill-opacity:0.22;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="298.0" x2="44.0" y2="293.0"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="298.0" x2="48.0" y2="298.0"/>
+<text class="t-h" x="22.0" y="314.0" text-anchor="middle">b</text>
+<line class="ink" style="stroke-width:2.4" x1="32.0" y1="386.0" x2="114.0" y2="386.0"/>
+<circle cx="44.0" cy="374.0" r="7.0" style="fill:var(--accent);fill-opacity:0.78;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="374.0" x2="44.0" y2="369.0"/><line class="ink" style="stroke-width:1.2" x1="44.0" y1="374.0" x2="48.0" y2="374.0"/>
+<text class="t-h" x="22.0" y="390.0" text-anchor="middle">a</text>
+<path class="path" d="M82.0 310.0 C114.0 336.0 50.0 352.0 82.0 386.0"/>
+<rect x="96.0" y="298.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="100.5" y1="296.5" x2="104.5" y2="296.5"/><line class="grn" style="stroke-width:1.2" x1="99.5" y1="302.5" x2="105.5" y2="302.5"/>
+<rect class="accf" x="76.5" y="301.0" width="11" height="9"/>
+<path class="light" d="M138.0 356.0 q4 -5 0 -10 q-4 -5 0 -10" />
+<path class="red" style="stroke-width:2" d="M138.0 336.0 q4 -5 0 -10 q-4 -5 0 -10" marker-end="url(#ce1f2-ah-red)"/>
+<line class="ink" x1="171.0" y1="378.0" x2="171.0" y2="316.0" marker-end="url(#ce1f2-ah-ink)"/>
+<rect x="18" y="416" width="10" height="10" class="grnf"/>
+<text class="t-l" x="34.0" y="425.0">ε(f<tspan baseline-shift="-3" font-size="80%">b</tspan> − f<tspan baseline-shift="-3" font-size="80%">a</tspan>)</text>
+<rect x="18" y="438" width="10" height="10" class="redf"/>
+<text class="t-l" x="34.0" y="447.0">σεy</text>
+<rect x="258" y="244" width="244" height="228" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="268.0" y="262.0">5 · the light, own energy</text>
+<text class="t-h" x="268.0" y="278.0">ε f<tspan baseline-shift="-3" font-size="80%">a</tspan>/f<tspan baseline-shift="-3" font-size="80%">b</tspan>, is taken in at b</text>
+<line class="ink" style="stroke-width:2.4" x1="284.0" y1="310.0" x2="366.0" y2="310.0"/>
+<circle cx="296.0" cy="298.0" r="7.0" style="fill:var(--accent);fill-opacity:0.22;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="298.0" x2="296.0" y2="293.0"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="298.0" x2="300.0" y2="298.0"/>
+<text class="t-h" x="274.0" y="314.0" text-anchor="middle">b</text>
+<line class="ink" style="stroke-width:2.4" x1="284.0" y1="386.0" x2="366.0" y2="386.0"/>
+<circle cx="296.0" cy="374.0" r="7.0" style="fill:var(--accent);fill-opacity:0.78;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="374.0" x2="296.0" y2="369.0"/><line class="ink" style="stroke-width:1.2" x1="296.0" y1="374.0" x2="300.0" y2="374.0"/>
+<text class="t-h" x="274.0" y="390.0" text-anchor="middle">a</text>
+<path class="path" d="M334.0 310.0 C366.0 336.0 302.0 352.0 334.0 386.0"/>
+<rect x="348.0" y="298.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="352.5" y1="296.5" x2="356.5" y2="296.5"/><line class="grn" style="stroke-width:1.2" x1="351.5" y1="302.5" x2="357.5" y2="302.5"/>
+<rect class="accf" x="328.5" y="301.0" width="11" height="9"/>
+<path class="red" style="stroke-width:2" d="M390.0 328.0 q4 -5 0 -10 q-4 -5 0 -10" marker-end="url(#ce1f2-ah-red)"/>
+<path class="ink" style="stroke-width:1.4" d="M384.0 302.0 a6 6 0 0 1 12 0 z"/><line class="ink" style="stroke-width:1.4" x1="390.0" y1="302.0" x2="390.0" y2="310.0"/>
+<rect x="270" y="416" width="10" height="10" class="grnf"/>
+<text class="t-l" x="286.0" y="425.0">ε(f<tspan baseline-shift="-3" font-size="80%">b</tspan> − f<tspan baseline-shift="-3" font-size="80%">a</tspan>)</text>
+<rect x="270" y="438" width="10" height="10" class="redf"/>
+<text class="t-l" x="286.0" y="447.0">σεy</text>
+<rect x="510" y="244" width="244" height="228" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text class="t-h" x="520.0" y="262.0">6 · the store at b tops the</text>
+<text class="t-h" x="520.0" y="278.0">probe up by ε(1 − f<tspan baseline-shift="-3" font-size="80%">a</tspan>/f<tspan baseline-shift="-3" font-size="80%">b</tspan>)</text>
+<line class="ink" style="stroke-width:2.4" x1="536.0" y1="310.0" x2="618.0" y2="310.0"/>
+<circle cx="548.0" cy="298.0" r="7.0" style="fill:var(--accent);fill-opacity:0.22;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="298.0" x2="548.0" y2="293.0"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="298.0" x2="552.0" y2="298.0"/>
+<text class="t-h" x="526.0" y="314.0" text-anchor="middle">b</text>
+<line class="ink" style="stroke-width:2.4" x1="536.0" y1="386.0" x2="618.0" y2="386.0"/>
+<circle cx="548.0" cy="374.0" r="7.0" style="fill:var(--accent);fill-opacity:0.78;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="374.0" x2="548.0" y2="369.0"/><line class="ink" style="stroke-width:1.2" x1="548.0" y1="374.0" x2="552.0" y2="374.0"/>
+<text class="t-h" x="526.0" y="390.0" text-anchor="middle">a</text>
+<path class="path" d="M586.0 310.0 C618.0 336.0 554.0 352.0 586.0 386.0"/>
+<rect x="600.0" y="298.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="604.5" y1="296.5" x2="608.5" y2="296.5"/><line class="grn" style="stroke-width:1.2" x1="603.5" y1="302.5" x2="609.5" y2="302.5"/>
+<rect class="accf" x="580.5" y="301.0" width="11" height="9"/>
+<path class="grn" d="M606.0 296.0 C602.0 284.0 592.0 284.0 588.0 297.0" marker-end="url(#ce1f2-ah-grn)"/>
+<rect x="522" y="416" width="10" height="10" class="grnf"/>
+<text class="t-l" x="538.0" y="425.0">0</text>
+<rect x="522" y="438" width="10" height="10" class="redf"/>
+<text class="t-l" x="538.0" y="447.0">σε(y − 1 + e<tspan baseline-shift="5" font-size="75%">−y</tspan>)</text>
+<rect x="12" y="488" width="10" height="10" class="grnf"/>
+<text class="t-l" x="28.0" y="497.0">the amount as each observer reads it (each reading × its clock rate)</text>
+<rect x="12" y="508" width="10" height="10" class="redf"/>
+<text class="t-l" x="28.0" y="517.0">one fixed number (each reading × σ)</text>
+<text class="t-s" x="748.0" y="517.0" text-anchor="end">totals delivered, in A's units · y = ln(f<tspan baseline-shift="-3" font-size="80%">b</tspan>/f<tspan baseline-shift="-3" font-size="80%">a</tspan>) = W/C²</text>
+</svg>
+<figcaption>Each panel is a step, with the totals delivered so far in A's units. The picture stands for any places a and b and every chain through N places; it carries nothing.</figcaption>
+</figure>
+<figure id="fig3">
+<p class="figtitle">Picture 3 · The cycle, running</p>
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="ce1f3-t ce1f3-d">
+<title id="ce1f3-t">The cycle, running: the probe goes down and up, the light climbs and reddens, and the two accounts are shown after each cycle</title>
+<desc id="ce1f3-d">Left: platform b above and platform a below, joined by a dashed path. The probe is lowered to a, sends light up, and is raised back to b; the light climbs and turns redder; the store at b tops the probe up. Right: two bars, the net of each account after each cycle. The bar of the amount as each observer reads it stays at zero; the bar of the one fixed number grows by one step after every cycle, for four cycles, and then the picture starts again.</desc>
+<defs>
+<marker id="ce1f3-ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:currentColor"/></marker>
+<marker id="ce1f3-ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+<marker id="ce1f3-ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--minus)"/></marker>
+<marker id="ce1f3-ah-mut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker>
+<marker id="ce1f3-ah-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fixed)"/></marker>
+</defs>
+<line class="ink" style="stroke-width:2.6" x1="70" y1="58" x2="250" y2="58"/>
+<circle cx="92.0" cy="44.0" r="9.0" style="fill:var(--accent);fill-opacity:0.22;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="92.0" y1="44.0" x2="92.0" y2="37.0"/><line class="ink" style="stroke-width:1.2" x1="92.0" y1="44.0" x2="98.0" y2="44.0"/>
+<text class="t-h" x="52.0" y="63.0" text-anchor="middle" style="font-size:16px">b</text>
+<line class="ink" style="stroke-width:2.6" x1="70" y1="238" x2="250" y2="238"/>
+<circle cx="92.0" cy="224.0" r="9.0" style="fill:var(--accent);fill-opacity:0.78;stroke:currentColor;stroke-width:1.2"/><line class="ink" style="stroke-width:1.2" x1="92.0" y1="224.0" x2="92.0" y2="217.0"/><line class="ink" style="stroke-width:1.2" x1="92.0" y1="224.0" x2="98.0" y2="224.0"/>
+<text class="t-h" x="52.0" y="243.0" text-anchor="middle" style="font-size:16px">a</text>
+<rect x="206.0" y="44.0" width="13" height="9" rx="1.5" class="grn" style="stroke-width:1.5"/><line class="grn" style="stroke-width:2" x1="210.5" y1="42.5" x2="214.5" y2="42.5"/><line class="grn" style="stroke-width:1.2" x1="209.5" y1="48.5" x2="215.5" y2="48.5"/>
+<path class="path" d="M160 52 C228 110 96 186 160 232"/>
+<g class="anim-run">
+<g><rect class="accf" x="-7" y="-6" width="14" height="12"/><animateMotion dur="3s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;0.25;0.35;0.65;1" path="M160 52 C228 110 96 186 160 232"/></g>
+<g opacity="0"><circle cx="300" cy="230" r="6" style="fill:var(--plus)"><animate attributeName="fill-opacity" dur="3s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.3;0.78;1"/></circle><circle cx="300" cy="230" r="6" style="fill:var(--minus)"><animate attributeName="fill-opacity" dur="3s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.3;0.78;1"/></circle><animateTransform attributeName="transform" type="translate" dur="3s" repeatCount="indefinite" values="0 0;0 0;0 -172;0 -172" keyTimes="0;0.3;0.78;1"/><animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.29;0.3;0.8;0.81;1"/></g>
+<circle cx="212" cy="49" r="12" class="grn" style="stroke-width:2" opacity="0"><animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.8;0.86;0.95;1"/></circle>
+</g>
+<g class="anim-still"><rect class="accf" x="153" y="46" width="14" height="12"/><circle cx="300" cy="78" r="6" style="fill:var(--minus)"/></g>
+<line class="ax" x1="300" y1="66" x2="300" y2="224" style="stroke-dasharray:2 4"/>
+<text class="t-s" x="312.0" y="140.0">light, own energy</text>
+<text class="t-s" x="312.0" y="155.0">ε at a, ε f<tspan baseline-shift="-3" font-size="80%">a</tspan>/f<tspan baseline-shift="-3" font-size="80%">b</tspan> at b</text>
+<text class="t-h" x="560.0" y="26.0" text-anchor="middle">net after each cycle, in A's units</text>
+<line class="ax" x1="430" y1="250" x2="700" y2="250" style="opacity:.9"/>
+<rect x="465" y="247" width="70" height="3" class="grnf"/>
+<text class="t-h" x="500.0" y="240.0" text-anchor="middle">0</text>
+<g class="anim-run"><rect x="595" y="250" width="70" height="0" class="redf" style="fill-opacity:.85"><animate attributeName="height" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;38;76;114;152" keyTimes="0;0.225;0.475;0.725;0.975"/><animate attributeName="y" dur="12s" repeatCount="indefinite" calcMode="discrete" values="250;212;174;136;98" keyTimes="0;0.225;0.475;0.725;0.975"/></rect></g>
+<g class="anim-still"><rect x="595" y="98" width="70" height="152" class="redf" style="fill-opacity:.85"/></g>
+<rect x="595" y="98" width="70" height="152" style="fill:none;stroke:var(--minus);stroke-width:1;stroke-dasharray:3 3;opacity:.6"/>
+<line x1="590" y1="212" x2="670" y2="212" style="stroke:var(--surface);stroke-width:1.2"/>
+<line x1="590" y1="174" x2="670" y2="174" style="stroke:var(--surface);stroke-width:1.2"/>
+<line x1="590" y1="136" x2="670" y2="136" style="stroke:var(--surface);stroke-width:1.2"/>
+<line x1="590" y1="98" x2="670" y2="98" style="stroke:var(--surface);stroke-width:1.2"/>
+<text class="t-s" x="690.0" y="112.0">σεg(y)</text>
+<text class="t-s" x="690.0" y="126.0">per cycle</text>
+<text class="t-s" x="500.0" y="268.0" text-anchor="middle">the amount as each</text>
+<text class="t-s" x="500.0" y="282.0" text-anchor="middle">observer reads it</text>
+<text class="t-s" x="630.0" y="268.0" text-anchor="middle">one fixed number</text>
+</svg>
+<svg viewBox="0 0 760 215" role="img" aria-labelledby="ce1f3s-t ce1f3s-d">
+<title id="ce1f3s-t">The gain per cycle divided by sigma epsilon, g(y) = y − 1 + e to the minus y, against y = W/C²</title>
+<desc id="ce1f3s-d">A curve that touches zero only at y = 0, where the clock rates at a and b agree, and is above zero on both sides; it is flat at zero, so a calculation that keeps only terms of the first power in y finds no gain.</desc>
+<line class="ax" x1="90" y1="170.0" x2="700" y2="170.0" style="opacity:.9"/>
+<line class="ax" x1="395.0" y1="20" x2="395.0" y2="170" style="opacity:.9"/>
+<line class="ax" x1="90.0" y1="170.0" x2="90.0" y2="175.0"/>
+<text class="t-s" x="90.0" y="189.0" text-anchor="middle">−3/2</text>
+<line class="ax" x1="191.7" y1="170.0" x2="191.7" y2="175.0"/>
+<text class="t-s" x="191.7" y="189.0" text-anchor="middle">−1</text>
+<line class="ax" x1="293.3" y1="170.0" x2="293.3" y2="175.0"/>
+<text class="t-s" x="293.3" y="189.0" text-anchor="middle">−½</text>
+<line class="ax" x1="496.7" y1="170.0" x2="496.7" y2="175.0"/>
+<text class="t-s" x="496.7" y="189.0" text-anchor="middle">½</text>
+<line class="ax" x1="598.3" y1="170.0" x2="598.3" y2="175.0"/>
+<text class="t-s" x="598.3" y="189.0" text-anchor="middle">1</text>
+<line class="ax" x1="700.0" y1="170.0" x2="700.0" y2="175.0"/>
+<text class="t-s" x="700.0" y="189.0" text-anchor="middle">3/2</text>
+<line class="grid" x1="90" y1="95.0" x2="700" y2="95.0" style="opacity:.5"/>
+<text class="t-s" x="82.0" y="99.0" text-anchor="end">1</text>
+<line class="grid" x1="90" y1="20.0" x2="700" y2="20.0" style="opacity:.5"/>
+<text class="t-s" x="82.0" y="24.0" text-anchor="end">2</text>
+<text class="t-s" x="82.0" y="174.0" text-anchor="end">0</text>
+<path d="M90.0,21.4 L91.0,22.7 L92.0,24.0 L93.0,25.3 L94.1,26.5 L95.1,27.8 L96.1,29.1 L97.1,30.3 L98.1,31.6 L99.1,32.8 L100.2,34.0 L101.2,35.2 L102.2,36.4 L103.2,37.7 L104.2,38.8 L105.2,40.0 L106.3,41.2 L107.3,42.4 L108.3,43.6 L109.3,44.7 L110.3,45.9 L111.3,47.0 L112.4,48.1 L113.4,49.3 L114.4,50.4 L115.4,51.5 L116.4,52.6 L117.5,53.7 L118.5,54.8 L119.5,55.9 L120.5,56.9 L121.5,58.0 L122.5,59.1 L123.6,60.1 L124.6,61.2 L125.6,62.2 L126.6,63.2 L127.6,64.3 L128.6,65.3 L129.7,66.3 L130.7,67.3 L131.7,68.3 L132.7,69.3 L133.7,70.3 L134.7,71.3 L135.8,72.2 L136.8,73.2 L137.8,74.1 L138.8,75.1 L139.8,76.0 L140.8,77.0 L141.8,77.9 L142.9,78.8 L143.9,79.7 L144.9,80.7 L145.9,81.6 L146.9,82.5 L147.9,83.4 L149.0,84.2 L150.0,85.1 L151.0,86.0 L152.0,86.9 L153.0,87.7 L154.0,88.6 L155.1,89.4 L156.1,90.3 L157.1,91.1 L158.1,91.9 L159.1,92.8 L160.1,93.6 L161.2,94.4 L162.2,95.2 L163.2,96.0 L164.2,96.8 L165.2,97.6 L166.2,98.4 L167.3,99.1 L168.3,99.9 L169.3,100.7 L170.3,101.4 L171.3,102.2 L172.4,102.9 L173.4,103.7 L174.4,104.4 L175.4,105.1 L176.4,105.9 L177.4,106.6 L178.5,107.3 L179.5,108.0 L180.5,108.7 L181.5,109.4 L182.5,110.1 L183.5,110.8 L184.6,111.5 L185.6,112.2 L186.6,112.8 L187.6,113.5 L188.6,114.2 L189.6,114.8 L190.7,115.5 L191.7,116.1 L192.7,116.8 L193.7,117.4 L194.7,118.0 L195.7,118.7 L196.8,119.3 L197.8,119.9 L198.8,120.5 L199.8,121.1 L200.8,121.7 L201.8,122.3 L202.9,122.9 L203.9,123.5 L204.9,124.1 L205.9,124.7 L206.9,125.2 L207.9,125.8 L208.9,126.4 L210.0,126.9 L211.0,127.5 L212.0,128.0 L213.0,128.6 L214.0,129.1 L215.1,129.7 L216.1,130.2 L217.1,130.7 L218.1,131.2 L219.1,131.7 L220.1,132.3 L221.2,132.8 L222.2,133.3 L223.2,133.8 L224.2,134.3 L225.2,134.8 L226.2,135.3 L227.2,135.7 L228.3,136.2 L229.3,136.7 L230.3,137.2 L231.3,137.6 L232.3,138.1 L233.3,138.5 L234.4,139.0 L235.4,139.4 L236.4,139.9 L237.4,140.3 L238.4,140.8 L239.4,141.2 L240.5,141.6 L241.5,142.1 L242.5,142.5 L243.5,142.9 L244.5,143.3 L245.6,143.7 L246.6,144.1 L247.6,144.5 L248.6,144.9 L249.6,145.3 L250.6,145.7 L251.7,146.1 L252.7,146.5 L253.7,146.8 L254.7,147.2 L255.7,147.6 L256.7,148.0 L257.8,148.3 L258.8,148.7 L259.8,149.0 L260.8,149.4 L261.8,149.7 L262.8,150.1 L263.9,150.4 L264.9,150.8 L265.9,151.1 L266.9,151.4 L267.9,151.8 L268.9,152.1 L269.9,152.4 L271.0,152.7 L272.0,153.0 L273.0,153.3 L274.0,153.6 L275.0,154.0 L276.0,154.3 L277.1,154.5 L278.1,154.8 L279.1,155.1 L280.1,155.4 L281.1,155.7 L282.1,156.0 L283.2,156.3 L284.2,156.5 L285.2,156.8 L286.2,157.1 L287.2,157.3 L288.2,157.6 L289.3,157.8 L290.3,158.1 L291.3,158.4 L292.3,158.6 L293.3,158.8 L294.3,159.1 L295.4,159.3 L296.4,159.6 L297.4,159.8 L298.4,160.0 L299.4,160.3 L300.4,160.5 L301.5,160.7 L302.5,160.9 L303.5,161.1 L304.5,161.3 L305.5,161.5 L306.5,161.8 L307.6,162.0 L308.6,162.2 L309.6,162.4 L310.6,162.5 L311.6,162.7 L312.6,162.9 L313.7,163.1 L314.7,163.3 L315.7,163.5 L316.7,163.7 L317.7,163.8 L318.8,164.0 L319.8,164.2 L320.8,164.3 L321.8,164.5 L322.8,164.7 L323.8,164.8 L324.9,165.0 L325.9,165.1 L326.9,165.3 L327.9,165.4 L328.9,165.6 L329.9,165.7 L331.0,165.9 L332.0,166.0 L333.0,166.1 L334.0,166.3 L335.0,166.4 L336.0,166.5 L337.1,166.6 L338.1,166.8 L339.1,166.9 L340.1,167.0 L341.1,167.1 L342.1,167.2 L343.2,167.3 L344.2,167.4 L345.2,167.6 L346.2,167.7 L347.2,167.8 L348.2,167.9 L349.2,168.0 L350.3,168.0 L351.3,168.1 L352.3,168.2 L353.3,168.3 L354.3,168.4 L355.4,168.5 L356.4,168.6 L357.4,168.6 L358.4,168.7 L359.4,168.8 L360.4,168.9 L361.4,168.9 L362.5,169.0 L363.5,169.1 L364.5,169.1 L365.5,169.2 L366.5,169.2 L367.6,169.3 L368.6,169.3 L369.6,169.4 L370.6,169.4 L371.6,169.5 L372.6,169.5 L373.7,169.6 L374.7,169.6 L375.7,169.7 L376.7,169.7 L377.7,169.7 L378.7,169.8 L379.8,169.8 L380.8,169.8 L381.8,169.8 L382.8,169.9 L383.8,169.9 L384.8,169.9 L385.9,169.9 L386.9,169.9 L387.9,170.0 L388.9,170.0 L389.9,170.0 L390.9,170.0 L392.0,170.0 L393.0,170.0 L394.0,170.0 L395.0,170.0 L396.0,170.0 L397.0,170.0 L398.1,170.0 L399.1,170.0 L400.1,170.0 L401.1,170.0 L402.1,170.0 L403.1,169.9 L404.2,169.9 L405.2,169.9 L406.2,169.9 L407.2,169.9 L408.2,169.8 L409.2,169.8 L410.2,169.8 L411.3,169.8 L412.3,169.7 L413.3,169.7 L414.3,169.7 L415.3,169.6 L416.4,169.6 L417.4,169.6 L418.4,169.5 L419.4,169.5 L420.4,169.4 L421.4,169.4 L422.5,169.3 L423.5,169.3 L424.5,169.2 L425.5,169.2 L426.5,169.1 L427.5,169.1 L428.6,169.0 L429.6,169.0 L430.6,168.9 L431.6,168.9 L432.6,168.8 L433.6,168.7 L434.7,168.7 L435.7,168.6 L436.7,168.5 L437.7,168.5 L438.7,168.4 L439.7,168.3 L440.8,168.2 L441.8,168.2 L442.8,168.1 L443.8,168.0 L444.8,167.9 L445.8,167.8 L446.8,167.8 L447.9,167.7 L448.9,167.6 L449.9,167.5 L450.9,167.4 L451.9,167.3 L452.9,167.2 L454.0,167.1 L455.0,167.0 L456.0,166.9 L457.0,166.8 L458.0,166.7 L459.1,166.6 L460.1,166.5 L461.1,166.4 L462.1,166.3 L463.1,166.2 L464.1,166.1 L465.1,166.0 L466.2,165.9 L467.2,165.8 L468.2,165.7 L469.2,165.6 L470.2,165.4 L471.2,165.3 L472.3,165.2 L473.3,165.1 L474.3,165.0 L475.3,164.8 L476.3,164.7 L477.4,164.6 L478.4,164.5 L479.4,164.3 L480.4,164.2 L481.4,164.1 L482.4,164.0 L483.4,163.8 L484.5,163.7 L485.5,163.6 L486.5,163.4 L487.5,163.3 L488.5,163.2 L489.6,163.0 L490.6,162.9 L491.6,162.7 L492.6,162.6 L493.6,162.4 L494.6,162.3 L495.7,162.2 L496.7,162.0 L497.7,161.9 L498.7,161.7 L499.7,161.6 L500.7,161.4 L501.7,161.3 L502.8,161.1 L503.8,160.9 L504.8,160.8 L505.8,160.6 L506.8,160.5 L507.9,160.3 L508.9,160.2 L509.9,160.0 L510.9,159.8 L511.9,159.7 L512.9,159.5 L514.0,159.3 L515.0,159.2 L516.0,159.0 L517.0,158.8 L518.0,158.7 L519.0,158.5 L520.1,158.3 L521.1,158.2 L522.1,158.0 L523.1,157.8 L524.1,157.6 L525.1,157.5 L526.1,157.3 L527.2,157.1 L528.2,156.9 L529.2,156.7 L530.2,156.6 L531.2,156.4 L532.2,156.2 L533.3,156.0 L534.3,155.8 L535.3,155.6 L536.3,155.4 L537.3,155.3 L538.3,155.1 L539.4,154.9 L540.4,154.7 L541.4,154.5 L542.4,154.3 L543.4,154.1 L544.5,153.9 L545.5,153.7 L546.5,153.5 L547.5,153.3 L548.5,153.1 L549.5,152.9 L550.5,152.7 L551.6,152.5 L552.6,152.3 L553.6,152.1 L554.6,151.9 L555.6,151.7 L556.7,151.5 L557.7,151.3 L558.7,151.1 L559.7,150.9 L560.7,150.7 L561.7,150.5 L562.8,150.3 L563.8,150.0 L564.8,149.8 L565.8,149.6 L566.8,149.4 L567.8,149.2 L568.9,149.0 L569.9,148.8 L570.9,148.5 L571.9,148.3 L572.9,148.1 L573.9,147.9 L574.9,147.7 L576.0,147.5 L577.0,147.2 L578.0,147.0 L579.0,146.8 L580.0,146.6 L581.0,146.3 L582.1,146.1 L583.1,145.9 L584.1,145.7 L585.1,145.4 L586.1,145.2 L587.1,145.0 L588.2,144.7 L589.2,144.5 L590.2,144.3 L591.2,144.1 L592.2,143.8 L593.2,143.6 L594.3,143.4 L595.3,143.1 L596.3,142.9 L597.3,142.6 L598.3,142.4 L599.3,142.2 L600.4,141.9 L601.4,141.7 L602.4,141.5 L603.4,141.2 L604.4,141.0 L605.5,140.7 L606.5,140.5 L607.5,140.2 L608.5,140.0 L609.5,139.8 L610.5,139.5 L611.5,139.3 L612.6,139.0 L613.6,138.8 L614.6,138.5 L615.6,138.3 L616.6,138.0 L617.7,137.8 L618.7,137.5 L619.7,137.3 L620.7,137.0 L621.7,136.8 L622.7,136.5 L623.8,136.3 L624.8,136.0 L625.8,135.8 L626.8,135.5 L627.8,135.3 L628.8,135.0 L629.8,134.7 L630.9,134.5 L631.9,134.2 L632.9,134.0 L633.9,133.7 L634.9,133.5 L636.0,133.2 L637.0,132.9 L638.0,132.7 L639.0,132.4 L640.0,132.1 L641.0,131.9 L642.0,131.6 L643.1,131.4 L644.1,131.1 L645.1,130.8 L646.1,130.6 L647.1,130.3 L648.1,130.0 L649.2,129.8 L650.2,129.5 L651.2,129.2 L652.2,129.0 L653.2,128.7 L654.2,128.4 L655.3,128.1 L656.3,127.9 L657.3,127.6 L658.3,127.3 L659.3,127.1 L660.4,126.8 L661.4,126.5 L662.4,126.2 L663.4,126.0 L664.4,125.7 L665.4,125.4 L666.4,125.1 L667.5,124.9 L668.5,124.6 L669.5,124.3 L670.5,124.0 L671.5,123.8 L672.6,123.5 L673.6,123.2 L674.6,122.9 L675.6,122.6 L676.6,122.4 L677.6,122.1 L678.6,121.8 L679.7,121.5 L680.7,121.2 L681.7,120.9 L682.7,120.7 L683.7,120.4 L684.8,120.1 L685.8,119.8 L686.8,119.5 L687.8,119.2 L688.8,118.9 L689.8,118.7 L690.9,118.4 L691.9,118.1 L692.9,117.8 L693.9,117.5 L694.9,117.2 L695.9,116.9 L697.0,116.6 L698.0,116.3 L699.0,116.1 L700.0,115.8" style="fill:none;stroke:var(--minus);stroke-width:2.6"/>
+<circle cx="395.0" cy="170.0" r="5" class="grnf"/>
+<text class="t-h" x="405.0" y="140.0">f<tspan baseline-shift="-3" font-size="80%">a</tspan> = f<tspan baseline-shift="-3" font-size="80%">b</tspan>: no gain</text>
+<line class="ax" style="opacity:.9" x1="425.0" y1="144.0" x2="401.0" y2="164.0"/>
+<text class="t-l" x="700.0" y="206.0" text-anchor="end">y = W/C²</text>
+<text class="t-l" x="98.0" y="12.0">gain per cycle ÷ σε</text>
+<text class="t-h" x="547.5" y="119.3" text-anchor="start" style="fill:var(--minus)">g(y) = y − 1 + e<tspan baseline-shift="5" font-size="75%">−y</tspan></text>
+</svg>
+<figcaption>The bars are each account's net after each cycle; below, g(y) is zero only where f<sub>a</sub> = f<sub>b</sub>, and flat there. The picture stands for any places a and b; it carries nothing.</figcaption>
+</figure>
+<div class="toy" id="toy">
+<p class="toyh">WORKED EXAMPLE · TOY CALCULATION (not load bearing)</p>
+<p>This is a toy calculation to help explain the general counterexample above. It is not load bearing and is not required for the proof.</p>
+<p>f<sub>a</sub> = 1/2; b taken to infinite distance, f<sub>b</sub> → 1 (the toy takes the limit; at every finite b the general formula holds); σ = 1; y = ln 2.</p>
+<table>
+<tr><th>Leg</th><th>Variable delivers</th><th>Fixed number delivers</th></tr>
+<tr><td>L1 lower μ</td><td>μC²/2</td><td>μC² ln 2</td></tr>
+<tr><td>L3 raise μ − ε/C²</td><td>−(μC² − ε)/2</td><td>−(μC² − ε) ln 2</td></tr>
+<tr><td>L4 light reaches A, own energy ε/2</td><td>0</td><td>0</td></tr>
+<tr><td>L5 top up by ε/2</td><td>−ε/2</td><td>−ε/2</td></tr>
+<tr><td><b>The cycle</b></td><td><b>0</b></td><td><b>ε(ln 2 − 1/2)</b></td></tr>
+</table>
+<p>ε(ln 2 − 1/2) = 0.193147180559945309417232121458·ε (30 significant digits; exactly ε(ln 2 − 1/2)), gained each cycle.</p>
+<p>Section 3's general result carries every statement this box illustrates.</p>
+</div>
+
+<h2 id="s4"><span class="n">4</span>The quantities, and what fixes each</h2>
+<div class="wrap">
+<table>
+<tr><th>Quantity</th><th>What it is</th><th>What fixes it</th></tr>
+<tr><td class="c">f(x), A</td><td>clock rate on a platform, as a share of A's (A at infinite distance)</td><td><span class="pill fixed">Set by the arrangement</span></td></tr>
+<tr><td class="c">W(a → b)</td><td>the integral of f · dr from a to b; W/C² = ln(f<sub>b</sub>/f<sub>a</sub>) on every path</td><td><span class="pill fixed">Set by the arrangement</span></td></tr>
+<tr><td class="c">E<sub>k</sub>, x<sub>r</sub></td><td>energy left at x<sub>k</sub>, in its observer's units; any place of the cycle</td><td><span class="pill fixed">Read</span></td></tr>
+<tr><td class="c">μ, ε</td><td>probe's rest amount (drops out); light's own energy where sent</td><td><span class="pill q">Any</span></td></tr>
+<tr><td class="c">σ, c(x)</td><td>the one scale (1, or f(p) if fixed at p); any conversion of the place</td><td><span class="pill open">The object tested</span></td></tr>
+<tr><td class="c">𝓜, m(x)</td><td>the amount in A's units; the amount in the law at x</td><td><span class="pill df">Defined</span> A3.</td></tr>
+<tr><td class="c">e<sub>k</sub></td><td>f(x<sub>k</sub>) on a platform; γ<sub>k</sub>f(x<sub>k</sub>) with an observer in motion</td><td><span class="pill df">Defined</span> The bridge (IMPORT, reduced).</td></tr>
+<tr><td class="c">C</td><td>the constant of the documents</td><td><span class="pill df">Named, value not printed</span></td></tr>
+</table>
+</div>
+
+<h2 id="s5"><span class="n">5</span>What is not yet understood</h2>
+<ul class="gaps">
+<li><b>The cycle in an arrangement that changes in time.</b> <span class="label">the class</span> Its first step needs the clock rate at every moment, <a class="ph5" data-stub="STUB-CE-1" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/AtOnce.lean">proof to come with "Conservation Requires That Changes Are Instantaneous"</a>.</li>
+<li><b>The one scale's account of cycles of bodies that change f.</b> <span class="label">DEFINITION</span> It needs f along the cycle from <a href="Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>'s law; not computed, and not needed for the counterexample.</li>
+<li><b>Whether the clock each law gives, holding the fixed number, has a symmetric response</b> (reading A beyond A3.3). It needs the place of a potential energy's rest-energy equivalent, which is not placed.</li>
+<li><b>A positive clock rate for every arrangement.</b> <span class="label">the class</span> The class takes f &gt; 0 at the places of the cycle; a proof for every arrangement would settle it.</li>
+</ul>
+
+<footer>
+<p><b>Sources.</b> <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-2">Document 3, 3.2</a> (the circumstances), <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#p3-6">Document 3, 3.6</a> (in full), <a href="Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html#appxD">Document 3, Appendix D</a> (Einstein's lines: 1915a, 18 November 1915; 1915b, 25 November 1915). <a href="Document_3_Counterexample_2_Relative_Motion.html">Counterexample 2, Relative Motion</a>. <a href="Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">Document 1</a>, <a href="Document_2_Einsteins_Equations_Hold_the_Constant_Where_Conservation_Requires_the_Variable.html">Document 2</a>, <a href="Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>; Document 5 (to come). Lean: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/tree/gr-site-v2.23.0/general-relativity/Proofs/General">Proofs/General</a>.</p>
+<p class="note">Labels: DEFINITION, axiom A3 as printed; DERIVED, every step shown; IMPORT, comparison side, Einstein's lines, never a premise; the class, which arrangements a result covers.</p>
+</footer>
+</main>
+</body>
+</html>

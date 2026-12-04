@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How We Made the NICER Calculation Faster</title>
+<style>
+:root{--bg:#fffefa;--fg:#1d1d1b;--link:#204f59;--muted:#55595c;--box:#f3f1ea;--line:#c9c5b8;--ours:#257de0;--theirs:#8f8f8f;--grid:#e6e3da;--axis:#b5b1a4}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42;--ours:#338ced;--theirs:#6f6f6f;--grid:#2c2f33;--axis:#4c4f55}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#e8e6e1;--link:#8ab4e0;--muted:#a3a19b;--box:#222427;--line:#3a3d42;--ours:#338ced;--theirs:#6f6f6f;--grid:#2c2f33;--axis:#4c4f55}
+body{font-family:Georgia,"Times New Roman",serif;max-width:820px;margin:40px auto;padding:0 18px;line-height:1.6;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+h1{font-size:1.7em;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.2em;margin-top:2em;border-bottom:1px solid var(--line);padding-bottom:.15em}
+h3{font-size:1.05em;margin:.2em 0 .5em}
+.kicker{color:var(--muted);font-size:.9em;letter-spacing:.04em;text-transform:uppercase}
+.sub{font-size:1.12em;line-height:1.5;margin:.1em 0 1em}
+table{border-collapse:collapse;width:100%;font-size:.94em;margin:1em 0}
+td,th{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+th{background:var(--box)}
+td.n{white-space:nowrap}
+li{margin:0 0 .45em}
+.muted{color:var(--muted);font-size:.93em}
+ul.inshort{padding-left:1.3em}
+ul.inshort ul,ul.inshort ol{margin:.4em 0 .5em;padding-left:1.5em}
+ul.inshort li>p{margin:.4em 0 0}
+ul.inshort a{overflow-wrap:anywhere}
+.opt{border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:1.2em 0}
+.opt p{margin:.45em 0}
+.lab{display:inline-block;font:600 .72em/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;padding:0 .45em;border-radius:3px;vertical-align:.1em;border:1px solid var(--fg)}
+.lab.e{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+.lab.n{border-color:var(--line);color:var(--muted)}
+code{font:.88em ui-monospace,Consolas,"Cascadia Mono",monospace}
+pre{font:.84em/1.55 ui-monospace,Consolas,"Cascadia Mono",monospace;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre}
+.math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.06em;margin:.45em 0 .45em 1.2em}
+.ph{border:1px dashed var(--line);border-radius:3px;padding:0 .3em}
+figure{margin:1.4em 0}
+figcaption{color:var(--muted);font-size:.9em;margin-top:.4em}
+svg.viz{width:100%;height:auto;display:block}
+.viz text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fg);font-size:13px}
+.viz text.s{fill:var(--muted);font-size:12px}
+.viz text.t{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.viz .grid{stroke:var(--grid);stroke-width:1}
+.viz .base{stroke:var(--axis);stroke-width:1}
+.viz .ours{fill:var(--ours)}
+.viz .theirs{fill:var(--theirs)}
+.viz .wo{stroke:var(--ours);stroke-width:2;stroke-linecap:round}
+.viz .wt{stroke:var(--theirs);stroke-width:2;stroke-linecap:round}
+</style>
+</head>
+<body>
+<p class="kicker">The NICER calculation</p>
+<h1>How We Made the NICER Calculation Faster</h1>
+<p class="sub">The optimizations that made our neutron-star pulse-profile calculation faster than the public code X-PSI, why each one gives the right answer, and how to check both yourself.</p>
+<p><a href="index.html">Back to the main page</a> · <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling">The repository</a> · <b>This project is not endorsed by NASA.</b></p>
+<p class="muted">Every measured number here is the repository's, at commit 3f5dc29 (27 November 2026), except one repeat of the quick checks, dated where it stands. Names such as H5 are rows of its claims table, <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/CLAIMS.md"><code>CLAIMS.md</code></a>, each with the command that reproduces it. NASA, the NICER team and the authors of the public codes have not asked for, reviewed or endorsed this work.</p>
+
+<h2 id="in-short">In short</h2>
+<p class="muted">The repository's own summary, word for word, with its formatting and links (its README, section "In short", at commit 3f5dc29); the file names <code>CLAIMS.md</code> and <code>DERIVATION.md</code> are made links to the files.</p>
+<!-- BEGIN IN SHORT (main_page\IN_SHORT.html, unchanged) -->
+<ul class="inshort">
+<li><b>The NASA project:</b> NICER, the Neutron star Interior Composition Explorer: <a href="https://heasarc.gsfc.nasa.gov/docs/nicer/">https://heasarc.gsfc.nasa.gov/docs/nicer/</a></li>
+<li><b>The control:</b> X-PSI, the public code for this calculation: <a href="https://github.com/xpsi-group/xpsi">https://github.com/xpsi-group/xpsi</a> (version 3.5.0b1, installed and run on the same laptop).
+<ul>
+<li><b>X-PSI's results on this test</b>, as the comparison printed them on 23 November 2026 (at its shipped settings: its value at the example's star, its accuracy over the 12 stars and its time): <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/measured-2026-11-23/compare_with_public_code_2026-11-23_mains.txt#L5-L10">https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/measured-2026-11-23/compare_with_public_code_2026-11-23_mains.txt#L5-L10</a></li>
+</ul></li>
+<li><b>Speed:</b> compiled, ours is <b>116 to 131 times faster</b> than X-PSI at X-PSI's shipped settings, on one processor core of the same laptop, on mains power. At our coarser setting it is 163 to 184 times faster. In Python it is 17 times faster.</li>
+<li><b>Accuracy:</b> at its shipped settings X-PSI's likelihood is up to <b>0.455</b> from the converged value. Ours is up to <b>0.011</b> from it, about <b>41 times closer</b>. Both are measured over 12 stars near X-PSI's own example, in ln L; the converged value is ours at a fine setting, which X-PSI's counts approach as its settings are refined (<a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/CLAIMS.md"><code>CLAIMS.md</code></a>, rows H7 and H8).</li>
+<li><b>At X-PSI's accuracy:</b> our coarser setting is still about six times more accurate than X-PSI's shipped settings (0.072 against 0.455), and it is 163 to 184 times faster. Set exactly to X-PSI's accuracy, we estimate that ours would be <b>about 190 to 220 times faster</b>. This is only an estimate, not a measurement: it extends our two measured settings (how their error and their time change), and about 0.22 thousandths of a second of each working-out does not get shorter at coarser settings, so the gain levels off near 250 times.</li>
+<li><b>Where the speed comes from:</b>
+<ol>
+<li><b>A derivation from conservation of mass-energy</b> (<a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/DERIVATION.md"><code>DERIVATION.md</code></a>, 3.1). Counting the photons where they are emitted makes the light-bending factor cancel exactly. So no direction has to be found by inverting the light's path, no lensing derivative is computed, and one table of light bending serves every star.</li>
+<li><b>Exact phase bins</b> (<a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/DERIVATION.md"><code>DERIVATION.md</code></a>, 3.3). A whole stretch of the spot goes into each arrival bin exactly, so no fine rotation mesh is needed. Estimate from the counts: about 4 times fewer evaluations (16 points per ring against X-PSI's 64 rotation steps).</li>
+<li><b>Sampling where it counts.</b> We use 10 rings per panel, 16 points and 24 energies, placed where the counts change. X-PSI uses 32 cells, 64 rotation steps, 512 rays and 64 energies. Estimate from the counts: about 2.7 times fewer evaluations from the energies alone.</li>
+<li><b>Compiled code.</b> The same steps are written out in C. Measured: 7 times faster than our own Python (2.94 to 0.42 thousandths of a second).</li>
+</ol>
+<p>Items 1 to 3 together give the measured 17 times of the Python version against X-PSI's compiled code. They have not been timed one by one, so the figures for items 2 and 3 are estimates from the counts of evaluations. For many stars at once, all eight processor cores of the laptop give 5.2 times more stars per second (measured; X-PSI was not timed on several cores).</p></li>
+</ul>
+<!-- END IN SHORT -->
+
+<h2 id="measurement">The measurement behind it</h2>
+<p><b>The calculation.</b> The X-ray pulse profile of a spinning neutron star with a hot spot, and the likelihood of the observed photon counts given it: the step a Bayesian inference over NICER observations repeats very many times, so its speed sets the inference's cost. The test is the likelihood of X-PSI's shipped quick example, on its synthetic data: a star 1.4 times the Sun's, 12 km in radius, turning 314 times a second (row E8).</p>
+<p><b>The times.</b> Measured on 23 November 2026, each program on one processor core of the same laptop (Intel Core Ultra 7 258V), on mains power, a different star at each evaluation (rows H4 to H6). Settings are (rings per panel, points, energies) for ours and (cells, rotation steps, rays, energies) for X-PSI. Each speed range above runs from the ratio against X-PSI's fastest time to the ratio against its median; ours compiled is the mean over 300 stars, the fastest of 7 rounds.</p>
+
+<figure>
+<svg class="viz" viewBox="0 0 860 292" role="img" aria-labelledby="vizt vizd">
+<title id="vizt">Time for one likelihood of X-PSI's quick example, one processor core, mains power, 23 November 2026</title>
+<desc id="vizd">Bars on a linear scale from 0 to 60 ms: X-PSI 49.1 to 55.4 ms; ours in Python 2.94 to 3.31 ms; ours compiled 0.423 ms and 0.302 ms.</desc>
+<g>
+<line class="grid" x1="322.67" y1="20" x2="322.67" y2="240"/>
+<line class="grid" x1="389.33" y1="20" x2="389.33" y2="240"/>
+<line class="grid" x1="456" y1="20" x2="456" y2="240"/>
+<line class="grid" x1="522.67" y1="20" x2="522.67" y2="240"/>
+<line class="grid" x1="589.33" y1="20" x2="589.33" y2="240"/>
+<line class="grid" x1="656" y1="20" x2="656" y2="240"/>
+<line class="base" x1="256" y1="20" x2="256" y2="240"/>
+<line class="base" x1="256" y1="240" x2="656" y2="240"/>
+<text class="t" x="256" y="258" text-anchor="middle">0</text>
+<text class="t" x="322.67" y="258" text-anchor="middle">10</text>
+<text class="t" x="389.33" y="258" text-anchor="middle">20</text>
+<text class="t" x="456" y="258" text-anchor="middle">30</text>
+<text class="t" x="522.67" y="258" text-anchor="middle">40</text>
+<text class="t" x="589.33" y="258" text-anchor="middle">50</text>
+<text class="t" x="656" y="258" text-anchor="middle">60</text>
+<text class="s" x="456" y="282" text-anchor="middle">milliseconds for one likelihood (linear scale)</text>
+</g>
+<g><title>X-PSI, shipped settings: fastest 49.1 ms, median 55.4 ms</title>
+<rect x="0" y="12" width="860" height="56" fill="transparent"/>
+<text x="244" y="36" text-anchor="end">X-PSI 3.5.0b1</text>
+<text class="s" x="244" y="53" text-anchor="end">shipped settings (32, 64, 512, 64)</text>
+<path class="theirs" d="M256,28 H579.33 a4,4 0 0 1 4,4 V46 a4,4 0 0 1 -4,4 H256 Z"/>
+<line class="wt" x1="583.33" y1="39" x2="625.33" y2="39"/>
+<line class="wt" x1="625.33" y1="33" x2="625.33" y2="45"/>
+<text x="633" y="44">49.1 to 55.4 ms</text>
+</g>
+<g><title>Ours in Python, working setting: fastest 2.94 ms, median 3.31 ms</title>
+<rect x="0" y="70" width="860" height="56" fill="transparent"/>
+<text x="244" y="94" text-anchor="end">Ours, Python</text>
+<text class="s" x="244" y="111" text-anchor="end">working setting (10, 16, 24)</text>
+<path class="ours" d="M256,86 H271.6 a4,4 0 0 1 4,4 V104 a4,4 0 0 1 -4,4 H256 Z"/>
+<line class="wo" x1="278.07" y1="91" x2="278.07" y2="103"/>
+<text x="286" y="102">2.94 to 3.31 ms: X-PSI's time is 17 times as long</text>
+</g>
+<g><title>Ours compiled, working setting: 0.423 ms</title>
+<rect x="0" y="128" width="860" height="56" fill="transparent"/>
+<text x="244" y="152" text-anchor="end">Ours, compiled</text>
+<text class="s" x="244" y="169" text-anchor="end">working setting (10, 16, 24)</text>
+<rect class="ours" x="256" y="144" width="2.82" height="22"/>
+<text x="266" y="160">0.423 ms: X-PSI's time is 116 to 131 times as long</text>
+</g>
+<g><title>Ours compiled, coarser setting: 0.302 ms</title>
+<rect x="0" y="186" width="860" height="56" fill="transparent"/>
+<text x="244" y="210" text-anchor="end">Ours, compiled</text>
+<text class="s" x="244" y="227" text-anchor="end">coarser setting (8, 12, 16)</text>
+<rect class="ours" x="256" y="202" width="2.01" height="22"/>
+<text x="266" y="218">0.302 ms: X-PSI's time is 163 to 184 times as long</text>
+</g>
+</svg>
+<figcaption>Time for one likelihood of X-PSI's quick example, one processor core each, mains power, 23 November 2026. The scale is linear, so the compiled bars are thin slivers at zero. A bar ends at the fastest time; a thin line marks the median where one was measured. Source: <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/measured-2026-11-23/compare_with_public_code_2026-11-23_mains.txt#L10-L14"><code>measured-2026-11-23/compare_with_public_code_2026-11-23_mains.txt</code></a>, lines 10 to 14 (rows H4 to H6).</figcaption>
+</figure>
+
+<p><b>How close the answers are.</b></p>
+<ul>
+<li><b>The published code comparison.</b> The twelve agreed reference curves of Bogdanov et al. 2019 with extended spots are reproduced within 1.2 × 10⁻⁵ to 2.79 × 10⁻⁴ of each curve's median at 24 rings per panel and 24 points (within 5.90 × 10⁻⁴ at the working setting), inside the article's 0.1 percent target; the four with point-like spots differ by 2.4 × 10⁻³ to 7.70 × 10⁻³ at the edges of eclipses, above it (rows C3 to C5).</li>
+<li><b>The quick example's ln L.</b> Ours converged, −32552.710363, is 0.093458 from X-PSI's shipped −32552.616905, where X-PSI's own check accepts 0.3255 (row B6). X-PSI's count rates through our likelihood give its own number, so the difference lies in the counts each code works out, not in the likelihood step (row H3; <code>COVERAGE.md</code>, section 5).</li>
+<li><b>The converged value</b> is ours at (48, 32, 48); three times finer settings move it by −0.000079 (row H11).</li>
+<li><b>X-PSI's second shipped check.</b> Ours fails it as shipped: 6.518225 above X-PSI's −47881.278177, where the tolerance is 0.479 (row C7). Refined to (128, 256, 512, 384), X-PSI itself gives −47874.997141, 6.281036 above its shipped number and 0.237189 from ours (row H9).</li>
+</ul>
+
+<p><b>The limits, said plainly.</b></p>
+<ul>
+<li><b>X-PSI is not the fastest public code.</b> The fastest known to the repository is the graphics-card code of Zhou and Huang (<a href="https://arxiv.org/abs/2510.07764">arXiv:2510.07764</a>, 2025): 1.8 to 5.3 thousandths of a second per profile at its standard setting on one RTX 4080, from its paper's figures (row G3). It was not timed like for like: a graphics card against one core, without the likelihood, with a hot-gas spectrum, absorption and the instrument response. Nothing here says ours is faster than it (<a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/PUBLIC_CODES.md"><code>PUBLIC_CODES.md</code></a>, section 2).</li>
+<li><b>Every ratio is at X-PSI's shipped settings.</b> At finer settings X-PSI is closer to the converged value and slower (fastest 0.5414 s, 4.1689 s and 22.4526 s per likelihood, the last from one evaluation; row H10). Its score does not approach the converged value steadily, so no <b>measured</b> ratio at equal accuracy is stated (<code>PUBLIC_CODES.md</code>, section 1.3); the 190 to 220 times above is an estimate, as "In short" says.</li>
+<li><b>One test star family, on synthetic data:</b> X-PSI's quick example and stars near it or drawn from its prior. Not a full inference, and not NICER data. One circular spot, a blackbody spectrum.</li>
+<li><b>One laptop.</b> On battery power every program was slower: beside each other on 23 November, X-PSI took 73.5 to 84.3 ms (row H4), ours compiled 0.652 ms, a ratio of 113 to 129 (row H5), and ours in Python 4.17 to 5.19 ms (row H6); our programs alone ran 1.5 to 2.5 times slower on battery than on 22 November (the claims table's notes; rows F1 to F8). X-PSI was timed once on each power state, so no scatter is known for its times.</li>
+<li><b>What the programs take as given</b> (<a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/DERIVATION.md"><code>DERIVATION.md</code></a>, section 1; <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/COVERAGE.md"><code>COVERAGE.md</code></a>, 3.5 and 4): each ring's visible part is one stretch from its nearest point (13 of 14,968 rings on 400 stars, over a range wider than the example's prior, start elsewhere, and the error in a bin has no bound; row C10); the star's flattened shape, the example's own formula; the constant of a light path, b = r sin α / f, the premise on light's angular momentum, labelled IMPORT in the repository (not derived in the author's two papers; Document 6 has since derived the paths of light from the conservation laws, for every clock rate and every rulers, as the null straightest paths of the metric they make, with the author's hint R that the reversal of a free path is a free path and the premises named there (<a href="Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a>); the step from those paths to this constant, for a round star that does not spin, is not yet written out); every photon that leaves in an open direction arrives; outside the flattened, spinning star, the paths of a round star that does not spin (a step not yet written out). Nothing tests whether the bulging equator catches a ray; a star with a second path of light is refused.</li>
+<li><b>Agreement with X-PSI is not a result about physics.</b> For a round star that does not spin, the repository's starting points give the light paths X-PSI uses. The result is a method of calculation.</li>
+</ul>
+
+<h2 id="optimizations">The optimizations</h2>
+<p>The four items of "Where the speed comes from" above, each in detail, and two more steps the repository documents: the use of all cores for many stars, and the likelihood worked out for all channels at once. Superposition is not among them: this calculation is of one star, and the repository does not use it.</p>
+
+<div class="opt" id="opt1">
+<h3>1. Counting the photons where they are emitted</h3>
+<p><b>What it does.</b> The usual way takes each moment of the turn, finds the direction that reaches the observer, and multiplies by the lensing factor. Ours steps through the leaving directions and finds each moment of the turn forward, by spherical trigonometry; the swept angle and the delay then depend only on the star's compactness and the leaving direction.</p>
+<p><b>Why the answer is right.</b> The cancellation is an identity, J |dφ| = |dx| / (B sin φ) (<code>DERIVATION.md</code>, 3.1; J the lensing factor, φ the turning angle, x the cosine of the leaving angle, B = sin i sin θ). The table, "the approximation of the path integrals", is within 8.54 × 10⁻¹³ rad of the integrals in the swept angle and 1.56 × 10⁻¹² R/c in the delay, on 6,000 random directions (rows C1, C2). Our slow second program, which keeps the usual way, agrees with the fast one on the quick example's star to 3.7 × 10⁻⁶ of the mean bin in every bin (row C17).</p>
+<p><b>Where it came from.</b> The README: "A derivation from conservation of mass-energy (<code>DERIVATION.md</code>, 3.1)". <code>DERIVATION.md</code> derives the path integrals from the clock rate, the rulers and light's speed, labelled DERIVED in the author's second paper ("Reconciling the Schwarzschild Solution with Conservation of Mass-Energy", draft v0.46), and from the constant of a light path, labelled IMPORT; the cancellation itself is an exact change of variable, from the moment of the turn to the leaving direction, and it needs of the light paths only that the swept angle changes steadily with the leaving direction (<code>DERIVATION.md</code>, 2.6 and 3.0). So what the derivation gives this step is the light paths, through the clock rate, the rulers and light's speed; the speed comes from the change of variable, and from one table serving every star because the swept angle and the delay depend only on the star's compactness and the leaving direction (2.2, 2.5). For a round star that does not spin, those paths are the ones X-PSI uses (<code>DERIVATION.md</code>, section 1): the speed-up is a method of calculation, not a difference in the physics.</p>
+<p><b>What it gave.</b> <span class="lab n">NOT TIMED ALONE</span> No separate figure; it is inside the measured 17 times of the Python version against X-PSI, with every other step of that program (items 2, 3 and 6 among them), and no timing divides those 17 times among the steps.</p>
+<p><b>How to check it.</b> The quick lines "swept angle against the article's table" and "fast kernel against the plain way"; the slow line "counting photons at emission against the usual way" (2.66 × 10⁻⁹; row C16).</p>
+</div>
+
+<div class="opt" id="opt2">
+<h3>2. Exact phase bins</h3>
+<p><b>What it does.</b> Every point of a ring's stretch of the spot runs through the same moments of the turn, shifted by its longitude, so the stretch's share of an arrival bin [b₀, b₁] is a second difference, K(b₁ + δ) − K(b₀ + δ) − K(b₁ − δ) + K(b₀ − δ): K is the running total of photons arrived by a given phase, summed once more over phase, and δ the stretch's half-width. No patches across the stretch and no interpolation in phase.</p>
+<p><b>Why the answer is right.</b> The second difference is an identity (<code>DERIVATION.md</code>, 3.3). One step is not exact: arrival times are located on an even grid of 129 points, which against 2,049 points moves ln L by 1.84 × 10⁻⁶ (row C14).</p>
+<p><b>What it gave.</b> <span class="lab e">ESTIMATE</span> The figure above, from the numbers of evaluations; not timed on its own. The repository's 16 points are per ring and half-turn (<code>DERIVATION.md</code>, 3.4; the docstring of <code>fast_kernel.py</code> works its sum out for each ring, each half-turn and each point); which evaluations its "16 points per ring against X-PSI's 64 rotation steps" sets side by side is not stated in the repository.</p>
+<p><b>How to check it.</b> The slow line "the even grid that locates arrival times".</p>
+</div>
+
+<div class="opt" id="opt3">
+<h3>3. Sampling where it counts</h3>
+<p><b>What it does.</b> The rings are Gauss points in latitude, on panels cut at the spot's edges and where a ring's visibility changes kind; the points are Chebyshev points in the leaving direction, per ring and half-turn; the energies are Chebyshev nodes in ln E, and the polynomial through them is integrated exactly over each instrument interval by one fixed matrix (<code>DERIVATION.md</code>, 4.2).</p>
+<p><b>Why the answer is right.</b> It is not exact: the rings, points and energies are finite. Measured: the working setting is 0.008935 from the converged ln L (row B7), and ln L is steady to about 0.0022 from 12 rings per panel upward (row E1).</p>
+<p><b>What it gave.</b> <span class="lab e">ESTIMATE</span> The figure above, from the numbers of evaluations; not timed on its own.</p>
+<p><b>How to check it.</b> The quick line "quick example: ours at the working setting against ours converged"; <code>python -I -B -X utf8 2-python-solution/code/quick_example.py</code> prints ln L at eight settings.</p>
+</div>
+
+<div class="opt" id="opt4">
+<h3>4. Compiled code</h3>
+<p><b>What it does.</b> The same steps written out again in C (<code>nicer_fast.c</code>), built with <code>gcc -O3 -march=native -ffast-math</code>; <code>make</code> writes once a table file of everything that never changes between workings-out.</p>
+<p><b>Why the answer is right.</b> Both built forms, with fast and with strict arithmetic, give the Python's ln L to 2.54 × 10⁻⁹ (row D1), and on sixty stars drawn from the example's prior its bins to 5.62 × 10⁻¹⁰ of the mean bin (row D5).</p>
+<p><b>What it gave.</b> <span class="lab">MEASURED</span> The figure above; ours compiled took 0.423 ms (rows H5, H6). The fast arithmetic alone: the strict form took 0.57 ms against 0.40 ms on mains power, and both took 0.99 ms on battery power (23 November 2026; rows F2, F5, F8).</p>
+<p><b>How to check it.</b> <code>make</code>, then <code>3-compiled-solution/check.py</code> (below).</p>
+</div>
+
+<div class="opt" id="opt5">
+<h3>5. All cores, for many stars</h3>
+<p><b>What it does.</b> A sampler asks for many likelihoods at a time. The batch mode gives each thread the next star as it becomes free (OpenMP), and works out each star exactly as alone.</p>
+<p><b>Why the answer is right.</b> Every star in a batch gives exactly the bits it gives alone: 108 stars on 1, 2, 3, 4 and 8 threads, in order and shuffled, 1,188 star-runs per built form (row J1); the race detector finds no race (row J4).</p>
+<p><b>What it gave.</b> <span class="lab">MEASURED</span> 2,096.4 stars per second on 8 threads against 405.8 on one: 5.17 times, at the working setting, on 4,096 stars drawn from the example's prior, the fastest of five repeats, on mains power with nothing else running, 24 November 2026 (row I1). Between runs on 23 November the figures on several threads moved by up to a third (row I7).</p>
+<p><b>How to check it.</b> <code>bash time_batch.sh 1</code> (below).</p>
+</div>
+
+<div class="opt" id="opt6">
+<h3>6. The likelihood, all channels at once</h3>
+<p><b>What it does.</b> The likelihood integrates each energy channel over an unknown background rate. Ours does all 291 channels at once, each with a single Gauss–Legendre quadrature of 10 to 64 points over the part of its range where the integrand is above e⁻³⁶ of its largest value (<code>COVERAGE.md</code>, 3.6).</p>
+<p><b>Why the answer is right.</b> It gives the step-by-step form's value to 2.91 × 10⁻¹¹ (row B8), and to 5.82 × 10⁻¹¹ per channel on 247 hard made-up channels (row C6).</p>
+<p><b>What it gave.</b> <span class="lab n">NOT TIMED ALONE</span> In the compiled program the likelihood step took 0.09 of the 0.4 ms of a working-out (22 November 2026; row F2). The timed Python uses it too (<code>2-python-solution/tools/compare_with_public_code.py</code>, <code>time_whole_evaluation.py</code>), so it is inside the measured 17 times as well.</p>
+</div>
+
+<h2 id="many-bodies">What carries over to calculations with many bodies</h2>
+<p>With f the clock rate, as a share of the rate of a clock at infinite distance, the conservation laws, with Document 6's law (T), give an exact superposition of 1 − f over every division of the amount of energy into pieces (<a href="Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-vii">Document 6, result 3.1 (vii)</a>):</p>
+<p class="math">1 − f(x) = Σⱼ uⱼ(x),&nbsp;&nbsp; uⱼ(x) = 4π(G/C²) ∫<sub>Vⱼ</sub> 𝒢<sub>h</sub>(x, y) ρ̃(y) d³y,</p>
+<p>each piece Vⱼ with its own term, linear in that piece's amounts (ρ̃ their density, read through the curvature and never placed), all with the symmetric kernel 𝒢<sub>h</sub> of the whole arrangement's own rulers. What does not add is the rulers: each piece alone would have rulers of its own. For N bodies, with a piece for each body, the clock rate at every place is built from N terms, each body's own part. <span class="lab">DERIVED</span>, independently checked; it rests on law (T), so on the author's hint H-P (L1) and the law of gravity at infinite distance (L5, OBSERVED), and on the rulers being given (Document 6, 7.5); Lean statement to come: <a class="ph" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/General/Clock.lean">Lean proof to come: <code>General/Clock.lean</code></a>. The NICER calculation does not use it, and no speed-up from it is claimed or measured.</p>
+
+<h2 id="check">How to check it yourself</h2>
+<p>From the repository's top folder, as its setup page gives them (<a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/README.md"><code>1-setup-and-documentation/README.md</code></a>). The checks need no X-PSI installed; only the timing beside it does.</p>
+<ol>
+<li><b>The repository and the two public data sets.</b>
+<pre>git clone https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling
+git clone https://github.com/xpsi-group/xpsi
+git -C xpsi checkout bb5f461e605b22c6251b155b27a914a558757f93</pre>
+and the supplementary data <code>apjlab5968</code> of Bogdanov et al. 2019 (<a href="https://doi.org/10.3847/2041-8213/ab5968">DOI 10.3847/2041-8213/ab5968</a>): 24 text files and a <code>ReadMe</code>, in one folder.</li>
+<li><b>Settings.</b> Copy <code>settings.cfg.example</code> to <code>settings.cfg</code> and fill in <code>xpsi = …</code> and <code>apjlab5968 = …</code> (on Windows, also <code>wsl = </code> the Linux distribution).</li>
+<li><b>The Python checks</b> (Python 3.12 and NumPy only):
+<pre>python -I -B -X utf8 2-python-solution/check.py
+python -I -B -X utf8 2-python-solution/check.py --slow</pre>
+Each line prints what is compared, the difference and its limit. The last line begins <code>10 quick checks: 10 hold, 0 fail</code> (about ten seconds), and with <code>--slow</code> adds <code>; 26 slow checks: 26 hold, 0 fail</code> (about ten minutes; rows A1, A2). Repeated for this page on 4 December 2026: <code>10 quick checks: 10 hold, 0 fail</code>.</li>
+<li><b>The compiled checks</b> (a C compiler, GNU make, gcc's OpenMP and race detector, and a Python with NumPy once; on Windows, <code>make</code> runs on the Linux side):
+<pre>cd 3-compiled-solution &amp;&amp; make &amp;&amp; cd ..
+python -I -B -X utf8 3-compiled-solution/check.py</pre>
+The last line begins <code>24 checks: 24 hold, 0 fail</code>, in under three minutes (row A3).</li>
+<li><b>Our times, alone</b> (no X-PSI; on mains power, nothing else running; on Windows the first line on the Windows side and the other three on the Linux side, after step 4's <code>make</code>):
+<pre>python -I -B -X utf8 2-python-solution/tools/time_whole_evaluation.py
+cd 3-compiled-solution
+./nicer_fast tables.bin 10 16 24 -400 1.4 12 1.0 0.5000000000000001 0.0 1.2217304763960306 0.75 6.7
+bash time_batch.sh 1</pre>
+On 22 November 2026 the first two gave 3.2 ms (row F1) and 0.39 ms (row F4) per working-out at the working setting; on 24 November the third printed <code>threads 8: 2096.4 fastest, 2085.6 median ; speed-up 5.17 ; per thread 0.65</code> (row I1). Another processor gives other times.</li>
+<li><b>Beside X-PSI</b> (the two shell scripts on Linux, or the Linux side of Windows; the comparison on the side that has our Python with NumPy, from the repository's top; first set <code>BASE</code>, the same in all three, at the top of <code>install_reference_code.sh</code>, <code>run_public_code_timing.sh</code> and <code>refine_public_code.sh</code> to a folder you can write to):
+<pre>bash 2-python-solution/tools/install_reference_code.sh
+bash 2-python-solution/tools/run_public_code_timing.sh
+python -I -B -X utf8 2-python-solution/tools/compare_with_public_code.py \
+    2-python-solution/results/public_code_times.jsonl "on mains"</pre>
+The install fetches Miniforge, X-PSI and its packages and ends <code>INSTALL_DONE</code>; the timing runs X-PSI's own tests first and ends <code>ALL_TIMINGS_DONE</code>; the comparison (its compiled lines need step 4's <code>make</code>) printed on 23 November <code>fastest 0.0491 s, median 0.0554 s over 12 evaluations</code> for X-PSI and <code>its fastest 116, its median 131</code> for ours compiled (the printout, lines 10 and 13).</li>
+</ol>
+
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="index.html">The main page</a>.</li>
+<li><a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling">The repository</a>, with <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/CLAIMS.md"><code>CLAIMS.md</code></a>, <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/1-setup-and-documentation/DERIVATION.md"><code>DERIVATION.md</code></a>, <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/tree/main/1-setup-and-documentation/measured-2026-11-23">the measured printouts</a> and <a href="https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling/blob/main/3-compiled-solution/README.md">the compiled solution</a>.</li>
+<li><a href="https://github.com/xpsi-group/xpsi">X-PSI</a>; the graphics-card code of Zhou and Huang, <a href="https://arxiv.org/abs/2510.07764">arXiv:2510.07764</a>; Bogdanov et al. 2019, <a href="https://doi.org/10.3847/2041-8213/ab5968">DOI 10.3847/2041-8213/ab5968</a>.</li>
+<li><a href="https://heasarc.gsfc.nasa.gov/docs/nicer/">NICER</a>, the Neutron star Interior Composition Explorer, named here only as the instrument whose kind of data this calculation serves.</li>
+</ul>
+<p><b>This project is not endorsed by NASA.</b></p>
+</body>
+</html>
