@@ -89,15 +89,17 @@ pre.pseudo a{text-decoration:none;border-bottom:1px dotted var(--link)}
 <!-- WHAT WE FOUND -->
 <h2>What we found</h2>
 
-<p>The conservation laws are right. The test Einstein used to check them can't catch a failure: it passes even where they are broken. And the one number he used for the amount of energy is right only in two circumstances.</p>
+<p>The conservation laws are right. The test Einstein used to check them can't catch a failure: it passes even where they are broken. And the one number he used for the amount of energy is right only where two requirements both hold.</p>
 
 <p class="def"><b>Einstein's definition of conservation has two parts.</b></p>
 
-<p class="def"><b>1. His test:</b> the divergence of the energy tensor of matter is zero (∇<sub>μ</sub>T<sup>μν</sup> = 0; 25 November 1915). This is a balance between matter and gravity, not a conservation law on its own. Einstein said so himself: for matter alone, the conservation of momentum and energy holds only where the field of gravitation vanishes (1916, §18). And the test cannot fail: once his source is taken from his field equations, it holds for every geometry, so it passes whether or not the amount of energy is conserved.</p>
+<p class="def"><b>1. His test:</b> the divergence of the energy tensor of matter is zero (∇<sub>μ</sub>T<sup>μν</sup> = 0; 25 November 1915). This is a balance between matter and gravity, not a conservation law on its own. Einstein said so himself: for matter alone, momentum and energy are conserved only where the field of gravitation vanishes (1916, §18). And the test cannot fail: once his source is taken from his field equations, it holds for every geometry, so it can't tell whether the amount of energy is conserved.</p>
 
-<p class="def"><b>2. His amount of energy:</b> his derivation writes it as one number, fixed at infinite distance and the same for every observer. That number is the amount of energy in every observer's law only where both requirements below hold.</p>
+<p class="def"><b>2. His amount of energy:</b> his derivation fixes it as one number, at infinite distance. Wherever that number is used in an observer's law, it is the right amount only where both requirements below hold.</p>
 
-<p class="def"><b>So the definition works where it applies.</b> The problem is that it is used everywhere else too, and the test cannot flag that, because it always passes.</p>
+<p class="def"><b>3. What is conserved instead:</b> each observer's reading, converted by its clock rate. Along a free path that converted energy stays the same, and it is the energy general relativity itself conserves there.</p>
+
+<p class="def"><b>So the definition works where it applies.</b> The problem is that it is easy to use it outside those requirements, and the test cannot flag that, because it always passes.</p>
 
 <p><span class="tag math">In mathematics · load bearing</span></p>
 <p class="math"><b>Definitions.</b> f: an observer's clock rate, compared with the observer at infinite distance, in whose units the amount 𝓜 is fixed (f = 1 there). m<sub>O</sub>: the amount of energy that observer O's law of gravity holds. Conserved (axiom A3.3): f<sub>O</sub>·m<sub>O</sub> = 𝓜 for every observer at every moment (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.23.0/general-relativity/Proofs/ConservationGeneral.lean#L128"><code>ConservedOn</code></a>).</p>
